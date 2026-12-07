@@ -1,0 +1,27 @@
+KIT EXSTART - 7 DASHBOARDS OBRIGATÓRIOS
+
+PROMPTS PARA COPIAR E COLAR
+
+01 - DASHBOARD COMERCIAL | SAND ORANGE
+Crie um dashboard comercial executivo com 4 KPIs no topo: Receita, Meta Atingida, Ticket Médio e Conversão. Abaixo, mostre evolução mensal da receita, ranking de canais, top vendedores e receita por região. Ordene rankings do maior para o menor, use alertas apenas para desvios relevantes e destaque um único insight executivo. Evite pizza/rosca. Paleta: #E9DDCF, #F7EFE6, #FF6A00 e #243142.
+
+02 - DASHBOARD FINANCEIRO | MIDNIGHT FINANCE
+Crie um dashboard financeiro dark premium com 4 KPIs: Saldo Atual, Entradas, Saídas e Fluxo Líquido. Mostre evolução diária do caixa, waterfall da DRE, despesas por categoria e próximos vencimentos. Use azul para informação, âmbar para atenção, vermelho apenas para risco e verde apenas para melhora. Evite pizza/rosca. Paleta: #08121F, #101D2E, #2F80FF e #F2B84B.
+
+03 - DASHBOARD DE ESTOQUE | MOSS INDUSTRIAL
+Crie um dashboard de estoque com 4 KPIs: Giro, Cobertura, Itens em Ruptura e Itens sem Giro. Abaixo, mostre giro por categoria, aging do estoque por faixas de dias, curva ABC e tabela de produtos críticos com estoque, cobertura e status. Verde representa saúde, laranja atenção e vermelho ruptura. Evite pizza/rosca. Paleta: #17231C, #25362B, #9FC66B e #D47A43.
+
+04 - DASHBOARD OPERACIONAL | STEEL TECH
+Crie um dashboard operacional executivo com 4 KPIs: SLA, Produtividade, Backlog e Tempo Médio. Mostre throughput ao longo do tempo, volume por etapa do processo, tabela de gargalos e status da operação. Destaque apenas exceções que exigem ação. Evite pizza/rosca. Paleta: #D8E0E7, #EEF2F5, #176B87 e #FF6A00.
+
+05 - DASHBOARD DE RH | DEEP PLUM
+Crie um dashboard de RH premium com 4 KPIs: Colaboradores, Turnover, Absenteísmo e Vagas Abertas. Mostre colaboradores por área, evolução mensal do turnover, movimentações recentes e distribuição do time por departamento. Use vermelho apenas para piora e verde apenas para melhora. Evite pizza/rosca. Paleta: #281A27, #392437, #E46F9D e #B99BEA.
+
+06 - DASHBOARD DE COBRANÇA | GRAPHITE ALERT
+Crie um dashboard de cobrança dark premium com 4 KPIs: Total Vencido, % de Inadimplência, Clientes Críticos e Recuperação. Mostre aging de recebíveis por faixa de atraso, top clientes em atraso, status de cobrança e próximos vencimentos. Vermelho somente para risco, ciano para leitura principal. Evite pizza/rosca. Paleta: #11161A, #1C242A, #25B7C7 e #E55252.
+
+07 - DASHBOARD EXECUTIVO | BLACK BRONZE
+Crie um dashboard executivo premium para diretoria. No topo, mostre Receita, Lucro, Margem, Caixa e um card de Alertas. Abaixo, compare Receita e Lucro no tempo, mostre variações por área, um bloco “O que merece atenção” e um resumo executivo com 3 decisões. Pouca informação, alta hierarquia visual, sem pizza/rosca. Paleta: #0D0D0E, #191919, #D5A54A e #F1E8DB.
+
+PROMPT MESTRE
+Crie um dashboard executivo para [ÁREA] usando a base [DESCREVA A BASE]. O objetivo é responder [DECISÃO PRINCIPAL]. Use no máximo 4 ou 5 KPIs no topo, sempre com comparação vs. período/meta. Abaixo, organize: 1) uma tendência no tempo, 2) uma composição ou ranking, 3) uma tabela de exceções e 4) um bloco de alertas/insights. Use cor com significado, não decoração. Ordene rankings do maior para o menor. Evite gráficos de pizza/rosca. Inclua fonte, período e critérios de exclusão. Termine com 3 bullets: o que melhorou, o que piorou e o que exige ação. Paleta: [COLE OS HEX].

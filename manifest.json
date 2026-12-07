@@ -1,0 +1,35 @@
+{
+  "name": "Chamados Controle - Branco Peres",
+  "short_name": "Chamados Controle",
+  "description": "Sistema de controle e monitoramento de chamados do turno (SGPA Solinftec) - Logística Branco Peres.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#E9EBEE",
+  "theme_color": "#1F4E96",
+  "categories": [
+    "productivity",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "/logo-branco-peres.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-branco-peres.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

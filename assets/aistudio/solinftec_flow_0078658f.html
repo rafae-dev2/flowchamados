@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)https://flow.saas-solinftec.com/ -->
+<html lang="pt"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="origin-trial" content="A7vZI3v+Gz7JfuRolKNM4Aff6zaGuT7X0mf3wtoZTnKv6497cVMnhy03KDqX7kBz/q/iidW7srW31oQbBt4VhgoAAACUeyJvcmlnaW4iOiJodHRwczovL3d3dy5nb29nbGUuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ==">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="https://flow.saas-solinftec.com/favicon.ico">
+    <title>Solinftec Flow</title>
+    <link rel="stylesheet" href="./Solinftec Flow_files/materialdesignicons.min.css">    
+    <script type="text/javascript" async="" charset="utf-8" src="./Solinftec Flow_files/recaptcha__pt_br.js.download" crossorigin="anonymous" integrity="sha384-QHsOBbvHOj4TxQPQ/7LbdS2cS0cXzaZKnoZAvk58g/zzW7E3uyMSoYMM8K3o/rek"></script><script type="module" crossorigin="" src="./Solinftec Flow_files/index-8dbd7766.js.download"></script>
+    <link rel="stylesheet" href="./Solinftec Flow_files/index-e51afb2b.css">
+  <link rel="manifest" href="https://flow.saas-solinftec.com/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./Solinftec Flow_files/registerSW.js.download"></script><style type="text/css" id="vuetify-theme-stylesheet">:root {
+  --v-anchor-base: #43a9b6;
+  --v-primary-base: #43a9b6;
+  --v-primary-lighten5: #d7ffff;
+  --v-primary-lighten4: #baffff;
+  --v-primary-lighten3: #9cfdff;
+  --v-primary-lighten2: #7fe1ee;
+  --v-primary-lighten1: #62c4d2;
+  --v-primary-darken1: #1d8e9b;
+  --v-primary-darken2: #007581;
+  --v-primary-darken3: #005c68;
+  --v-primary-darken4: #004450;
+  --v-secondary-base: #424242;
+  --v-secondary-lighten5: #c1c1c1;
+  --v-secondary-lighten4: #a6a6a6;
+  --v-secondary-lighten3: #8b8b8b;
+  --v-secondary-lighten2: #727272;
+  --v-secondary-lighten1: #595959;
+  --v-secondary-darken1: #2c2c2c;
+  --v-secondary-darken2: #171717;
+  --v-secondary-darken3: #000000;
+  --v-secondary-darken4: #000000;
+  --v-accent-base: #82b1ff;
+  --v-accent-lighten5: #ffffff;
+  --v-accent-lighten4: #f8ffff;
+  --v-accent-lighten3: #daffff;
+  --v-accent-lighten2: #bce8ff;
+  --v-accent-lighten1: #9fccff;
+  --v-accent-darken1: #6596e2;
+  --v-accent-darken2: #467dc6;
+  --v-accent-darken3: #2364aa;
+  --v-accent-darken4: #004c90;
+  --v-error-base: #924949;
+  --v-error-lighten5: #ffcdc9;
+  --v-error-lighten4: #ffb1ae;
+  --v-error-lighten3: #e89693;
+  --v-error-lighten2: #cb7b7a;
+  --v-error-lighten1: #ae6261;
+  --v-error-darken1: #763133;
+  --v-error-darken2: #5c191e;
+  --v-error-darken3: #420005;
+  --v-error-darken4: #300000;
+  --v-info-base: #4c7ca8;
+  --v-info-lighten5: #d8ffff;
+  --v-info-lighten4: #bbe8ff;
+  --v-info-lighten3: #9fccfc;
+  --v-info-lighten2: #83b0df;
+  --v-info-lighten1: #6796c3;
+  --v-info-darken1: #2f638d;
+  --v-info-darken2: #0a4b74;
+  --v-info-darken3: #00355b;
+  --v-info-darken4: #002043;
+  --v-success-base: #68a753;
+  --v-success-lighten5: #f4ffd9;
+  --v-success-lighten4: #d7ffbc;
+  --v-success-lighten3: #bafba1;
+  --v-success-lighten2: #9edf86;
+  --v-success-lighten1: #83c26c;
+  --v-success-darken1: #4e8c3a;
+  --v-success-darken2: #337222;
+  --v-success-darken3: #165907;
+  --v-success-darken4: #004100;
+  --v-warning-base: #fb8c00;
+  --v-warning-lighten5: #ffff9e;
+  --v-warning-lighten4: #fffb82;
+  --v-warning-lighten3: #ffdf67;
+  --v-warning-lighten2: #ffc24b;
+  --v-warning-lighten1: #ffa72d;
+  --v-warning-darken1: #db7200;
+  --v-warning-darken2: #bb5900;
+  --v-warning-darken3: #9d4000;
+  --v-warning-darken4: #802700;
+}
+
+.v-application a { color: var(--v-anchor-base); }
+.v-application .primary {
+  background-color: var(--v-primary-base) !important;
+  border-color: var(--v-primary-base) !important;
+}
+.v-application .primary--text {
+  color: var(--v-primary-base) !important;
+  caret-color: var(--v-primary-base) !important;
+}
+.v-application .primary.lighten-5 {
+  background-color: var(--v-primary-lighten5) !important;
+  border-color: var(--v-primary-lighten5) !important;
+}
+.v-application .primary--text.text--lighten-5 {
+  color: var(--v-primary-lighten5) !important;
+  caret-color: var(--v-primary-lighten5) !important;
+}
+.v-application .primary.lighten-4 {
+  background-color: var(--v-primary-lighten4) !important;
+  border-color: var(--v-primary-lighten4) !important;
+}
+.v-application .primary--text.text--lighten-4 {
+  color: var(--v-primary-lighten4) !important;
+  caret-color: var(--v-primary-lighten4) !important;
+}
+.v-application .primary.lighten-3 {
+  background-color: var(--v-primary-lighten3) !important;
+  border-color: var(--v-primary-lighten3) !important;
+}
+.v-application .primary--text.text--lighten-3 {
+  color: var(--v-primary-lighten3) !important;
+  caret-color: var(--v-primary-lighten3) !important;
+}
+.v-application .primary.lighten-2 {
+  background-color: var(--v-primary-lighten2) !important;
+  border-color: var(--v-primary-lighten2) !important;
+}
+.v-application .primary--text.text--lighten-2 {
+  color: var(--v-primary-lighten2) !important;
+  caret-color: var(--v-primary-lighten2) !important;
+}
+.v-application .primary.lighten-1 {
+  background-color: var(--v-primary-lighten1) !important;
+  border-color: var(--v-primary-lighten1) !important;
+}
+.v-application .primary--text.text--lighten-1 {
+  color: var(--v-primary-lighten1) !important;
+  caret-color: var(--v-primary-lighten1) !important;
+}
+.v-application .primary.darken-1 {
+  background-color: var(--v-primary-darken1) !important;
+  border-color: var(--v-primary-darken1) !important;
+}
+.v-application .primary--text.text--darken-1 {
+  color: var(--v-primary-darken1) !important;
+  caret-color: var(--v-primary-darken1) !important;
+}
+.v-application .primary.darken-2 {
+  background-color: var(--v-primary-darken2) !important;
+  border-color: var(--v-primary-darken2) !important;
+}
+.v-application .primary--text.text--darken-2 {
+  color: var(--v-primary-darken2) !important;
+  caret-color: var(--v-primary-darken2) !important;
+}
+.v-application .primary.darken-3 {
+  background-color: var(--v-primary-darken3) !important;
+  border-color: var(--v-primary-darken3) !important;
+}
+.v-application .primary--text.text--darken-3 {
+  color: var(--v-primary-darken3) !important;
+  caret-color: var(--v-primary-darken3) !important;
+}
+.v-application .primary.darken-4 {
+  background-color: var(--v-primary-darken4) !important;
+  border-color: var(--v-primary-darken4) !important;
+}
+.v-application .primary--text.text--darken-4 {
+  color: var(--v-primary-darken4) !important;
+  caret-color: var(--v-primary-darken4) !important;
+}
+.v-application .secondary {
+  background-color: var(--v-secondary-base) !important;
+  border-color: var(--v-secondary-base) !important;
+}
+.v-application .secondary--text {
+  color: var(--v-secondary-base) !important;
+  caret-color: var(--v-secondary-base) !important;
+}
+.v-application .secondary.lighten-5 {
+  background-color: var(--v-secondary-lighten5) !important;
+  border-color: var(--v-secondary-lighten5) !important;
+}
+.v-application .secondary--text.text--lighten-5 {
+  color: var(--v-secondary-lighten5) !important;
+  caret-color: var(--v-secondary-lighten5) !important;
+}
+.v-application .secondary.lighten-4 {
+  background-color: var(--v-secondary-lighten4) !important;
+  border-color: var(--v-secondary-lighten4) !important;
+}
+.v-application .secondary--text.text--lighten-4 {
+  color: var(--v-secondary-lighten4) !important;
+  caret-color: var(--v-secondary-lighten4) !important;
+}
+.v-application .secondary.lighten-3 {
+  background-color: var(--v-secondary-lighten3) !important;
+  border-color: var(--v-secondary-lighten3) !important;
+}
+.v-application .secondary--text.text--lighten-3 {
+  color: var(--v-secondary-lighten3) !important;
+  caret-color: var(--v-secondary-lighten3) !important;
+}
+.v-application .secondary.lighten-2 {
+  background-color: var(--v-secondary-lighten2) !important;
+  border-color: var(--v-secondary-lighten2) !important;
+}
+.v-application .secondary--text.text--lighten-2 {
+  color: var(--v-secondary-lighten2) !important;
+  caret-color: var(--v-secondary-lighten2) !important;
+}
+.v-application .secondary.lighten-1 {
+  background-color: var(--v-secondary-lighten1) !important;
+  border-color: var(--v-secondary-lighten1) !important;
+}
+.v-application .secondary--text.text--lighten-1 {
+  color: var(--v-secondary-lighten1) !important;
+  caret-color: var(--v-secondary-lighten1) !important;
+}
+.v-application .secondary.darken-1 {
+  background-color: var(--v-secondary-darken1) !important;
+  border-color: var(--v-secondary-darken1) !important;
+}
+.v-application .secondary--text.text--darken-1 {
+  color: var(--v-secondary-darken1) !important;
+  caret-color: var(--v-secondary-darken1) !important;
+}
+.v-application .secondary.darken-2 {
+  background-color: var(--v-secondary-darken2) !important;
+  border-color: var(--v-secondary-darken2) !important;
+}
+.v-application .secondary--text.text--darken-2 {
+  color: var(--v-secondary-darken2) !important;
+  caret-color: var(--v-secondary-darken2) !important;
+}
+.v-application .secondary.darken-3 {
+  background-color: var(--v-secondary-darken3) !important;
+  border-color: var(--v-secondary-darken3) !important;
+}
+.v-application .secondary--text.text--darken-3 {
+  color: var(--v-secondary-darken3) !important;
+  caret-color: var(--v-secondary-darken3) !important;
+}
+.v-application .secondary.darken-4 {
+  background-color: var(--v-secondary-darken4) !important;
+  border-color: var(--v-secondary-darken4) !important;
+}
+.v-application .secondary--text.text--darken-4 {
+  color: var(--v-secondary-darken4) !important;
+  caret-color: var(--v-secondary-darken4) !important;
+}
+.v-application .accent {
+  background-color: var(--v-accent-base) !important;
+  border-color: var(--v-accent-base) !important;
+}
+.v-application .accent--text {
+  color: var(--v-accent-base) !important;
+  caret-color: var(--v-accent-base) !important;
+}
+.v-application .accent.lighten-5 {
+  background-color: var(--v-accent-lighten5) !important;
+  border-color: var(--v-accent-lighten5) !important;
+}
+.v-application .accent--text.text--lighten-5 {
+  color: var(--v-accent-lighten5) !important;
+  caret-color: var(--v-accent-lighten5) !important;
+}
+.v-application .accent.lighten-4 {
+  background-color: var(--v-accent-lighten4) !important;
+  border-color: var(--v-accent-lighten4) !important;
+}
+.v-application .accent--text.text--lighten-4 {
+  color: var(--v-accent-lighten4) !important;
+  caret-color: var(--v-accent-lighten4) !important;
+}
+.v-application .accent.lighten-3 {
+  background-color: var(--v-accent-lighten3) !important;
+  border-color: var(--v-accent-lighten3) !important;
+}
+.v-application .accent--text.text--lighten-3 {
+  color: var(--v-accent-lighten3) !important;
+  caret-color: var(--v-accent-lighten3) !important;
+}
+.v-application .accent.lighten-2 {
+  background-color: var(--v-accent-lighten2) !important;
+  border-color: var(--v-accent-lighten2) !important;
+}
+.v-application .accent--text.text--lighten-2 {
+  color: var(--v-accent-lighten2) !important;
+  caret-color: var(--v-accent-lighten2) !important;
+}
+.v-application .accent.lighten-1 {
+  background-color: var(--v-accent-lighten1) !important;
+  border-color: var(--v-accent-lighten1) !important;
+}
+.v-application .accent--text.text--lighten-1 {
+  color: var(--v-accent-lighten1) !important;
+  caret-color: var(--v-accent-lighten1) !important;
+}
+.v-application .accent.darken-1 {
+  background-color: var(--v-accent-darken1) !important;
+  border-color: var(--v-accent-darken1) !important;
+}
+.v-application .accent--text.text--darken-1 {
+  color: var(--v-accent-darken1) !important;
+  caret-color: var(--v-accent-darken1) !important;
+}
+.v-application .accent.darken-2 {
+  background-color: var(--v-accent-darken2) !important;
+  border-color: var(--v-accent-darken2) !important;
+}
+.v-application .accent--text.text--darken-2 {
+  color: var(--v-accent-darken2) !important;
+  caret-color: var(--v-accent-darken2) !important;
+}
+.v-application .accent.darken-3 {
+  background-color: var(--v-accent-darken3) !important;
+  border-color: var(--v-accent-darken3) !important;
+}
+.v-application .accent--text.text--darken-3 {
+  color: var(--v-accent-darken3) !important;
+  caret-color: var(--v-accent-darken3) !important;
+}
+.v-application .accent.darken-4 {
+  background-color: var(--v-accent-darken4) !important;
+  border-color: var(--v-accent-darken4) !important;
+}
+.v-application .accent--text.text--darken-4 {
+  color: var(--v-accent-darken4) !important;
+  caret-color: var(--v-accent-darken4) !important;
+}
+.v-application .error {
+  background-color: var(--v-error-base) !important;
+  border-color: var(--v-error-base) !important;
+}
+.v-application .error--text {
+  color: var(--v-error-base) !important;
+  caret-color: var(--v-error-base) !important;
+}
+.v-application .error.lighten-5 {
+  background-color: var(--v-error-lighten5) !important;
+  border-color: var(--v-error-lighten5) !important;
+}
+.v-application .error--text.text--lighten-5 {
+  color: var(--v-error-lighten5) !important;
+  caret-color: var(--v-error-lighten5) !important;
+}
+.v-application .error.lighten-4 {
+  background-color: var(--v-error-lighten4) !important;
+  border-color: var(--v-error-lighten4) !important;
+}
+.v-application .error--text.text--lighten-4 {
+  color: var(--v-error-lighten4) !important;
+  caret-color: var(--v-error-lighten4) !important;
+}
+.v-application .error.lighten-3 {
+  background-color: var(--v-error-lighten3) !important;
+  border-color: var(--v-error-lighten3) !important;
+}
+.v-application .error--text.text--lighten-3 {
+  color: var(--v-error-lighten3) !important;
+  caret-color: var(--v-error-lighten3) !important;
+}
+.v-application .error.lighten-2 {
+  background-color: var(--v-error-lighten2) !important;
+  border-color: var(--v-error-lighten2) !important;
+}
+.v-application .error--text.text--lighten-2 {
+  color: var(--v-error-lighten2) !important;
+  caret-color: var(--v-error-lighten2) !important;
+}
+.v-application .error.lighten-1 {
+  background-color: var(--v-error-lighten1) !important;
+  border-color: var(--v-error-lighten1) !important;
+}
+.v-application .error--text.text--lighten-1 {
+  color: var(--v-error-lighten1) !important;
+  caret-color: var(--v-error-lighten1) !important;
+}
+.v-application .error.darken-1 {
+  background-color: var(--v-error-darken1) !important;
+  border-color: var(--v-error-darken1) !important;
+}
+.v-application .error--text.text--darken-1 {
+  color: var(--v-error-darken1) !important;
+  caret-color: var(--v-error-darken1) !important;
+}
+.v-application .error.darken-2 {
+  background-color: var(--v-error-darken2) !important;
+  border-color: var(--v-error-darken2) !important;
+}
+.v-application .error--text.text--darken-2 {
+  color: var(--v-error-darken2) !important;
+  caret-color: var(--v-error-darken2) !important;
+}
+.v-application .error.darken-3 {
+  background-color: var(--v-error-darken3) !important;
+  border-color: var(--v-error-darken3) !important;
+}
+.v-application .error--text.text--darken-3 {
+  color: var(--v-error-darken3) !important;
+  caret-color: var(--v-error-darken3) !important;
+}
+.v-application .error.darken-4 {
+  background-color: var(--v-error-darken4) !important;
+  border-color: var(--v-error-darken4) !important;
+}
+.v-application .error--text.text--darken-4 {
+  color: var(--v-error-darken4) !important;
+  caret-color: var(--v-error-darken4) !important;
+}
+.v-application .info {
+  background-color: var(--v-info-base) !important;
+  border-color: var(--v-info-base) !important;
+}
+.v-application .info--text {
+  color: var(--v-info-base) !important;
+  caret-color: var(--v-info-base) !important;
+}
+.v-application .info.lighten-5 {
+  background-color: var(--v-info-lighten5) !important;
+  border-color: var(--v-info-lighten5) !important;
+}
+.v-application .info--text.text--lighten-5 {
+  color: var(--v-info-lighten5) !important;
+  caret-color: var(--v-info-lighten5) !important;
+}
+.v-application .info.lighten-4 {
+  background-color: var(--v-info-lighten4) !important;
+  border-color: var(--v-info-lighten4) !important;
+}
+.v-application .info--text.text--lighten-4 {
+  color: var(--v-info-lighten4) !important;
+  caret-color: var(--v-info-lighten4) !important;
+}
+.v-application .info.lighten-3 {
+  background-color: var(--v-info-lighten3) !important;
+  border-color: var(--v-info-lighten3) !important;
+}
+.v-application .info--text.text--lighten-3 {
+  color: var(--v-info-lighten3) !important;
+  caret-color: var(--v-info-lighten3) !important;
+}
+.v-application .info.lighten-2 {
+  background-color: var(--v-info-lighten2) !important;
+  border-color: var(--v-info-lighten2) !important;
+}
+.v-application .info--text.text--lighten-2 {
+  color: var(--v-info-lighten2) !important;
+  caret-color: var(--v-info-lighten2) !important;
+}
+.v-application .info.lighten-1 {
+  background-color: var(--v-info-lighten1) !important;
+  border-color: var(--v-info-lighten1) !important;
+}
+.v-application .info--text.text--lighten-1 {
+  color: var(--v-info-lighten1) !important;
+  caret-color: var(--v-info-lighten1) !important;
+}
+.v-application .info.darken-1 {
+  background-color: var(--v-info-darken1) !important;
+  border-color: var(--v-info-darken1) !important;
+}
+.v-application .info--text.text--darken-1 {
+  color: var(--v-info-darken1) !important;
+  caret-color: var(--v-info-darken1) !important;
+}
+.v-application .info.darken-2 {
+  background-color: var(--v-info-darken2) !important;
+  border-color: var(--v-info-darken2) !important;
+}
+.v-application .info--text.text--darken-2 {
+  color: var(--v-info-darken2) !important;
+  caret-color: var(--v-info-darken2) !important;
+}
+.v-application .info.darken-3 {
+  background-color: var(--v-info-darken3) !important;
+  border-color: var(--v-info-darken3) !important;
+}
+.v-application .info--text.text--darken-3 {
+  color: var(--v-info-darken3) !important;
+  caret-color: var(--v-info-darken3) !important;
+}
+.v-application .info.darken-4 {
+  background-color: var(--v-info-darken4) !important;
+  border-color: var(--v-info-darken4) !important;
+}
+.v-application .info--text.text--darken-4 {
+  color: var(--v-info-darken4) !important;
+  caret-color: var(--v-info-darken4) !important;
+}
+.v-application .success {
+  background-color: var(--v-success-base) !important;
+  border-color: var(--v-success-base) !important;
+}
+.v-application .success--text {
+  color: var(--v-success-base) !important;
+  caret-color: var(--v-success-base) !important;
+}
+.v-application .success.lighten-5 {
+  background-color: var(--v-success-lighten5) !important;
+  border-color: var(--v-success-lighten5) !important;
+}
+.v-application .success--text.text--lighten-5 {
+  color: var(--v-success-lighten5) !important;
+  caret-color: var(--v-success-lighten5) !important;
+}
+.v-application .success.lighten-4 {
+  background-color: var(--v-success-lighten4) !important;
+  border-color: var(--v-success-lighten4) !important;
+}
+.v-application .success--text.text--lighten-4 {
+  color: var(--v-success-lighten4) !important;
+  caret-color: var(--v-success-lighten4) !important;
+}
+.v-application .success.lighten-3 {
+  background-color: var(--v-success-lighten3) !important;
+  border-color: var(--v-success-lighten3) !important;
+}
+.v-application .success--text.text--lighten-3 {
+  color: var(--v-success-lighten3) !important;
+  caret-color: var(--v-success-lighten3) !important;
+}
+.v-application .success.lighten-2 {
+  background-color: var(--v-success-lighten2) !important;
+  border-color: var(--v-success-lighten2) !important;
+}
+.v-application .success--text.text--lighten-2 {
+  color: var(--v-success-lighten2) !important;
+  caret-color: var(--v-success-lighten2) !important;
+}
+.v-application .success.lighten-1 {
+  background-color: var(--v-success-lighten1) !important;
+  border-color: var(--v-success-lighten1) !important;
+}
+.v-application .success--text.text--lighten-1 {
+  color: var(--v-success-lighten1) !important;
+  caret-color: var(--v-success-lighten1) !important;
+}
+.v-application .success.darken-1 {
+  background-color: var(--v-success-darken1) !important;
+  border-color: var(--v-success-darken1) !important;
+}
+.v-application .success--text.text--darken-1 {
+  color: var(--v-success-darken1) !important;
+  caret-color: var(--v-success-darken1) !important;
+}
+.v-application .success.darken-2 {
+  background-color: var(--v-success-darken2) !important;
+  border-color: var(--v-success-darken2) !important;
+}
+.v-application .success--text.text--darken-2 {
+  color: var(--v-success-darken2) !important;
+  caret-color: var(--v-success-darken2) !important;
+}
+.v-application .success.darken-3 {
+  background-color: var(--v-success-darken3) !important;
+  border-color: var(--v-success-darken3) !important;
+}
+.v-application .success--text.text--darken-3 {
+  color: var(--v-success-darken3) !important;
+  caret-color: var(--v-success-darken3) !important;
+}
+.v-application .success.darken-4 {
+  background-color: var(--v-success-darken4) !important;
+  border-color: var(--v-success-darken4) !important;
+}
+.v-application .success--text.text--darken-4 {
+  color: var(--v-success-darken4) !important;
+  caret-color: var(--v-success-darken4) !important;
+}
+.v-application .warning {
+  background-color: var(--v-warning-base) !important;
+  border-color: var(--v-warning-base) !important;
+}
+.v-application .warning--text {
+  color: var(--v-warning-base) !important;
+  caret-color: var(--v-warning-base) !important;
+}
+.v-application .warning.lighten-5 {
+  background-color: var(--v-warning-lighten5) !important;
+  border-color: var(--v-warning-lighten5) !important;
+}
+.v-application .warning--text.text--lighten-5 {
+  color: var(--v-warning-lighten5) !important;
+  caret-color: var(--v-warning-lighten5) !important;
+}
+.v-application .warning.lighten-4 {
+  background-color: var(--v-warning-lighten4) !important;
+  border-color: var(--v-warning-lighten4) !important;
+}
+.v-application .warning--text.text--lighten-4 {
+  color: var(--v-warning-lighten4) !important;
+  caret-color: var(--v-warning-lighten4) !important;
+}
+.v-application .warning.lighten-3 {
+  background-color: var(--v-warning-lighten3) !important;
+  border-color: var(--v-warning-lighten3) !important;
+}
+.v-application .warning--text.text--lighten-3 {
+  color: var(--v-warning-lighten3) !important;
+  caret-color: var(--v-warning-lighten3) !important;
+}
+.v-application .warning.lighten-2 {
+  background-color: var(--v-warning-lighten2) !important;
+  border-color: var(--v-warning-lighten2) !important;
+}
+.v-application .warning--text.text--lighten-2 {
+  color: var(--v-warning-lighten2) !important;
+  caret-color: var(--v-warning-lighten2) !important;
+}
+.v-application .warning.lighten-1 {
+  background-color: var(--v-warning-lighten1) !important;
+  border-color: var(--v-warning-lighten1) !important;
+}
+.v-application .warning--text.text--lighten-1 {
+  color: var(--v-warning-lighten1) !important;
+  caret-color: var(--v-warning-lighten1) !important;
+}
+.v-application .warning.darken-1 {
+  background-color: var(--v-warning-darken1) !important;
+  border-color: var(--v-warning-darken1) !important;
+}
+.v-application .warning--text.text--darken-1 {
+  color: var(--v-warning-darken1) !important;
+  caret-color: var(--v-warning-darken1) !important;
+}
+.v-application .warning.darken-2 {
+  background-color: var(--v-warning-darken2) !important;
+  border-color: var(--v-warning-darken2) !important;
+}
+.v-application .warning--text.text--darken-2 {
+  color: var(--v-warning-darken2) !important;
+  caret-color: var(--v-warning-darken2) !important;
+}
+.v-application .warning.darken-3 {
+  background-color: var(--v-warning-darken3) !important;
+  border-color: var(--v-warning-darken3) !important;
+}
+.v-application .warning--text.text--darken-3 {
+  color: var(--v-warning-darken3) !important;
+  caret-color: var(--v-warning-darken3) !important;
+}
+.v-application .warning.darken-4 {
+  background-color: var(--v-warning-darken4) !important;
+  border-color: var(--v-warning-darken4) !important;
+}
+.v-application .warning--text.text--darken-4 {
+  color: var(--v-warning-darken4) !important;
+  caret-color: var(--v-warning-darken4) !important;
+}</style><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/Dashboard-157d7bc8.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VModel-50866c48.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/FrontService-6cbe18a7.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/InjectReactive-f44bd81e.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/provideInject-aa95fe5a.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/v5-f1daceb3.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/GraphicDashboard-9ff3aa15.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/LocalFontConfigDB-a4090556.js"><link rel="stylesheet" href="./Solinftec Flow_files/GraphicDashboard-51c4f0bc.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/ProvideReactive-c8730bd9.js"><link rel="stylesheet" href="./Solinftec Flow_files/Dashboard-d38927a4.css"><style>
+  .imageye-selected {
+    outline: 2px solid black !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+  }
+</style><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/Allocation-6a6dd81c.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/BaseNoHarvestWarning-fc8bd349.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/permission-fd4ded15.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/DetailEquipmentTruckModal-6e078d45.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/RouteFrameAsDialog-dcb1ca95.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/RoutesFrame-8ad09416.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/BaseInfiniteScrollSelect-33ffba32.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/debounce-2bc0d329.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VVirtualScroll-efc88187.js"><link rel="stylesheet" href="./Solinftec Flow_files/VVirtualScroll-da13dcb4.css"><link rel="stylesheet" href="./Solinftec Flow_files/BaseInfiniteScrollSelect-7aa75e3a.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/ThresherLayer-ff5cd6e9.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/LoadingPointsFieldsLayer-b0bff13f.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/Mapbox-1e8ecfde.js"><link rel="stylesheet" href="./Solinftec Flow_files/Mapbox-b86549e4.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/ThresherService-f29b6270.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/LiberatedFarmService-ec2e5677.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/RoutesV2Service-88aa194d.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/StoppageModal-0820cf8f.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/BaseDateTimePicker-51ea6c5a.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/lodash-0d0ea6b2.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VDatePicker-780db8c4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/index-d7703a2f.js"><link rel="stylesheet" href="./Solinftec Flow_files/index-7a62e779.css"><link rel="stylesheet" href="./Solinftec Flow_files/VDatePicker-debed3dc.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VTimePicker-6b1bb0be.js"><link rel="stylesheet" href="./Solinftec Flow_files/VTimePicker-57fc4279.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/EquipmentCardMain-dd1d95d4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/BaseTooltip-e1da82ff.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/EquipmentService-b44c2f71.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/dateHelper-8b4719ef.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/WarningService-539485d8.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/CrudAllocationService-ae0c8119.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VRadio-0f7d42d9.js"><link rel="stylesheet" href="./Solinftec Flow_files/VRadio-3845552c.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VCheckbox-d0615d40.js"><link rel="stylesheet" href="./Solinftec Flow_files/VCheckbox-9020f9ce.css"><link rel="stylesheet" href="./Solinftec Flow_files/StoppageModal-c2e4ff47.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/LiberatedFarmFields-1041152c.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/FieldService-07966759.js"><link rel="stylesheet" href="./Solinftec Flow_files/LiberatedFarmFields-e850684c.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/AllocationApiService-46d2ae20.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/RouteDetourMap-540b7733.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VExpansionPanelHeader-dce23945.js"><link rel="stylesheet" href="./Solinftec Flow_files/VExpansionPanelHeader-5c8f6f1c.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/SymbolsLayers-c2d32e4b.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/RoutesLayers-01e1f101.js"><link rel="stylesheet" href="./Solinftec Flow_files/RouteDetourMap-f6238e74.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/Maintenance-e2265c5c.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/ReasonService-8f6e86f2.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/OperationService-ef4dd0b1.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/FarmRouteService-e773bc98.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/WarningRepositoryService-859de334.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/AllocationService-7ec3dfec.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VTooltip-2ae434ad.js"><link rel="stylesheet" href="./Solinftec Flow_files/VTooltip-6701f8f4.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/LoadTypeService-481f9bbf.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VAutocomplete-06450729.js"><link rel="stylesheet" href="./Solinftec Flow_files/VAutocomplete-74d827f8.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/MonitoringRoutesService-ff05a1f6.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/Loading-47c3c3e1.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/EquipmentRouteService-4278077d.js"><link rel="stylesheet" href="./Solinftec Flow_files/DetailEquipmentTruckModal-db54b7fc.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/GenericMenu-23dd3d57.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/VCombobox-52e2da2a.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/vue-drag-drop.common-b7ac7c57.js"><link rel="stylesheet" href="./Solinftec Flow_files/vue-drag-drop-0ed0d1d3.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/FarmLiberatePathService-f66746d4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/FunctionService-c8652cf8.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/LiberatedFarmSelector-e065ea02.js"><link rel="stylesheet" href="./Solinftec Flow_files/LiberatedFarmSelector-4c5d6055.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/FarmService-a407bb5e.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/ParameterFrontLoadTypeService-3829a0f8.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/TrailerStockAllocationService-460ce098.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/HarvestOrderService-3c2d5836.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/BaseInfiniteAutoComplete-2b116312.js"><link rel="stylesheet" href="./Solinftec Flow_files/Allocation-d8a9ca48.css"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/WebNotificationsSSE-c45d6cc8.js"><link rel="modulepreload" as="script" crossorigin="" href="./Solinftec Flow_files/index-8dbd7766.js.download"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/Notifications-144c8e23.js"><link rel="modulepreload" as="script" crossorigin="" href="https://flow.saas-solinftec.com/assets/PendingAllocationsNotifications-418d2fa7.js"></head>
+  <body>
+    <noscript>
+      <strong>We're sorry but this app doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div data-v-d2de37d1="" data-app="true" class="v-application v-application--is-ltr theme--light" id="app"><div class="v-application--wrap"><div data-v-d2de37d1=""><!----><header data-v-c964090b="" class="navbar v-sheet theme--dark v-toolbar v-toolbar--dense v-app-bar v-app-bar--fixed v-app-bar--is-scrolled" data-booted="true" style="height: 48px; margin-top: 0px; transform: translateY(0px); left: 0px; right: 0px;"><div class="v-toolbar__content" style="height: 48px;"><a data-v-c964090b="" href="https://flow.saas-solinftec.com/" class="navbar__logo py-3 px-4 router-link-exact-active router-link-active" aria-current="page"><img data-v-c964090b="" src="./Solinftec Flow_files/logo-e8a485cb.svg" alt="Solinftec Flow"></a><div data-v-c964090b="" class="d-flex"><span data-v-c964090b="" class="v-badge v-badge--overlap theme--dark" style="height: 100%;"><a data-v-c964090b="" href="https://flow.saas-solinftec.com/" class="navbar__link navbar_button text-uppercase px-4 navbar__link--exact-active router-link-active" aria-current="page" style="text-wrap: nowrap;"> Dashboard </a><span class="v-badge__wrapper"><span aria-atomic="true" aria-label="Distintivo" aria-live="polite" role="status" class="v-badge__badge red" style="inset: auto auto calc(100% - 12px) calc(100% - 12px); display: none;"></span></span></span><span data-v-c964090b="" class="v-badge v-badge--overlap theme--dark" style="height: 100%;"><div data-v-c964090b="" exact-active-class="navbar__link--exact-active" class="navbar__link navbar_button text-uppercase px-4" style="cursor: pointer;"><p data-v-c964090b="" class="my-auto mr-auto">Ferramentas</p><i data-v-c964090b="" aria-hidden="true" class="v-icon notranslate v-icon--right mdi mdi-chevron-down theme--dark" style="font-size: 16px;"></i></div><div data-v-c964090b="" class="v-menu"></div><span class="v-badge__wrapper"><span aria-atomic="true" aria-label="Distintivo" aria-live="polite" role="status" class="v-badge__badge red" style="inset: auto auto calc(100% - 12px) calc(100% - 12px); display: none;"></span></span></span><span data-v-c964090b="" class="v-badge v-badge--overlap theme--dark" style="height: 100%;"><a data-v-c964090b="" href="https://flow.saas-solinftec.com/consultation" class="navbar__link navbar_button text-uppercase px-4" style="text-wrap: nowrap;"> Consultas </a><span class="v-badge__wrapper"><span aria-atomic="true" aria-label="Distintivo" aria-live="polite" role="status" class="v-badge__badge red" style="inset: auto auto calc(100% - 12px) calc(100% - 12px); display: none;"></span></span></span><span data-v-c964090b="" class="v-badge v-badge--overlap theme--dark" style="height: 100%;"><a data-v-c964090b="" href="https://flow.saas-solinftec.com/approvals" class="navbar__link navbar_button text-uppercase px-4" style="text-wrap: nowrap;"> Aprovar Rotas </a><span class="v-badge__wrapper"><span aria-atomic="true" aria-label="Distintivo" aria-live="polite" role="status" class="v-badge__badge red" style="inset: auto auto calc(100% - 12px) calc(100% - 12px); display: none;"></span></span></span></div><div data-v-c964090b="" class="spacer"></div><div data-v-c964090b=""><div exact="" role="button" aria-haspopup="true" aria-expanded="false" class="navbar_button font-weight-light d-inline-flex px-2"><i aria-hidden="true" class="v-icon notranslate v-icon--dense mdi mdi-office-building theme--dark"></i><span class="ml-2"> BRANCO PERES </span><i aria-hidden="true" class="v-icon notranslate v-icon--right mdi mdi-chevron-down theme--dark" style="font-size: 16px;"></i></div><div class="v-menu"><!----></div><div class="v-dialog__container pa-2"><!----></div></div><div data-v-c964090b="" class="mx-2 d-inline-flex"><i aria-hidden="true" class="v-icon notranslate v-icon--left v-icon--dense mdi mdi-sprout theme--dark"></i> 2026/27 </div><!----><div data-v-c964090b=""><div exact="" exact-active-class="navbar__link--exact-active" title="Português PT-BR" role="button" aria-haspopup="true" aria-expanded="false" class="navbar_button font-weight-light px-2"><div class="d-inline-flex">🇧🇷 <i aria-hidden="true" class="v-icon notranslate v-icon--right mdi mdi-chevron-down theme--dark" style="font-size: 16px;"></i></div></div><div class="v-menu"><!----></div></div><span data-v-c964090b="" class="v-badge v-badge--bordered v-badge--overlap theme--dark"><div data-v-c964090b="" exact="" exact-active-class="navbar__link--exact-active" role="button" aria-haspopup="true" aria-expanded="false" class="navbar__link navbar_button navbar__link--icon"><i data-v-c964090b="" aria-hidden="true" class="v-icon notranslate font-weight-light v-icon--dense mdi mdi-bell theme--dark"></i></div><div data-v-c964090b="" class="v-menu"></div><span class="v-badge__wrapper"><span aria-atomic="true" aria-label="Distintivo" aria-live="polite" role="status" class="v-badge__badge red" style="inset: auto auto calc(100% - 25px) calc(100% - 15px); display: none;"></span></span></span><div data-v-c964090b="" class="v-menu"><!----></div><div data-v-c964090b="" exact="" exact-active-class="navbar__link--exact-active" role="button" aria-haspopup="true" aria-expanded="false" class="navbar__link navbar_button font-weight-light px-2"><div data-v-c964090b=""> Rafael Silva </div><i data-v-c964090b="" aria-hidden="true" class="v-icon notranslate v-icon--right mdi mdi-chevron-down theme--dark" style="font-size: 16px;"></i></div><div data-v-c964090b="" class="v-dialog__container"><!----></div><div data-v-0e9619de="" data-v-c964090b="" class="v-dialog__container" max-height="650px"><!----></div><button data-v-0e9619de="" type="button" class="v-btn v-btn--icon v-btn--round theme--dark v-size--default" role="button" aria-haspopup="true" aria-expanded="false"><span class="v-btn__content"><i data-v-0e9619de="" aria-hidden="true" class="v-icon notranslate mdi mdi-help-circle theme--dark"></i></span></button><!----></div></header><main class="v-main" id="v-main" data-booted="true" style="padding: 48px 0px 0px;"><div class="v-main__wrap"><div data-v-af4f1a0b="" data-v-d2de37d1="" layout="LayoutDefault"><div data-v-af4f1a0b="" id="fullscreenEl"><div data-v-af4f1a0b="" class="row ma-0"><div data-v-af4f1a0b="" class="v-tabs core-tabs-container v-tabs--grow theme--light"><div role="tablist" class="v-item-group theme--light v-slide-group v-tabs-bar primary--text" data-booted="true"><div class="v-slide-group__prev v-slide-group__prev--disabled"><!----></div><div class="v-slide-group__wrapper"><div class="v-slide-group__content v-tabs-bar__content"><div class="v-tabs-slider-wrapper" style="height: 2px; left: 2px; width: 623px;"><div class="v-tabs-slider"></div></div><div data-v-af4f1a0b="" tabindex="0" aria-selected="true" role="tab" class="v-tab v-tab--active"><i data-v-af4f1a0b="" aria-hidden="true" class="v-icon notranslate pr-2 mdi mdi-office-building theme--light"></i> Unidade </div><div data-v-af4f1a0b="" tabindex="0" aria-selected="false" role="tab" class="v-tab"><i data-v-af4f1a0b="" aria-hidden="true" class="v-icon notranslate pr-2 mdi mdi-layers theme--light"></i> Consolidado </div><div data-v-af4f1a0b="" class="spacer"></div><div data-v-af4f1a0b="" class="d-flex align-center mb-4 ml-4 mt-1"><span data-v-af4f1a0b="" class="v-badge v-badge--bordered v-badge--left v-badge--overlap theme--light"><button data-v-af4f1a0b="" type="button" class="v-btn v-btn--is-elevated v-btn--has-bg theme--light v-size--default primary pa-2 mr-4 white--text text--darken-3" aria-haspopup="true" aria-expanded="false" style="min-width: fit-content !important;"><span class="v-btn__content"><i data-v-af4f1a0b="" aria-hidden="true" class="v-icon notranslate mdi mdi-filter theme--light"></i> Filtrar Frentes </span></button><span class="v-badge__wrapper"><span aria-atomic="true" aria-label="Distintivo" aria-live="polite" role="status" class="v-badge__badge primary" style="inset: auto calc(100% - 6px) calc(100% - 20px) auto;">4</span></span></span><div data-v-af4f1a0b="" class="v-menu"></div><button data-v-af4f1a0b="" type="button" class="pa-2 grey--text text--darken-3 v-btn v-btn--is-elevated v-btn--has-bg theme--light v-size--default" style="min-width: fit-content !important;"><span class="v-btn__content"><i data-v-af4f1a0b="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i></span></button><div data-v-7994043c="" data-v-af4f1a0b="" class="mainBtn ml-2"><button data-v-7994043c="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default" role="button" aria-haspopup="true" aria-expanded="false"><span class="v-btn__content"><i data-v-7994043c="" aria-hidden="true" class="v-icon notranslate gray--text mdi mdi-cog theme--light"></i></span></button><div data-v-7994043c="" class="v-menu"><!----></div></div></div></div></div><div class="v-slide-group__next v-slide-group__next--disabled"><!----></div></div></div><div data-v-af4f1a0b="" class="v-window v-item-group theme--light v-tabs-items"><div class="v-window__container"><div data-v-af4f1a0b="" class="v-window-item dashboard-data-source v-window-item--active" id="0"><div data-v-af4f1a0b=""><div data-v-af4f1a0b=""><div data-v-af4f1a0b=""><div data-v-a8b38122="" data-v-af4f1a0b=""><div data-v-a8b38122="" class="row no-gutters"><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-grass theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 6978 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Entregue" class="text-truncate mb-0 text-subtitle-2"> Entregue </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-grass theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 9500 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Meta Dia" class="text-truncate mb-0 text-subtitle-2"> Meta Dia </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-grass theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 8358 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Previsão Entrega" class="text-truncate mb-0 text-subtitle-2"> Previsão Entrega </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark amber darken-1" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-grass theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 349 <span data-v-ce7173aa="" class="text-subtitle-2">T/H</span></p><p data-v-ce7173aa="" title="Entregue por Hora" class="text-truncate mb-0 text-subtitle-2"> Entregue por Hora </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-grass theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 396 <span data-v-ce7173aa="" class="text-subtitle-2">T/H</span></p><p data-v-ce7173aa="" title="Meta" class="text-truncate mb-0 text-subtitle-2"> Meta </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-grass theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 398 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Consumo Médio por Hora" class="text-truncate mb-0 text-subtitle-2"> Consumo Médio por Hora </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-av-timer theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 20:02:07 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Data/Hora Último Processamento" class="text-truncate mb-0 text-subtitle-2"> Data/Hora Último Processamento </p><!----><!----></div></div></div></div><div data-v-a8b38122="" class="row no-gutters"><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-valve theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 4492 <span data-v-ce7173aa="" class="text-subtitle-2">T/H</span></p><p data-v-ce7173aa="" title="Vazão Frente" class="text-truncate mb-0 text-subtitle-2"> Vazão Frente </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-valve theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 5000 <span data-v-ce7173aa="" class="text-subtitle-2">T/H</span></p><p data-v-ce7173aa="" title="Vazão Colhedora" class="text-truncate mb-0 text-subtitle-2"> Vazão Colhedora </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-valve theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 4692 <span data-v-ce7173aa="" class="text-subtitle-2">T/H</span></p><p data-v-ce7173aa="" title="Vazão Transbordo" class="text-truncate mb-0 text-subtitle-2"> Vazão Transbordo </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-middleware theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 34 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Densidade Média" class="text-truncate mb-0 text-subtitle-2"> Densidade Média </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-ray-vertex theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 22 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Raio Médio Unidade" class="text-truncate mb-0 text-subtitle-2"> Raio Médio Unidade </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-home-silo theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 828 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Estoque" class="text-truncate mb-0 text-subtitle-2"> Estoque </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 87px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-clock-outline theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 01:26:22 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Tempo Médio de Indústria" class="text-truncate mb-0 text-subtitle-2"> Tempo Médio de Indústria </p><!----><!----></div></div></div></div><div data-v-a8b38122="" class="row no-gutters"><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-truck-check-outline theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 23 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Caminhões Disponíveis" class="text-truncate mb-0 text-subtitle-2"> Caminhões Disponíveis </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-arrow-right theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 2-134 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Caminhões Indo" class="text-truncate mb-0 text-subtitle-2"> Caminhões Indo </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-truck-cargo-container theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 10-679 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Caminhões Carregando" class="text-truncate mb-0 text-subtitle-2"> Caminhões Carregando </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-arrow-left theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 5-352 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Caminhões Voltando" class="text-truncate mb-0 text-subtitle-2"> Caminhões Voltando </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-basket-unfill theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 6-389 <span data-v-ce7173aa="" class="text-subtitle-2">T</span></p><p data-v-ce7173aa="" title="Alocações Indústria" class="text-truncate mb-0 text-subtitle-2"> Alocações Indústria </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-stop-circle-outline theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 2 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Caminhões Parados" class="text-truncate mb-0 text-subtitle-2"> Caminhões Parados </p><!----><!----></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-truck-alert theme--dark"></i><!----><p data-v-ce7173aa="" title="Carretas" class="text-truncate mb-0 text-subtitle-2"> Carretas </p><hr data-v-ce7173aa="" role="separator" aria-orientation="horizontal" class="mt-2 mr-7 v-divider theme--dark"><div data-v-ce7173aa="" class="row row--dense"><div data-v-ce7173aa="" class="col"><p data-v-ce7173aa="" class="mb-0 pt-4 pr-1 text-h4 font-weight-black"> 26 </p><p data-v-ce7173aa="" title="Carregadas" class="mb-0 text-subtitle-2 text-truncate justify-center"> Carregadas </p></div><div data-v-ce7173aa="" class="col"><p data-v-ce7173aa="" class="mb-0 pt-4 pr-1 text-h4 font-weight-black"> 44 </p><p data-v-ce7173aa="" title="Vazias" class="mb-0 text-subtitle-2 text-truncate justify-center"> Vazias </p></div></div></div></div></div><div data-v-a8b38122="" class="ma-1 col col-1.5"><div data-v-ce7173aa="" data-v-a8b38122=""><div data-v-ce7173aa="" class="px-4 pt-2 v-card v-sheet theme--dark teal darken-3" style="height: 125px;"><i data-v-ce7173aa="" aria-hidden="true" class="v-icon notranslate card-icon mdi mdi-truck theme--dark"></i><p data-v-ce7173aa="" class="mb-0 pt-3 pr-1 text-h4 font-weight-black text-truncate"> 0 <span data-v-ce7173aa="" class="text-subtitle-2"></span></p><p data-v-ce7173aa="" title="Necessidade de Caminhão" class="text-truncate mb-0 text-subtitle-2"> Necessidade de Caminhão </p><!----><!----></div></div></div></div></div><div data-v-af4f1a0b="" class="row mt-1"><div data-v-af4f1a0b="" class="col-md-4 col-lg-3 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119820" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 446px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="446" height="400" style="position: absolute; left: 0px; top: 0px; width: 446px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(212px, 127px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F3</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#64DD17;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Colhedoras Disponíveis</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">4</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#FFD600;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Colhedoras Paradas</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">0</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-3 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119821" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 446px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="446" height="400" style="position: absolute; left: 0px; top: 0px; width: 446px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(206px, 166px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F3</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#64DD17;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Transbordos Disponíveis</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">8</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#FFD600;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Transbordos Parados</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">1</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-3 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119822" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 446px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="446" height="400" style="position: absolute; left: 0px; top: 0px; width: 446px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(148px, 110px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F3</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#0091EA;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Vazão Colhedora</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">1778</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#B71C1C;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Exced. Colhedora</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">222</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#00C853;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Vazão Transbordo Informado</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">1778</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#D50000;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Exced. Transbordo</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">0</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#FF6D00;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Contig. TCH/Informado</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">0</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#F2B73F;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Meta</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">146</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-3 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119823" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 446px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="446" height="400" style="position: absolute; left: 0px; top: 0px; width: 446px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(140px, 148px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F1</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#0091EA;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Necessidade de Caminhão</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">0</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#FF6D00;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Realizados</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">6</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#DC143C;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Raio</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">32.59</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-2 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119824" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 278px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: pointer;"><canvas data-zr-dom-id="zr_0.0" width="278" height="400" style="position: absolute; left: 0px; top: 0px; width: 278px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(8px, 168px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F1</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#6200EA;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Indo</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">51</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#616161;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Aguardando Carregamento</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">67</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#FFD600;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Carregando</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">37</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#64DD17;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Voltando</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">81</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-3 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119825" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 446px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="446" height="400" style="position: absolute; left: 0px; top: 0px; width: 446px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(225px, 257px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F3</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#0091EA;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Ton. Entregue Dia</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">2498</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#FFD600;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Meta Atual</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">404</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#616161;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Meta Restante Dia</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">598</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#000000;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Previsão Dia</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">3010</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-2 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119826" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 278px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="278" height="400" style="position: absolute; left: 0px; top: 0px; width: 278px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(75px, 172px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;"> F2</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#0091EA;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Densidade Média</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">31</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-3 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119827" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 446px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: pointer;"><canvas data-zr-dom-id="zr_0.0" width="446" height="400" style="position: absolute; left: 0px; top: 0px; width: 446px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; background-color: rgb(255, 255, 255); border-width: 1px; border-radius: 4px; color: rgb(102, 102, 102); font: 14px / 21px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(245px, 141px, 0px); border-color: rgb(255, 255, 255); pointer-events: none; visibility: hidden; opacity: 0;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="font-size:14px;color:#666;font-weight:400;line-height:1;">Em 2 H</div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#7A0101;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Cana a Entregar</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">555</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="margin: 10px 0 0;line-height:1;"><div style="margin: 0px 0 0;line-height:1;"><span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#D50000;"></span><span style="font-size:14px;color:#666;font-weight:400;margin-left:2px">Cana Projetado</span><span style="float:right;margin-left:20px;font-size:14px;color:#666;font-weight:900">0</span><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div><div style="clear:both"></div></div></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div><div data-v-af4f1a0b="" class="col-md-4 col-lg-2 col-6"><div data-v-af4f1a0b=""><div data-v-d3273b99="" style="height: 400px;"><div data-v-d3273b99="" class="chart-container"><div data-v-d3273b99="" _echarts_instance_="ec_1793481119828" style="height: 100%; width: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 278px; height: 400px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0.0" width="278" height="400" style="position: absolute; left: 0px; top: 0px; width: 278px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div><button data-v-d3273b99="" type="button" class="v-btn v-btn--icon v-btn--round theme--light v-size--default secondary--text"><span class="v-btn__content"><i data-v-d3273b99="" aria-hidden="true" class="v-icon notranslate mdi mdi-crop-free theme--light"></i><!----></span></button></div></div></div></div></div></div></div></div></div><!----></div></div></div></div><div data-v-af4f1a0b="" class="v-dialog__container"><!----></div><!----></div></div></main><div class="v-snack v-snack--has-background v-snack--right v-snack--top"><div class="v-snack__wrapper v-sheet theme--dark" style="display: none;"><div role="status" aria-live="polite" class="v-snack__content">  </div><div class="v-snack__action "><!----><button type="button" class="v-btn v-btn--icon v-btn--round theme--dark v-size--default v-snack__btn"><span class="v-btn__content"><i aria-hidden="true" class="v-icon notranslate mdi mdi-close theme--dark"></i></span></button></div></div></div><div class="vue-portal-target"></div></div><div data-v-d2de37d1="" class="v-snack v-snack--bottom v-snack--has-background v-snack--right v-snack--vertical"><div class="v-snack__wrapper v-sheet theme--dark primary" style="display: none;"><div role="status" aria-live="polite" class="v-snack__content"> Uma nova versão do Flow Web está disponível, clique em atualizar para obtê-la. </div><div class="v-snack__action "><button data-v-d2de37d1="" type="button" class="v-btn v-btn--outlined v-btn--text theme--dark v-size--default v-snack__btn"><span class="v-btn__content"> Atualizar </span></button></div></div></div></div><div data-v-c964090b="" role="menu" class="v-menu__content theme--light v-menu__content--fixed " style="min-width: 52px; top: 45px; left: 1464px; transform-origin: left top; z-index: 0; display: none;"><div data-v-c964090b="" style="background: 0% 0% no-repeat padding-box padding-box rgb(255, 255, 255);"><div data-v-c964090b="" class="v-card v-sheet theme--light" style="width: 420px;"><div class="v-card__title"> Central de alertas </div><!----><hr role="separator" aria-orientation="horizontal" class="v-divider theme--light"><div class="v-card__text pa-0 pt-3"><div class="v-tabs px-4 v-tabs--fixed-tabs theme--light"><div role="tablist" class="v-item-group theme--light v-slide-group v-tabs-bar primary--text" data-booted="true"><div class="v-slide-group__prev v-slide-group__prev--disabled"><!----></div><div class="v-slide-group__wrapper"><div class="v-slide-group__content v-tabs-bar__content"><div class="v-tabs-slider-wrapper" style="height: 2px; left: 0px; width: 0px;"><div class="v-tabs-slider"></div></div><div tabindex="0" aria-selected="true" role="tab" class="px-0 font-weight-bold v-tab v-tab--active"><i aria-hidden="true" class="v-icon notranslate v-icon--left mdi mdi-alert-outline theme--light" style="font-size: 16px;"></i> Emergenciais </div><div tabindex="0" aria-selected="false" role="tab" class="px-0 font-weight-bold v-tab"><i aria-hidden="true" class="v-icon notranslate v-icon--left mdi mdi-bell-outline theme--light" style="font-size: 16px;"></i> Normais </div></div></div><div class="v-slide-group__next v-slide-group__next--disabled"><!----></div></div></div><div class="v-window pb-4 v-item-group theme--light v-tabs-items" style="max-height: 600px; overflow-y: auto;"><div class="v-window__container"><div class="v-window-item px-4 v-window-item--active"><div class="mt-5 mb-3 text-center"> Sem notificações no momento. </div></div><!----></div></div></div><!----></div></div></div><div data-v-c964090b="" role="menu" class="v-menu__content theme--light v-menu__content--fixed " style="min-width: 143px; top: 48px; left: 253px; transform-origin: left top; z-index: 8; display: none;"><div data-v-c964090b="" class="v-list v-sheet theme--dark v-list--dense"><a data-v-c964090b="" href="https://flow.saas-solinftec.com/allocation" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-241" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Alocações </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/trafficMonitoring" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-243" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Monitoramento do Tráfego </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/routes" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-245" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Trajetos </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/routesV2?start_at=rotogram&amp;tab=1" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-247" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Rotograma </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/routesV2?start_at=spatial_logistic" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-249" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Logística Espacial </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/harvestTurns" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-251" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Virada de Safra </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/alertsManagement" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-253" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Gerenciamento de Alertas </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/consultation/stoppedEquipmentChart?tab=1" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-255" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Dashboard Manutenção </div></div></a><a data-v-c964090b="" href="https://flow.saas-solinftec.com/harvestOrder" class="overflow-y-auto navbar__link navbar_button" style="text-decoration: none;"><div data-v-c964090b="" tabindex="-1" id="list-item-257" class="py-1 v-list-item theme--dark"><div data-v-c964090b="" class="v-list-item__title"> Ordem de Colheita </div></div></a></div></div><div data-v-af4f1a0b="" role="menu" class="v-menu__content theme--light " style="min-width: 194px; top: 496px; left: 1673px; transform-origin: left top; z-index: 8; display: none;"><div data-v-af4f1a0b="" class="v-list filtered-fronts-list v-sheet theme--light"><div data-v-af4f1a0b="" tabindex="-1" id="list-item-1581" class="v-list-item theme--light"><div data-v-af4f1a0b="" class="v-list-item__title">Frentes Filtradas</div></div><div data-v-af4f1a0b="" tabindex="-1" id="list-item-1582" class="v-list-item theme--light"><div data-v-af4f1a0b="" class="v-list-item__subtitle">1-BRANCO PERES - FRENTE 1</div></div><div data-v-af4f1a0b="" tabindex="-1" id="list-item-1583" class="v-list-item theme--light"><div data-v-af4f1a0b="" class="v-list-item__subtitle">2-BRANCO PERES - FRENTE 2</div></div><div data-v-af4f1a0b="" tabindex="-1" id="list-item-1584" class="v-list-item theme--light"><div data-v-af4f1a0b="" class="v-list-item__subtitle">3-BRANCO PERES - FRENTE 3</div></div><div data-v-af4f1a0b="" tabindex="-1" id="list-item-1585" class="v-list-item theme--light"><div data-v-af4f1a0b="" class="v-list-item__subtitle">0-BRANCO PERES - FRENTE NAO CADASTRADA</div></div></div></div></div>
+    
+    
+    <script src="./Solinftec Flow_files/enterprise.js.download"></script>
+  
+
+<div><div><div class="Vue-Toastification__container top-left"></div></div><div><div class="Vue-Toastification__container top-center"></div></div><div><div class="Vue-Toastification__container top-right"></div></div><div><div class="Vue-Toastification__container bottom-left"></div></div><div><div class="Vue-Toastification__container bottom-center"></div></div><div><div class="Vue-Toastification__container bottom-right"></div></div></div></body></html>
