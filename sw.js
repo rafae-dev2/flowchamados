@@ -1,5 +1,5 @@
-/* Branco Peres · Service Worker v5 — cache saneado e validação MIME estrita para imagens */
-const CACHE = 'chamados-controle-v5-clean-logo';
+/* Branco Peres · Service Worker v6 — inclui Boletim Executivo 360° e validação MIME estrita */
+const CACHE = 'chamados-controle-v6-boletim-360';
 const APP_SHELL = ['/', '/index.html'];
 
 function isImageAsset(url) {
