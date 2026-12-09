@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Branco Peres · Boletim Executivo 360° (v2.0)
+   Branco Peres · Chamados Críticos Flow (v3.0)
    Módulo JS isolado — Sem alterações nos bundles minificados existentes.
    - Item próprio no menu lateral (#boletim-executivo-360)
    - Leitura automática: fetch passivo Supabase -> IndexedDB -> localStorage ->
@@ -23,7 +23,7 @@
   var THEME_OVERRIDE_KEY = 'bp360_theme_override_v1';
   var LOGO_URL = '/assets/bp360-agribusiness-lockup.jpg';
   var CSS_URL = '/assets/boletim-executivo-360.css';
-  var REPORT_VERSION = 'v2.1';
+  var REPORT_VERSION = 'v3.0';
 
   /* Escala 6x2 — mesma âncora do bundle principal (2025-12-31, ciclo 24 dias) */
   var ESCALA_EPOCH = Date.UTC(2025, 11, 31);
@@ -2185,6 +2185,116 @@
       '<span style="display:none;width:58px;height:58px">' + FALLBACK_LOGO_SVG + '</span>';
   }
 
+  function renderHealthGaugeSvg(score, tierLabel, tierCls, isDark) {
+    var s = clamp(0, 100, Number(score) || 0);
+    var r = 74;
+    var cx = 110;
+    var cy = 104;
+    var halfCirc = Math.PI * r;
+    var fillLen = (s / 100) * halfCirc;
+    var angleRad = Math.PI * (1 - s / 100);
+    var dotX = cx + r * Math.cos(angleRad);
+    var dotY = cy - r * Math.sin(angleRad);
+    var strokeColor = tierCls === 'ok' ? '#15803d' : (tierCls === 'good' ? '#b48228' : (tierCls === 'warn' ? '#d97706' : '#b91c1c'));
+    var trackColor = isDark ? 'rgba(164,198,180,0.16)' : '#e6eee9';
+    var inkColor = isDark ? '#edf4f0' : '#0e1f18';
+    var mutedColor = isDark ? '#8ba69a' : '#5f756b';
+
+    return '<svg class="bp360-gauge-svg" viewBox="0 0 220 124" role="img" aria-label="Health Score ' + s + ' de 100">' +
+      '<defs>' +
+      '<linearGradient id="bp360GaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+      '<stop offset="0%" stop-color="#b91c1c"/>' +
+      '<stop offset="48%" stop-color="#d49d20"/>' +
+      '<stop offset="100%" stop-color="#0f6d3d"/>' +
+      '</linearGradient>' +
+      '</defs>' +
+      // Background semicircle track
+      '<path d="M 36 104 A 74 74 0 0 1 184 104" fill="none" stroke="' + trackColor + '" stroke-width="14" stroke-linecap="round"/>' +
+      // Active arc
+      '<path d="M 36 104 A 74 74 0 0 1 184 104" fill="none" stroke="url(#bp360GaugeGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + fillLen.toFixed(1) + ' ' + (halfCirc + 4).toFixed(1) + '"/>' +
+      // Score indicator dot
+      '<circle cx="' + dotX.toFixed(1) + '" cy="' + dotY.toFixed(1) + '" r="6.5" fill="#ffffff" stroke="' + strokeColor + '" stroke-width="3.2"/>' +
+      // Scale ticks 0 / 50 / 100
+      '<text x="26" y="119" font-size="9.5" font-weight="700" fill="' + mutedColor + '" font-family="JetBrains Mono,monospace">0</text>' +
+      '<text x="110" y="19" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + mutedColor + '" font-family="JetBrains Mono,monospace">50</text>' +
+      '<text x="194" y="119" text-anchor="end" font-size="9.5" font-weight="700" fill="' + mutedColor + '" font-family="JetBrains Mono,monospace">100</text>' +
+      // Center score number
+      '<text x="110" y="84" text-anchor="middle" font-size="34" font-weight="800" fill="' + inkColor + '" font-family="Plus Jakarta Sans,Inter,sans-serif">' + s + '</text>' +
+      '<text x="110" y="102" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2" fill="' + strokeColor + '" font-family="JetBrains Mono,monospace">' + esc(String(tierLabel || '').toUpperCase()) + '</text>' +
+      '</svg>';
+  }
+
+  function renderImpactDonutSvg(critOnly, impOnly, naoImp, total, isDark) {
+    var t = Math.max(1, Number(total) || 0);
+    var r = 46;
+    var circ = 2 * Math.PI * r;
+    var segs = [
+      { label: 'Crítico', count: critOnly, color: '#b91c1c' },
+      { label: 'Impactante', count: impOnly, color: '#d97706' },
+      { label: 'Não Impactante', count: Math.max(0, naoImp), color: '#0f6d3d' }
+    ];
+    var offset = 0;
+    var arcs = segs.map(function (seg) {
+      if (!seg.count) return '';
+      var len = (seg.count / t) * circ;
+      var out = '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + seg.color + '" stroke-width="15" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len + 1).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 64 64)"/>';
+      offset += len;
+      return out;
+    }).join('');
+    var track = isDark ? 'rgba(164,198,180,0.12)' : '#e8efeb';
+    var ink = isDark ? '#edf4f0' : '#0e1f18';
+    var muted = isDark ? '#8ba69a' : '#5f756b';
+
+    var svg = '<svg class="bp360-donut-svg" viewBox="0 0 128 128" role="img" aria-label="Distribuição de impacto">' +
+      '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="15"/>' +
+      arcs +
+      '<text x="64" y="61" text-anchor="middle" font-size="20" font-weight="800" fill="' + ink + '" font-family="Plus Jakarta Sans,Inter,sans-serif">' + fmtInt(total) + '</text>' +
+      '<text x="64" y="75" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="0.9" fill="' + muted + '" font-family="JetBrains Mono,monospace">CHAMADOS</text>' +
+      '</svg>';
+
+    var legend = '<div class="bp360-donut-legend">' + segs.map(function (seg) {
+      var p = total ? pct(seg.count, total) : 0;
+      return '<div class="bp360-donut-item">' +
+        '<span class="bp360-donut-sw" style="background:' + seg.color + '"></span>' +
+        '<span class="bp360-donut-lbl">' + seg.label + '</span>' +
+        '<strong class="bp360-mono bp360-donut-val">' + fmtInt(seg.count) + '</strong>' +
+        '<span class="bp360-mono bp360-donut-pct">' + fmtDec(p, 0) + '%</span>' +
+        '</div>';
+    }).join('') + '</div>';
+
+    return '<div class="bp360-donut-wrap">' + svg + legend + '</div>';
+  }
+
+  function renderPodiumStrip(items, mode) {
+    if (!items || !items.length) return '';
+    var top3 = items.slice(0, 3);
+    var medals = ['1º', '2º', '3º'];
+    return '<div class="bp360-podium">' + top3.map(function (it, idx) {
+      var isFrota = mode === 'frota';
+      var drillType = isFrota ? 'frota' : 'operador';
+      var drillVal = isFrota ? it.frota : it.key;
+      var title = isFrota ? ('Frota ' + it.frota) : it.name;
+      var sub = isFrota
+        ? (it.mainFrente + (it.mainOperador ? ' · ' + it.mainOperador : ''))
+        : (it.mainFrente + (it.topFrotas && it.topFrotas.length ? ' · Frota ' + it.topFrotas[0] : ''));
+      var metricRight = isFrota
+        ? (it.crit ? fmtInt(it.crit) + ' crít.' : '0 crít.')
+        : (it.errors ? fmtInt(it.errors) + ' erro(s)' : '0 erros');
+      return '<div class="bp360-podium-card bp360-podium-card--' + (idx + 1) + '" data-drill="' + drillType + '" data-drill-val="' + esc(drillVal) + '" title="Clique para abrir Raio-X">' +
+        '<div class="bp360-podium-top">' +
+        '<span class="bp360-podium-medal bp360-podium-medal--' + (idx + 1) + '">' + medals[idx] + '</span>' +
+        '<span class="bp360-code-badge' + (it.topCodeCount >= 2 ? ' bp360-code-badge--vital' : '') + '">Cód. ' + esc(it.topCode) + ' (' + it.topCodeCount + '×)</span>' +
+        '</div>' +
+        '<div class="bp360-podium-name">' + esc(title) + '</div>' +
+        '<div class="bp360-podium-sub">' + esc(sub) + '</div>' +
+        '<div class="bp360-podium-foot">' +
+        '<strong class="bp360-mono">' + fmtInt(it.total) + ' cham.</strong>' +
+        '<span class="bp360-podium-stat">' + metricRight + '</span>' +
+        '</div>' +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
   function renderReportHtml(view, opts) {
     var o = opts || {};
     var isStandalone = Boolean(o.standalone);
@@ -2284,7 +2394,7 @@
 
     // Running compact print header
     html += '<div class="bp360-print-running">' +
-      '<span><strong>BRANCO PERES AGRO</strong> · Boletim Executivo 360° (' + REPORT_VERSION + ')</span>' +
+      '<span><strong>BRANCO PERES AGRO</strong> · Chamados Críticos Flow (' + REPORT_VERSION + ')</span>' +
       '<span>' + esc(rangeText) + ' · ' + esc(view.auditHash) + ' · Emitido ' + esc(nowStr) + '</span>' +
       '</div>';
 
@@ -2307,7 +2417,7 @@
       '<div class="bp360-vdiv" aria-hidden="true"></div>' +
       '<div class="bp360-banner-center">' +
       '<p class="bp360-eyebrow">FLOW BRANCO PERES · TORRE DE CONTROLE · ' + esc(sourceShort.toUpperCase()) + '</p>' +
-      '<h1 class="bp360-h1">BOLETIM EXECUTIVO 360° DE CHAMADOS</h1>' +
+      '<h1 class="bp360-h1">CHAMADOS CRÍTICOS FLOW</h1>' +
       '<p class="bp360-subtitle">' + esc(subtitle) + ' · Emissão ' + esc(nowStr) + ' · ' + esc(view.auditHash) + '</p>' +
       '</div>' +
       '<div class="bp360-banner-right">' +
@@ -2516,7 +2626,60 @@
       return html;
     }
 
-    /* ==================== 1. SÍNTESE EXECUTIVA AUTOMÁTICA ==================== */
+    /* ==================== NAVEGAÇÃO RÁPIDA EXECUTIVA (TELA & HTML) ==================== */
+    html += '<nav class="bp360-jumpnav bp360-no-print" aria-label="Navegação por seção">' +
+      '<span class="bp360-jumpnav-label">Seções</span>' +
+      '<a href="#bp360-sec-1">01 Saúde &amp; Síntese</a>' +
+      '<a href="#bp360-sec-2">02 Controladores</a>' +
+      '<a href="#bp360-sec-3">03 Reincidência</a>' +
+      '<a href="#bp360-sec-4">04 Pareto &amp; Ritmo</a>' +
+      '<a href="#bp360-sec-5">05 Matriz &amp; Canais</a>' +
+      '<a href="#bp360-sec-6">06 Plano de Ação</a>' +
+      '<a href="#bp360-sec-7">07 Auditoria</a>' +
+      '</nav>';
+
+    /* ==================== 01. RADAR DE SAÚDE OPERACIONAL & SÍNTESE EXECUTIVA ==================== */
+    var naoImpCount = Math.max(0, m.total - m.crit);
+    html += '<section id="bp360-sec-1" class="bp360-panel bp360-radar-panel" aria-label="Radar de saúde operacional">' +
+      '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">01</span>' +
+      '<div>' +
+      '<p class="bp360-panel-kicker">Governança Executiva · Painel de Controle</p>' +
+      '<h2 class="bp360-panel-title">Radar de Saúde Operacional &amp; Composição de Impacto</h2>' +
+      '<p class="bp360-panel-desc">Índice ponderado (0–100) pelos 4 pilares de desempenho operacional e distribuição de severidade do recorte</p>' +
+      '</div></div>' +
+      '<span class="bp360-pill bp360-pill--' + (hm.tier.cls === 'ok' ? 'ok' : hm.tier.cls === 'crit' ? 'crit' : 'warn') + '">Score ' + hm.score + '/100 · ' + esc(hm.tier.label) + '</span>' +
+      '</div>' +
+      '<div class="bp360-radar-grid">' +
+      // Col 1: Health Gauge SVG
+      '<div class="bp360-radar-col bp360-radar-col--gauge">' +
+      '<div class="bp360-radar-col-title">Health Score Ponderado</div>' +
+      renderHealthGaugeSvg(hm.score, hm.tier.label, hm.tier.cls, isDark) +
+      '<div class="bp360-radar-footnote">' + esc(scoreDeltaHtml) + ' · Integridade ' + view.integrity.score + '%</div>' +
+      '</div>' +
+      // Col 2: 4 Weighted Pillars
+      '<div class="bp360-radar-col bp360-radar-col--pillars">' +
+      '<div class="bp360-radar-col-title">Pilares de Desempenho (Peso)</div>' +
+      '<div class="bp360-pillars-list">' +
+      (hm.factors || []).map(function (fac) {
+        var pCls = fac.val >= 85 ? 'ok' : (fac.val >= 65 ? 'gold' : 'crit');
+        return '<div class="bp360-pillar-row">' +
+          '<div class="bp360-pillar-top">' +
+          '<span class="bp360-pillar-name">' + esc(fac.label) + ' <small>(' + esc(fac.weight) + ')</small></span>' +
+          '<strong class="bp360-mono bp360-pillar-val bp360-pillar-val--' + pCls + '">' + fac.val + ' pts</strong>' +
+          '</div>' +
+          '<div class="bp360-pillar-track"><div class="bp360-pillar-fill bp360-pillar-fill--' + pCls + '" style="width:' + clamp(3, 100, fac.val) + '%"></div></div>' +
+          '</div>';
+      }).join('') +
+      '</div></div>' +
+      // Col 3: Impact Composition Donut SVG
+      '<div class="bp360-radar-col bp360-radar-col--donut">' +
+      '<div class="bp360-radar-col-title">Composição de Severidade</div>' +
+      renderImpactDonutSvg(m.critOnly, m.impOnly, naoImpCount, m.total, isDark) +
+      '</div>' +
+      '</div></section>';
+
     html += '<section class="bp360-briefing" aria-label="Síntese executiva automática">' +
       '<div class="bp360-brief-col">' +
       '<p class="bp360-panel-kicker">Leitura de Diretoria</p>' +
@@ -2536,16 +2699,18 @@
       '</ol></div>' +
       '</section>';
 
-    /* ==================== 2. CHAMADOS POR CONTROLADOR (TORRE DE CONTROLE / FLOW) ==================== */
+    /* ==================== 02. CHAMADOS POR CONTROLADOR (TORRE DE CONTROLE / FLOW) ==================== */
     var ctrlList = view.controladores.items;
     var maxCtrlVol = view.controladores.maxTotal || 1;
-    html += '<section class="bp360-panel bp360-panel--allow-break" aria-label="Chamados por Controlador">' +
+    html += '<section id="bp360-sec-2" class="bp360-panel bp360-panel--allow-break" aria-label="Chamados por Controlador">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">02</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Torre de Controle · Flow</p>' +
       '<h2 class="bp360-panel-title">Chamados por Controlador</h2>' +
       '<p class="bp360-panel-desc">Volume, criticidade, taxa de sucesso e principal ocorrência por controlador · Clique para abrir o Raio-X ou filtrar</p>' +
-      '</div>' +
+      '</div></div>' +
       '<span class="bp360-pill bp360-pill--neutral">' + ctrlList.length + ' controlador(es) ativo(s)</span>' +
       '</div>' +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
@@ -2599,22 +2764,25 @@
         : '') +
       '</div></section>';
 
-    /* ==================== 3. REINCIDÊNCIA EM FOCO: EQUIPAMENTOS & OPERADORES ==================== */
+    /* ==================== 03. REINCIDÊNCIA EM FOCO: EQUIPAMENTOS & OPERADORES ==================== */
     var maxFrotaTotal = view.frotas.length ? Math.max.apply(null, view.frotas.map(function (x) { return x.total; })) : 1;
     var maxOpTotal = view.operadores.items.length ? Math.max.apply(null, view.operadores.items.map(function (x) { return x.total; })) : 1;
 
-    html += '<div class="bp360-grid-2">';
+    html += '<div id="bp360-sec-3" class="bp360-grid-2">';
 
     // Equipamentos / Frotas Mais Reincidentes
     html += '<section class="bp360-panel bp360-panel--allow-break">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">03A</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Reincidência de Ativos</p>' +
       '<h2 class="bp360-panel-title">Equipamentos mais reincidentes</h2>' +
       '<p class="bp360-panel-desc">Critério: ≥ 2 ocorrências no mesmo código ou ≥ 3 chamados · Clique para Raio-X</p>' +
-      '</div>' +
+      '</div></div>' +
       '<span class="bp360-pill bp360-pill--crit">' + fmtInt(m.repeatFleetsCount) + ' reincidente(s) · ' + fmtDec(pct(m.repeatTickets, m.total), 0) + '% vol.</span>' +
       '</div>' +
+      renderPodiumStrip(view.frotas, 'frota') +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
       '<table class="bp360-table"><thead><tr>' +
       '<th>#</th><th>Equipamento</th><th>Cód. Reincidente</th><th>Total</th><th class="is-num">Crít.</th><th>Nível</th>' +
@@ -2646,13 +2814,16 @@
     // Operadores Mais Reincidentes
     html += '<section class="bp360-panel bp360-panel--allow-break">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">03B</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Reincidência de Operadores · DDS</p>' +
       '<h2 class="bp360-panel-title">Operadores mais reincidentes</h2>' +
       '<p class="bp360-panel-desc">Ordenado por repetição de código e volume no recorte · Clique para Raio-X</p>' +
-      '</div>' +
+      '</div></div>' +
       '<span class="bp360-pill bp360-pill--warn">' + fmtInt(view.operadores.repeatCount) + ' reincidente(s) · ' + view.operadores.items.length + ' identif.</span>' +
       '</div>' +
+      renderPodiumStrip(view.operadores.items, 'operador') +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
       '<table class="bp360-table"><thead><tr>' +
       '<th>#</th><th>Operador</th><th>Cód. Reincidente</th><th>Total</th><th class="is-num">Erros</th><th>Nível</th>' +
@@ -2690,17 +2861,19 @@
 
     html += '</div>'; // .bp360-grid-2
 
-    /* ==================== 4. PARETO 80/20 + EVOLUÇÃO ==================== */
-    html += '<div class="bp360-grid-asym">';
+    /* ==================== 04. PARETO 80/20 + EVOLUÇÃO ==================== */
+    html += '<div id="bp360-sec-4" class="bp360-grid-asym">';
 
     // Pareto panel
     html += '<section class="bp360-panel">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">04A</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Priorização 80/20</p>' +
       '<h2 class="bp360-panel-title">Pareto de códigos e ocorrências</h2>' +
       '<p class="bp360-panel-desc">' + view.pareto.vitalCount + ' código(s) vitais concentram até 80% do volume · Clique para Raio-X</p>' +
-      '</div>' +
+      '</div></div>' +
       '<span class="bp360-pill bp360-pill--neutral">' + view.pareto.items.length + ' códigos distintos</span>' +
       '</div>' +
       '<div class="bp360-panel-body">' +
@@ -2728,11 +2901,13 @@
     var isHourly = state.trendMode === 'hourly';
     html += '<section class="bp360-panel">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">04B</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Ritmo Operacional</p>' +
       '<h2 class="bp360-panel-title">' + (isHourly ? 'Perfil horário (00h–23h)' : 'Evolução diária de chamados') + '</h2>' +
       '<p class="bp360-panel-desc">' + (isHourly ? 'Faixas douradas marcam trocas de turno (07h, 15h e 23h)' : 'Volume total versus chamados críticos e impactantes') + '</p>' +
-      '</div>' +
+      '</div></div>' +
       (isStandalone ? '' :
         '<div class="bp360-seg bp360-no-print">' +
         '<button type="button" class="bp360-seg-btn" data-trend="daily" aria-pressed="' + (!isHourly) + '">Por Data</button>' +
@@ -2757,17 +2932,19 @@
 
     html += '</div>'; // .bp360-grid-asym
 
-    /* ==================== 3. HEATMAP FRENTE × TURNO + CANAIS / ESCALA 6×2 ==================== */
-    html += '<div class="bp360-grid-2">';
+    /* ==================== 05. HEATMAP FRENTE × TURNO + CANAIS / ESCALA 6×2 ==================== */
+    html += '<div id="bp360-sec-5" class="bp360-grid-2">';
 
     // Heatmap
     html += '<section class="bp360-panel">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">05A</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Mapa de Calor</p>' +
       '<h2 class="bp360-panel-title">Matriz Frente × Turno</h2>' +
       '<p class="bp360-panel-desc">Toque em qualquer célula para abrir os chamados daquela frente e turno</p>' +
-      '</div></div>' +
+      '</div></div></div>' +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
       '<table class="bp360-table">' +
       '<thead><tr>' +
@@ -2815,11 +2992,13 @@
     var maxCanal = view.canais.length ? view.canais[0].total : 1;
     html += '<section class="bp360-panel">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">05B</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Canais · Disciplina · Escala 6×2</p>' +
       '<h2 class="bp360-panel-title">Resolutividade, erros e turmas</h2>' +
       '<p class="bp360-panel-desc">Efetividade por meio de contato e carga por turma (ciclo 24 dias)</p>' +
-      '</div></div>' +
+      '</div></div></div>' +
       '<div class="bp360-panel-body bp360-split-stack">' +
 
       // Canais
@@ -2871,13 +3050,15 @@
       return true;
     });
 
-    html += '<section class="bp360-panel bp360-panel--allow-break" aria-label="Plano de ação por líder">' +
+    html += '<section id="bp360-sec-6" class="bp360-panel bp360-panel--allow-break" aria-label="Plano de ação por líder">' +
       '<div class="bp360-panel-head">' +
+      '<div class="bp360-panel-head-left">' +
+      '<span class="bp360-sec-num">06</span>' +
       '<div>' +
       '<p class="bp360-panel-kicker">Governança &amp; Accountability</p>' +
       '<h2 class="bp360-panel-title">Plano de ação por líder</h2>' +
       '<p class="bp360-panel-desc">Priorização automática por criticidade, insucesso, reincidência e pendências · Status salvo localmente</p>' +
-      '</div>' +
+      '</div></div>' +
       (isStandalone ? '<span class="bp360-pill bp360-pill--neutral">' + p1Count + ' P1 · ' + p2Count + ' P2 · ' + p3Count + ' P3</span>' :
         '<div class="bp360-seg bp360-no-print">' +
         [
@@ -2947,13 +3128,15 @@
       var startIdx = (state.auditPage - 1) * state.auditPageSize;
       var pageRows = isStandalone ? sortedAudit.slice(0, 150) : sortedAudit.slice(startIdx, startIdx + state.auditPageSize);
 
-      html += '<section class="bp360-panel bp360-panel--allow-break">' +
+      html += '<section id="bp360-sec-7" class="bp360-panel bp360-panel--allow-break">' +
         '<div class="bp360-panel-head">' +
+        '<div class="bp360-panel-head-left">' +
+        '<span class="bp360-sec-num">07</span>' +
         '<div>' +
         '<p class="bp360-panel-kicker">Rastreabilidade Completa</p>' +
         '<h2 class="bp360-panel-title">Base auditada de chamados (' + fmtInt(view.activeRows.length) + ')</h2>' +
         '<p class="bp360-panel-desc">' + (isStandalone ? 'Exibindo até 150 registros mais recentes neste recorte.' : 'Ordenável por coluna · Expanda quando precisar consultar ou imprimir o detalhe integral') + '</p>' +
-        '</div>' +
+        '</div></div>' +
         (isStandalone ? '<input type="search" class="bp360-input bp360-input--search bp360-no-print" id="bp360-standalone-search" placeholder="Filtrar tabela..." oninput="window.__bp360FilterTable && window.__bp360FilterTable(this.value)" />' :
           '<button type="button" class="bp360-btn bp360-no-print" data-action="toggle-audit">' + (state.auditOpen ? 'Recolher tabela ▲' : 'Expandir tabela ▼') + '</button>') +
         '</div>';
@@ -3012,7 +3195,7 @@
 
     /* ==================== FOOTER ==================== */
     html += '<footer class="bp360-footer">' +
-      '<span><strong>Branco Peres Agro</strong> · Torre de Controle &amp; Logística · Boletim Executivo 360° ' + REPORT_VERSION + '</span>' +
+      '<span><strong>Branco Peres Agro</strong> · Torre de Controle &amp; Logística · Chamados Críticos Flow ' + REPORT_VERSION + '</span>' +
       '<span class="bp360-mono">' + esc(view.auditHash) + ' · ' + fmtInt(view.activeRows.length) + ' chamados · Integridade ' + view.integrity.score + '% · Uso interno</span>' +
       '</footer>';
 
@@ -3305,7 +3488,10 @@
     Promise.all([collectStylesheetText(), loadLogoDataUrl()]).then(function (res) {
       var css = res[0] || '';
       var logoData = res[1] || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(FALLBACK_LOGO_SVG));
+      var prevResolved = state.resolvedTheme;
+      state.resolvedTheme = 'light';
       var bodyContent = renderReportHtml(view, { standalone: true, logoDataUrl: logoData, emittedAt: new Date() });
+      state.resolvedTheme = prevResolved;
 
       // Compact JSON for offline Raio-X modal
       var compactRows = view.activeRows.map(function (r) {
@@ -3349,18 +3535,21 @@
 
       var doc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
         '<meta name="viewport" content="width=device-width,initial-scale=1"/>' +
-        '<title>Boletim Executivo 360° — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
-        '<style>html,body{margin:0;padding:0;min-height:100%;}@media print{.bp360-no-print{display:none!important;}}' + css + '</style>' +
+        '<title>Chamados Críticos Flow — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
+        '<link rel="preconnect" href="https://fonts.googleapis.com"/>' +
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>' +
+        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>' +
+        '<style>@page{size:A4 portrait;margin:9mm 8mm 11mm;}html,body{margin:0;padding:0;min-height:100%;background:#f2f5f3;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' + css + '</style>' +
         '</head><body class="bp360-printing-standalone">' +
-        '<section id="bp360-standalone-root" class="bp360-root" data-bp360-theme="' + esc(state.resolvedTheme) + '" style="min-height:100vh;">' + bodyContent + '</section>' +
-        '<div id="bp360-standalone-modal" class="bp360-modal-backdrop" data-bp360-theme="' + esc(state.resolvedTheme) + '" hidden></div>' +
+        '<section id="bp360-standalone-root" class="bp360-root" data-bp360-theme="light" style="min-height:100vh;">' + bodyContent + '</section>' +
+        '<div id="bp360-standalone-modal" class="bp360-modal-backdrop" data-bp360-theme="light" hidden></div>' +
         '<script>' + inlineJs + '<\/script></body></html>';
 
       var blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'Boletim_Executivo_360_' + (state.dateFrom || 'inicio') + '_a_' + (state.dateTo || 'fim') + '.html';
+      a.download = 'Chamados_Criticos_Flow_' + (state.dateFrom || 'inicio') + '_a_' + (state.dateTo || 'fim') + '.html';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -3383,7 +3572,7 @@
 
     return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
       '<meta name="viewport" content="width=device-width,initial-scale=1"/>' +
-      '<title>Boletim Executivo 360° — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
+      '<title>Chamados Críticos Flow — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
       '<style>' +
       'html,body{margin:0;padding:0;background:#ffffff;color:#0e1f18;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
       css +
@@ -3478,7 +3667,7 @@
     loadLogoDataUrl().then(function (logoData) {
       var logoSrc = logoData || (window.location.origin + LOGO_URL);
       var doc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
-        '<title>Bobina ' + widthMm + 'mm — Boletim Executivo 360°</title>' +
+        '<title>Bobina ' + widthMm + 'mm — Chamados Críticos Flow</title>' +
         '<style>' +
         '@page{size:' + widthMm + 'mm auto;margin:' + (isCompact ? '2.5mm' : '5mm') + ';}' +
         '*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}' +
@@ -3522,7 +3711,7 @@
         '<div class="hdwrap"><div class="hdcard">' +
         '<div class="hdlogo"><img src="' + esc(logoSrc) + '" alt="BP Agribusiness"/></div>' +
         '<div class="hddiv"></div>' +
-        '<div class="hdmid"><small>FLOW BRANCO PERES · TORRE DE CONTROLE</small><h1>BOLETIM EXECUTIVO 360° DE CHAMADOS</h1>' +
+        '<div class="hdmid"><small>FLOW BRANCO PERES · TORRE DE CONTROLE</small><h1>CHAMADOS CRÍTICOS FLOW</h1>' +
         '<div class="sub">' + esc(fmtDateBr(state.dateFrom)) + ' a ' + esc(fmtDateBr(state.dateTo)) + ' · ' + esc(view.auditHash) + ' · ' + esc(fmtDateTimeNow()) + '</div></div>' +
         '<div class="hdwing"><span class="hdpill"><span class="hddot"></span>' + fmtInt(m.total) + ' CHAMADOS · SCORE ' + m.score + '</span><span class="hdbr">BRANCO PERES</span></div>' +
         '</div></div>' +
@@ -3593,7 +3782,7 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'Boletim_Executivo_360_' + (state.dateFrom || 'inicio') + '_a_' + (state.dateTo || 'fim') + '.csv';
+    a.download = 'Chamados_Criticos_Flow_' + (state.dateFrom || 'inicio') + '_a_' + (state.dateTo || 'fim') + '.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -3604,7 +3793,7 @@
   function buildWhatsappSummary(view) {
     var m = view.metrics;
     var lines = [
-      '*BRANCO PERES AGRIBUSINESS — BOLETIM EXECUTIVO 360°*',
+      '*BRANCO PERES AGRIBUSINESS — CHAMADOS CRÍTICOS FLOW*',
       'Período: ' + fmtDateBr(state.dateFrom) + ' a ' + fmtDateBr(state.dateTo) + ' (' + view.auditHash + ')',
       '',
       '*Health Score:* ' + m.score + '/100 (' + m.tier.label + ')',
@@ -3654,7 +3843,7 @@
   function buildLeaderWhatsapp(leader) {
     return [
       'Olá, *' + leader.name + '*! Tudo bem?',
-      'Segue o alinhamento do *Boletim Executivo 360°* (' + fmtDateBr(state.dateFrom) + ' a ' + fmtDateBr(state.dateTo) + '):',
+      'Segue o alinhamento do *Chamados Críticos Flow* (' + fmtDateBr(state.dateFrom) + ' a ' + fmtDateBr(state.dateTo) + '):',
       '',
       '• Prioridade: *' + leader.tierLabel + '* (SLA ' + leader.sla + ')',
       '• Frente(s): ' + (leader.frentesList.join(', ') || '—'),
@@ -3678,7 +3867,7 @@
     var sec = document.createElement('section');
     sec.setAttribute(WORKSPACE_ATTR, 'true');
     sec.setAttribute('data-testid', 'boletim-360-workspace');
-    sec.setAttribute('aria-label', 'Boletim Executivo 360°');
+    sec.setAttribute('aria-label', 'Chamados Críticos Flow');
     sec.className = 'bp360-root';
     sec.hidden = true;
 
@@ -4113,13 +4302,13 @@
         link.setAttribute(NAV_ATTR, 'true');
         link.setAttribute('data-testid', 'nav-boletim-360');
         link.setAttribute('href', HASH);
-        link.setAttribute('aria-label', 'Boletim Executivo 360°');
+        link.setAttribute('aria-label', 'Chamados Críticos Flow');
         link.innerHTML =
           '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
           '<path d="m9 12 2 2 4-4"/>' +
           '</svg>' +
-          '<span class="flex-1">Boletim Executivo</span>' +
+          '<span class="flex-1">Chamados Críticos Flow</span>' +
           '<span class="bp360-nav-pill">360°</span>';
       }
 

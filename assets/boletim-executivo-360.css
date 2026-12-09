@@ -2497,3 +2497,568 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
   }
 }
 
+/* ==========================================================================
+   BOLETIM EXECUTIVO 360° — v3.0 ULTRA-ROBUST VISUAL SYSTEM
+   (Executive Radar, Top-3 Podiums, Editorial Numbering, High-Contrast Tables)
+   ========================================================================== */
+
+/* Quick-Jump Section Navigation Bar (Screen & HTML Standalone) */
+.bp360-jumpnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--bp-radius-lg);
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border);
+  box-shadow: var(--bp-shadow-sm);
+}
+
+.bp360-jumpnav-label {
+  font-family: var(--bp-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--bp-gold-600);
+  padding: 4px 8px 4px 4px;
+  border-right: 1px solid var(--bp-border);
+  margin-right: 2px;
+}
+
+.bp360-jumpnav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--bp-ink-secondary);
+  text-decoration: none;
+  background: var(--bp-surface-alt);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.bp360-jumpnav a:hover {
+  background: var(--bp-forest-50);
+  color: var(--bp-forest-800);
+  border-color: rgba(15, 82, 51, 0.28);
+  transform: translateY(-1px);
+}
+
+.bp360-root[data-bp360-theme="dark"] .bp360-jumpnav a:hover {
+  background: rgba(15, 82, 51, 0.34);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.32);
+}
+
+/* Editorial Section Number Badges (01..07) */
+.bp360-panel-head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bp360-sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #074628 0%, #0f6b3e 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #f6e3a1;
+  font-family: var(--bp-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  margin-top: 2px;
+  box-shadow: 0 2px 6px rgba(7, 46, 28, 0.18);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Elevated Executive Panel Styling */
+.bp360-panel {
+  border: 1px solid var(--bp-border);
+  box-shadow: 0 2px 8px rgba(7, 28, 20, 0.04), 0 12px 28px -18px rgba(11, 59, 43, 0.16);
+}
+
+.bp360-panel-head {
+  background: linear-gradient(180deg, var(--bp-surface) 0%, var(--bp-surface-alt) 100%);
+  border-bottom: 1px solid var(--bp-border);
+}
+
+/* Enhanced KPI Cards with Top Accent Line */
+.bp360-kpi {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--bp-forest-800);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.bp360-kpi:nth-child(2) {
+  border-top-color: #b91c1c;
+}
+
+.bp360-kpi:nth-child(3) {
+  border-top-color: #15803d;
+}
+
+.bp360-kpi:nth-child(4) {
+  border-top-color: #d97706;
+}
+
+.bp360-kpi:nth-child(5) {
+  border-top-color: #b48228;
+}
+
+.bp360-kpi:nth-child(6) {
+  border-top-color: #0e7490;
+}
+
+.bp360-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -10px rgba(7, 46, 28, 0.22);
+}
+
+/* High-Contrast Institutional Table Headers */
+.bp360-table thead th {
+  background: #0b3b2b;
+  color: #edf7f1;
+  border-bottom: 2px solid #b48228;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bp360-root[data-bp360-theme="dark"] .bp360-table thead th {
+  background: #0c2c1f;
+  color: #d6efe2;
+  border-bottom-color: rgba(212, 175, 55, 0.55);
+}
+
+.bp360-table tbody tr:nth-child(even) {
+  background: rgba(11, 59, 43, 0.022);
+}
+
+.bp360-root[data-bp360-theme="dark"] .bp360-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Section 01: Executive Health Radar (Gauge + 4 Pillars + Impact Donut) */
+.bp360-radar-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.22fr 1.32fr;
+  gap: 0;
+  background: var(--bp-surface);
+}
+
+.bp360-radar-col {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.bp360-radar-col + .bp360-radar-col {
+  border-left: 1px solid var(--bp-border);
+}
+
+.bp360-radar-col--gauge {
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(15, 82, 51, 0.03) 0%, transparent 100%);
+}
+
+.bp360-radar-col-title {
+  font-family: var(--bp-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--bp-ink-muted);
+  margin-bottom: 10px;
+}
+
+.bp360-gauge-svg {
+  width: 100%;
+  max-width: 215px;
+  height: auto;
+  display: block;
+}
+
+.bp360-radar-footnote {
+  margin-top: 6px;
+  font-family: var(--bp-font-mono);
+  font-size: 10.5px;
+  color: var(--bp-ink-muted);
+}
+
+.bp360-pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.bp360-pillar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bp360-pillar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bp360-pillar-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bp-ink);
+}
+
+.bp360-pillar-name small {
+  font-family: var(--bp-font-mono);
+  font-size: 10px;
+  color: var(--bp-ink-muted);
+  font-weight: 500;
+}
+
+.bp360-pillar-val {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.bp360-pillar-val--ok { color: var(--bp-ok); }
+.bp360-pillar-val--gold { color: var(--bp-gold-600); }
+.bp360-pillar-val--crit { color: var(--bp-crit); }
+
+.bp360-pillar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bp-surface-hover);
+  overflow: hidden;
+  border: 1px solid var(--bp-border);
+}
+
+.bp360-pillar-fill {
+  height: 100%;
+  border-radius: 999px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bp360-pillar-fill--ok { background: linear-gradient(90deg, #0f6b3e, #22a063); }
+.bp360-pillar-fill--gold { background: linear-gradient(90deg, #b48228, #e0b341); }
+.bp360-pillar-fill--crit { background: linear-gradient(90deg, #991b1b, #dc2626); }
+
+/* Impact Composition Donut */
+.bp360-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.bp360-donut-svg {
+  width: 102px;
+  height: 102px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.bp360-donut-legend {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp360-donut-item {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.bp360-donut-sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bp360-donut-lbl {
+  color: var(--bp-ink-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bp360-donut-val {
+  color: var(--bp-ink);
+  font-size: 12px;
+}
+
+.bp360-donut-pct {
+  color: var(--bp-ink-muted);
+  font-size: 11px;
+  min-width: 30px;
+  text-align: right;
+}
+
+/* Top 3 Executive Podium Spotlight Cards */
+.bp360-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bp-surface-alt);
+  border-bottom: 1px solid var(--bp-border);
+}
+
+.bp360-podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border);
+  border-top: 3px solid #94a3b8;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bp360-podium-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -8px rgba(7, 46, 28, 0.25);
+}
+
+.bp360-podium-card--1 {
+  border-top-color: #d49d20;
+  background: linear-gradient(180deg, rgba(212, 157, 32, 0.08) 0%, var(--bp-surface) 58%);
+}
+
+.bp360-podium-card--2 {
+  border-top-color: #64748b;
+  background: linear-gradient(180deg, rgba(100, 116, 139, 0.07) 0%, var(--bp-surface) 58%);
+}
+
+.bp360-podium-card--3 {
+  border-top-color: #b45309;
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.07) 0%, var(--bp-surface) 58%);
+}
+
+.bp360-podium-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bp360-podium-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-family: var(--bp-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bp360-podium-medal--1 { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+.bp360-podium-medal--2 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
+.bp360-podium-medal--3 { background: #ffedd5; color: #9a3412; border: 1px solid #ea580c; }
+
+.bp360-podium-name {
+  font-family: var(--bp-font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--bp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp360-podium-sub {
+  font-size: 10.5px;
+  color: var(--bp-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp360-podium-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--bp-border);
+  font-size: 11px;
+  color: var(--bp-ink);
+}
+
+.bp360-podium-stat {
+  font-family: var(--bp-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bp-crit);
+}
+
+/* Responsive Breakpoints for v3.0 Components */
+@media (max-width: 1020px) {
+  .bp360-radar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bp360-radar-col + .bp360-radar-col {
+    border-left: none;
+    border-top: 1px solid var(--bp-border);
+  }
+}
+
+@media (max-width: 720px) {
+  .bp360-podium {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print A4 Rules for v3.0 Ultra-Robust Components */
+@media print {
+  .bp360-jumpnav {
+    display: none !important;
+  }
+
+  .bp360-sec-num {
+    min-width: 26px !important;
+    height: 22px !important;
+    font-size: 9px !important;
+    padding: 0 5px !important;
+  }
+
+  .bp360-radar-panel {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-radar-grid {
+    display: grid !important;
+    grid-template-columns: 0.88fr 1.18fr 1.32fr !important;
+  }
+
+  .bp360-radar-col {
+    padding: 9px 11px !important;
+  }
+
+  .bp360-radar-col + .bp360-radar-col {
+    border-left: 1px solid rgba(11, 59, 43, 0.14) !important;
+    border-top: none !important;
+  }
+
+  .bp360-radar-col-title {
+    font-size: 8.2px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .bp360-gauge-svg {
+    max-width: 158px !important;
+  }
+
+  .bp360-radar-footnote {
+    font-size: 8.2px !important;
+  }
+
+  .bp360-pillars-list {
+    gap: 6px !important;
+  }
+
+  .bp360-pillar-name,
+  .bp360-pillar-val {
+    font-size: 9.2px !important;
+  }
+
+  .bp360-pillar-track {
+    height: 5.5px !important;
+  }
+
+  .bp360-donut-svg {
+    width: 84px !important;
+    height: 84px !important;
+  }
+
+  .bp360-donut-wrap {
+    gap: 10px !important;
+  }
+
+  .bp360-donut-item {
+    font-size: 9px !important;
+    gap: 5px !important;
+  }
+
+  .bp360-donut-val,
+  .bp360-donut-pct {
+    font-size: 9px !important;
+  }
+
+  .bp360-podium {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding: 8px 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-podium-card {
+    padding: 6px 8px !important;
+    gap: 3px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-podium-name {
+    font-size: 9.8px !important;
+  }
+
+  .bp360-podium-sub {
+    font-size: 8.2px !important;
+  }
+
+  .bp360-podium-foot {
+    font-size: 9px !important;
+    padding-top: 3px !important;
+  }
+
+  .bp360-table thead th {
+    background: #0b3b2b !important;
+    color: #ffffff !important;
+    border-bottom: 1.5px solid #b48228 !important;
+  }
+}
+
+

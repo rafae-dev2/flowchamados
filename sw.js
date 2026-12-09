@@ -1,5 +1,5 @@
-/* Branco Peres · Service Worker v7 — operadores com matrícula + Boletim Executivo 360° */
-const CACHE = 'chamados-controle-v7-operadores-matricula';
+/* Branco Peres · Service Worker v8 — Boletim Executivo 360° v3.0 Ultra + operadores matrícula */
+const CACHE = 'chamados-controle-v8-boletim-ultra';
 const APP_SHELL = ['/', '/index.html'];
 
 function isImageAsset(url) {
