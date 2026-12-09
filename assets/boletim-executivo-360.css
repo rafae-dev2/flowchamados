@@ -218,7 +218,7 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
 }
 
 /* ==========================================================================
-   PREMIUM EXECUTIVE HEADER — BRANCO PERES AGRIBUSINESS RIBBON & CHEVRON
+   PREMIUM EXECUTIVE HEADER — BRANCO PERES AGRIBUSINESS (CLEAN CHEVRON)
    ========================================================================== */
 .bp360-header {
   border-radius: var(--bp-radius-xl);
@@ -238,333 +238,223 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
   print-color-adjust: exact;
 }
 
-/* Signature Branco Peres Tricolor Top Accent Bar (Red · Gold · Forest) */
+/* Top Tricolor Corporate Bar (Red · Gold · Forest Green) */
 .bp360-tricolor {
   height: 5px;
   width: 100%;
   background: linear-gradient(
     90deg,
     #d62027 0%,
-    #d62027 15%,
-    #e5a91a 15%,
-    #e5a91a 36%,
-    #0a5c36 36%,
-    #0f7344 74%,
-    #063b22 100%
+    #d62027 14%,
+    #e5a91a 14%,
+    #e5a91a 32%,
+    #075e34 32%,
+    #0a6e3e 100%
   );
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-/* Main 3-Zone Architectural Ribbon Banner */
+/* White Outer Frame holding the Rounded Executive Masthead Card */
+.bp360-banner-frame {
+  padding: 12px 16px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 35, 25, 0.08);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 .bp360-banner {
   display: grid;
-  grid-template-columns: 274px minmax(0, 1fr) 316px;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: stretch;
-  min-height: 132px;
-  background: linear-gradient(112deg, #05351f 0%, #0b5230 48%, #157a49 100%);
-  position: relative;
+  min-height: 98px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 35, 25, 0.13);
+  border-radius: 14px;
   overflow: hidden;
+  box-shadow: 0 2px 10px rgba(7, 28, 20, 0.05);
+  position: relative;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-.bp360-root[data-bp360-theme="dark"] .bp360-banner {
-  background: linear-gradient(112deg, #042817 0%, #083e24 48%, #106039 100%);
-}
-
-/* Subtle diagonal COA geometric sheen across the emerald band */
-.bp360-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(118deg, transparent 36%, rgba(255, 255, 255, 0.055) 36%, rgba(255, 255, 255, 0.055) 54%, transparent 54%),
-    linear-gradient(118deg, transparent 60%, rgba(212, 175, 55, 0.07) 60%, rgba(212, 175, 55, 0.07) 73%, transparent 73%);
-  pointer-events: none;
-}
-
-/* Zone 1: Left White Brand Wing with Metallic Gold Curved Arc */
+/* Zone 1: Left Official Branco Peres Agribusiness Horizontal Lockup */
 .bp360-banner-brand {
-  position: relative;
-  z-index: 2;
   background: #ffffff;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 18px 34px 18px 22px;
-  border-radius: 0 86px 86px 0 / 0 50% 50% 0;
-  box-shadow:
-    5px 0 0 0 #d4af37,
-    10px 0 26px rgba(4, 24, 15, 0.34);
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+  padding: 14px 20px 14px 22px;
 }
 
 .bp360-brand-lockup {
-  width: 100%;
-  max-width: 222px;
+  width: 232px;
+  max-width: 100%;
   height: auto;
   display: block;
   object-fit: contain;
 }
 
-.bp360-brand-sub {
-  margin-top: 7px;
-  font-family: var(--bp-font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #0b4a2c;
-  opacity: 0.85;
+/* Signature Vertical Accent Divider (thin line + rounded emerald bar) */
+.bp360-vdiv {
+  position: relative;
+  width: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  flex-shrink: 0;
 }
 
-/* Zone 2: Center Emerald Title Ribbon */
-.bp360-banner-center {
+.bp360-vdiv::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: rgba(11, 82, 48, 0.22);
+}
+
+.bp360-vdiv::after {
+  content: "";
   position: relative;
   z-index: 1;
+  width: 4px;
+  height: 28px;
+  margin-top: -18px;
+  border-radius: 999px;
+  background: #0a6838;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Zone 2: Clean White Center Title Block */
+.bp360-banner-center {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 18px 24px 18px 28px;
+  padding: 14px 18px 14px 16px;
   min-width: 0;
-  color: #ffffff;
+  background: #ffffff;
 }
 
 .bp360-eyebrow {
   margin: 0 0 5px;
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f0d77d;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  color: #147a48;
+  line-height: 1.25;
 }
 
 .bp360-h1 {
   margin: 0;
   font-family: var(--bp-font-display);
-  font-size: clamp(21px, 2.25vw, 30px);
+  font-size: clamp(18px, 1.9vw, 24px);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(4, 24, 15, 0.25);
+  color: #111d2c;
 }
 
 .bp360-subtitle {
-  margin: 7px 0 0;
-  font-size: 12.5px;
+  margin: 5px 0 0;
+  font-size: 11.5px;
   font-weight: 500;
-  color: rgba(235, 246, 240, 0.94);
-  line-height: 1.38;
+  color: #546874;
+  line-height: 1.35;
 }
 
-.bp360-gov-inline {
-  margin-top: 9px;
+/* Zone 3: Gold Chevron + Emerald Right Wing with Capsule Pill */
+.bp360-banner-right {
   display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  position: relative;
+  flex-shrink: 0;
+  background: #ffffff;
 }
 
-.bp360-gov-tag {
-  font-family: var(--bp-font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(3, 22, 14, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  color: #eef7f2;
-  letter-spacing: 0.04em;
+.bp360-chevron-gold {
+  width: 34px;
+  flex-shrink: 0;
+  position: relative;
+  margin-right: -18px;
+  z-index: 2;
+  background: linear-gradient(180deg, #e5b83b 0%, #d49d20 52%, #c48c19 100%);
+  clip-path: polygon(0 0, 5px 0, 29px 50%, 5px 100%, 0 100%, 24px 50%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
-.bp360-gov-tag--gold {
-  background: rgba(212, 175, 55, 0.20);
-  border-color: rgba(240, 215, 125, 0.50);
-  color: #f9e69b;
-}
-
-.bp360-gov-tag--demo {
-  background: rgba(245, 158, 11, 0.25);
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #fde68a;
-}
-
-/* Zone 3: Right Chevron Executive Wing */
 .bp360-banner-wing {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  min-width: 278px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px 20px 14px 36px;
-  background: linear-gradient(135deg, #042c1a 0%, #094a2b 58%, #0f683d 100%);
-  clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%);
+  gap: 7px;
+  padding: 14px 24px 14px 44px;
+  background: linear-gradient(90deg, #064d29 0%, #0a6838 54%, #0f854a 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 24px 50%);
   color: #ffffff;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-.bp360-banner-wing::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 28px;
-  background: linear-gradient(180deg, #f3dc89 0%, #d4af37 50%, #9b701d 100%);
-  clip-path: polygon(0 50%, 24px 0, 28px 0, 4px 50%, 28px 100%, 24px 100%);
-  pointer-events: none;
-}
-
-.bp360-scorecard {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  padding: 10px 13px;
-  border-radius: 14px;
-  background: rgba(3, 18, 12, 0.44);
-  border: 1px solid rgba(212, 175, 55, 0.34);
-}
-
-.bp360-gauge-wrap {
-  position: relative;
-  width: 78px;
-  height: 68px;
-  flex-shrink: 0;
-  display: flex;
+.bp360-wing-pill {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.bp360-gauge-wrap svg {
-  width: 78px;
-  height: 68px;
-  display: block;
-}
-
-.bp360-gauge-center {
-  position: absolute;
-  inset: 12px 0 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.bp360-gauge-val {
-  font-family: var(--bp-font-display);
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(3, 38, 20, 0.44);
+  border: 1px solid rgba(110, 231, 183, 0.34);
   color: #ffffff;
+  font-family: var(--bp-font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.bp360-gauge-max {
-  font-family: var(--bp-font-mono);
-  font-size: 9px;
-  color: rgba(216, 232, 223, 0.72);
-  margin-top: 1px;
+.bp360-wing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #e5d22e;
+  box-shadow: 0 0 0 2px rgba(229, 210, 46, 0.25);
 }
 
-.bp360-score-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-  min-width: 0;
-}
+.bp360-wing-dot--ok { background: #4ade80; box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28); }
+.bp360-wing-dot--good { background: #e5d22e; box-shadow: 0 0 0 2px rgba(229, 210, 46, 0.28); }
+.bp360-wing-dot--warn { background: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28); }
+.bp360-wing-dot--crit { background: #f87171; box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.28); }
 
-.bp360-score-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.bp360-score-label {
+.bp360-wing-brand {
+  font-family: var(--bp-font-display);
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #f0d77d;
+  color: rgba(235, 248, 241, 0.90);
 }
 
-.bp360-score-tier {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.bp360-score-tier--ok { background: rgba(74, 222, 128, 0.20); color: #86efac; }
-.bp360-score-tier--good { background: rgba(212, 175, 55, 0.24); color: #f3dc8d; }
-.bp360-score-tier--warn { background: rgba(251, 191, 36, 0.24); color: #fde68a; }
-.bp360-score-tier--crit { background: rgba(248, 113, 113, 0.26); color: #fecaca; }
-
-.bp360-score-delta {
-  font-size: 10.5px;
-  color: rgba(226, 238, 232, 0.84);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bp360-score-factors {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px 8px;
-  margin-top: 2px;
-}
-
-.bp360-factor {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.bp360-factor-row {
-  display: flex;
-  justify-content: space-between;
+.bp360-wing-meta {
+  font-family: var(--bp-font-mono);
   font-size: 9px;
-  color: rgba(222, 238, 230, 0.82);
-  font-variant-numeric: tabular-nums;
-}
-
-.bp360-factor-track {
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
-  overflow: hidden;
-}
-
-.bp360-factor-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #c7942d, #f1da88);
-}
-
-/* Signature Metallic Gold Hairline */
-.bp360-gold-rule {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(90deg, #0a5c36 0%, #8c6218 16%, #d4af37 44%, #f1da88 54%, #b48228 80%, #0a5c36 100%);
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(212, 242, 225, 0.78);
+  white-space: nowrap;
 }
 
 /* Context & Integrity Bar */
@@ -2064,8 +1954,12 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1240px) {
-  .bp360-banner {
-    grid-template-columns: 230px minmax(0, 1fr) 288px;
+  .bp360-brand-lockup {
+    width: 196px;
+  }
+  .bp360-banner-wing {
+    min-width: 244px;
+    padding: 12px 18px 12px 36px;
   }
   .bp360-kpirail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2086,24 +1980,27 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
     grid-template-columns: 1fr;
   }
   .bp360-banner-brand {
-    border-radius: 0;
-    padding: 14px 20px;
-    box-shadow: 0 3px 0 0 #d4af37;
+    padding: 14px 18px 8px;
   }
-  .bp360-banner-center {
-    padding: 16px 20px;
-  }
-  .bp360-banner-wing {
-    clip-path: none;
-    padding: 12px 20px 16px;
-    border-top: 1px solid rgba(212, 175, 55, 0.30);
-  }
-  .bp360-banner-wing::before {
+  .bp360-vdiv {
     display: none;
   }
-  .bp360-scorecard {
+  .bp360-banner-center {
+    padding: 6px 18px 14px;
+    text-align: center;
+  }
+  .bp360-banner-right {
+    width: 100%;
+  }
+  .bp360-chevron-gold {
+    display: none;
+  }
+  .bp360-banner-wing {
     width: 100%;
     min-width: 0;
+    clip-path: none;
+    padding: 12px 18px;
+    border-top: 3px solid #d49d20;
   }
   .bp360-grid-2,
   .bp360-grid-asym,
@@ -2159,102 +2056,444 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
 }
 
 /* ==========================================================================
-   PRINT / PDF A4 EDITORIAL LAYOUT
+   PRINT / PDF A4 EDITORIAL LAYOUT (ZERO CLIPPING · EXACT COLORS)
    ========================================================================== */
 @page {
   size: A4 portrait;
-  margin: 9mm 9mm 11mm;
+  margin: 9mm 8mm 11mm;
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   body.bp360-printing aside[data-testid="sidebar"],
   body.bp360-printing [data-testid="sidebar-overlay"],
   body.bp360-printing header:not(.bp360-header),
   body.bp360-printing main,
   body.bp360-printing [data-bp-orders-workspace],
-  body.bp360-printing .bp360-no-print,
-  body.bp360-printing .bp360-toast,
-  body.bp360-printing .bp360-modal-backdrop {
+  .bp360-no-print,
+  .bp360-toast,
+  .bp360-modal-backdrop {
     display: none !important;
   }
 
+  html,
   body.bp360-printing,
+  body.bp360-printing-standalone,
+  body.bp360-print-doc,
   body.bp360-printing #root,
   body.bp360-printing .App,
   body.bp360-printing .App > div,
-  body.bp360-printing .bp360-root {
+  .bp360-root {
     height: auto !important;
     min-height: 0 !important;
+    max-height: none !important;
     overflow: visible !important;
     display: block !important;
     background: #ffffff !important;
-  }
-
-  body.bp360-printing .bp360-root {
     color: #0e1f18 !important;
-    font-size: 11px !important;
   }
 
-  body.bp360-printing .bp360-shell {
+  .bp360-root {
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  .bp360-shell {
+    display: block !important;
     width: 100% !important;
     max-width: none !important;
     padding: 0 !important;
-    gap: 10px !important;
+    margin: 0 !important;
   }
 
-  body.bp360-printing .bp360-header,
-  body.bp360-printing .bp360-panel,
-  body.bp360-printing .bp360-briefing,
-  body.bp360-printing .bp360-footer {
+  .bp360-shell > * {
+    margin-bottom: 10px !important;
+  }
+
+  .bp360-shell > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Preserve the exact 4-column Branco Peres Agribusiness Clean Chevron Header in A4 */
+  .bp360-header {
     box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    border: 1px solid rgba(15, 35, 25, 0.16) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
-  body.bp360-printing .bp360-panel--allow-break {
-    break-inside: auto;
-    page-break-inside: auto;
+  .bp360-banner-frame {
+    padding: 8px 10px 9px !important;
   }
 
-  body.bp360-printing .bp360-kpirail {
+  .bp360-banner {
+    display: grid !important;
+    grid-template-columns: 158px 10px minmax(0, 1fr) 204px !important;
+    min-height: 76px !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+
+  .bp360-banner-brand {
+    padding: 8px 10px 8px 12px !important;
+  }
+
+  .bp360-brand-lockup {
+    width: 138px !important;
+    max-width: 100% !important;
+  }
+
+  .bp360-vdiv {
+    display: flex !important;
+    width: 10px !important;
+  }
+
+  .bp360-vdiv::after {
+    width: 3.5px !important;
+    height: 22px !important;
+    margin-top: -12px !important;
+  }
+
+  .bp360-banner-center {
+    padding: 8px 10px !important;
+    text-align: left !important;
+  }
+
+  .bp360-eyebrow {
+    font-size: 8px !important;
+    letter-spacing: 0.10em !important;
+    margin-bottom: 3px !important;
+  }
+
+  .bp360-h1 {
+    font-size: 15px !important;
+    line-height: 1.12 !important;
+  }
+
+  .bp360-subtitle {
+    font-size: 8.8px !important;
+    margin-top: 3px !important;
+  }
+
+  .bp360-banner-right {
+    width: auto !important;
+  }
+
+  .bp360-chevron-gold {
+    display: block !important;
+    width: 24px !important;
+    margin-right: -13px !important;
+    clip-path: polygon(0 0, 4px 0, 20px 50%, 4px 100%, 0 100%, 16px 50%) !important;
+  }
+
+  .bp360-banner-wing {
+    width: auto !important;
+    min-width: 192px !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%) !important;
+    border-top: 0 !important;
+    padding: 8px 12px 8px 26px !important;
+    gap: 4px !important;
+  }
+
+  .bp360-wing-pill {
+    font-size: 9px !important;
+    padding: 4px 10px !important;
+    gap: 5px !important;
+  }
+
+  .bp360-wing-brand {
+    font-size: 7.5px !important;
+  }
+
+  .bp360-wing-meta {
+    font-size: 7.2px !important;
+  }
+
+  .bp360-contextbar {
+    padding: 6px 12px !important;
+    font-size: 9.5px !important;
+  }
+
+  .bp360-chip {
+    font-size: 9px !important;
+    padding: 2px 7px !important;
+  }
+
+  /* Crisp 6-column KPI Rail on a single row (zero subtitle truncation) */
+  .bp360-kpirail {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
   }
 
-  body.bp360-printing .bp360-kpi {
-    padding: 9px 10px !important;
+  .bp360-kpi {
+    padding: 7px 7px !important;
+    gap: 3px !important;
+    border-bottom: 0 !important;
+    border-right: 1px solid rgba(11, 59, 43, 0.12) !important;
+  }
+
+  .bp360-kpi:last-child {
+    border-right: 0 !important;
+  }
+
+  .bp360-kpi-label {
+    font-size: 7.8px !important;
+  }
+
+  .bp360-kpi-delta {
+    font-size: 7.8px !important;
+    padding: 1px 4px !important;
+  }
+
+  .bp360-kpi-val {
+    font-size: 16px !important;
+  }
+
+  .bp360-kpi-spark {
+    width: 38px !important;
+    height: 16px !important;
+  }
+
+  .bp360-kpi-sub {
+    font-size: 8px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.24 !important;
+  }
+
+  /* Briefing & Modular Panels: block flow avoids Chromium flex fragmentation clipping */
+  .bp360-panel,
+  .bp360-panel-body {
+    display: block !important;
+  }
+
+  .bp360-briefing,
+  .bp360-panel,
+  .bp360-footer {
+    box-shadow: none !important;
+    border: 1px solid rgba(11, 59, 43, 0.14) !important;
+    border-radius: 10px !important;
+    overflow: visible !important;
+  }
+
+  .bp360-briefing,
+  .bp360-footer,
+  .bp360-panel:not(.bp360-panel--allow-break) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-panel--allow-break {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .bp360-panel-head {
+    padding: 9px 12px 8px !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .bp360-panel-kicker {
+    font-size: 8px !important;
+  }
+
+  .bp360-panel-title {
+    font-size: 12.5px !important;
+  }
+
+  .bp360-panel-desc {
+    font-size: 9.2px !important;
+  }
+
+  .bp360-panel-body {
+    padding: 10px 12px 11px !important;
+  }
+
+  .bp360-panel-body--flush {
+    padding: 0 !important;
+  }
+
+  .bp360-briefing {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .bp360-brief-col {
+    padding: 10px 13px !important;
+  }
+
+  .bp360-brief-col:first-child {
+    border-right: 1px solid rgba(11, 59, 43, 0.12) !important;
     border-bottom: 0 !important;
   }
 
-  body.bp360-printing .bp360-kpi-val {
-    font-size: 18px !important;
+  .bp360-brief-list {
+    margin-top: 7px !important;
+    gap: 6px !important;
   }
 
-  body.bp360-printing .bp360-grid-2,
-  body.bp360-printing .bp360-grid-asym,
-  body.bp360-printing .bp360-briefing {
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
+  .bp360-brief-list li {
+    font-size: 9.8px !important;
+    line-height: 1.38 !important;
   }
 
-  body.bp360-printing .bp360-table th,
-  body.bp360-printing .bp360-table td {
-    padding: 5px 7px !important;
-    font-size: 10px !important;
+  .bp360-brief-num {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 9px !important;
   }
 
-  body.bp360-printing .bp360-note-input,
-  body.bp360-printing .bp360-status-select {
-    border: 1px solid #cbd5e1 !important;
-    background: transparent !important;
+  .bp360-grid-2,
+  .bp360-grid-asym {
+    display: block !important;
   }
 
-  body.bp360-printing .bp360-print-running {
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    color: #5f756b;
-    border-bottom: 1px solid #d4af37;
-    padding-bottom: 4px;
-    margin-bottom: 8px;
+  .bp360-grid-2 > *,
+  .bp360-grid-asym > * {
+    margin-bottom: 10px !important;
+  }
+
+  .bp360-grid-2 > *:last-child,
+  .bp360-grid-asym > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Charts: crisp vector fit */
+  .bp360-chart-wrap {
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-chart-svg {
+    max-height: 190px !important;
+    width: 100% !important;
+  }
+
+  .bp360-pareto-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3px 10px !important;
+    margin-top: 8px !important;
+    padding-top: 7px !important;
+  }
+
+  .bp360-pareto-row {
+    font-size: 9.5px !important;
+    padding: 3px 4px !important;
+  }
+
+  /* Tables: ZERO horizontal clipping, repeating headers, no sliced rows, crisp numeric cols */
+  .bp360-table-scroll {
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .bp360-table {
+    width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+  }
+
+  .bp360-table thead {
+    display: table-header-group !important;
+  }
+
+  .bp360-table tfoot {
+    display: table-footer-group !important;
+  }
+
+  .bp360-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-table th,
+  .bp360-table td {
+    padding: 4.5px 6px !important;
+    font-size: 9px !important;
+    line-height: 1.32 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .bp360-table th {
+    font-size: 8px !important;
+    white-space: nowrap !important;
+  }
+
+  .bp360-table th.is-num,
+  .bp360-table td.is-num,
+  .bp360-table th.is-center,
+  .bp360-table td.is-center {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+  }
+
+  .bp360-ctrl-person,
+  .bp360-vol-meter,
+  .bp360-leader-cell,
+  .bp360-action-text {
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .bp360-ctrl-avatar {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 8.5px !important;
+  }
+
+  .bp360-rank-badge {
+    min-width: 20px !important;
+    height: 18px !important;
+    font-size: 8.5px !important;
+    padding: 0 4px !important;
+  }
+
+  .bp360-pill,
+  .bp360-code-badge {
+    font-size: 8.2px !important;
+    padding: 1.5px 5.5px !important;
+    white-space: nowrap !important;
+  }
+
+  .bp360-reinc-sub,
+  .bp360-leader-meta {
+    font-size: 8.2px !important;
+  }
+
+  .bp360-hm-cell {
+    min-width: 32px !important;
+    padding: 3px 5px !important;
+    font-size: 9px !important;
+  }
+
+  .bp360-mini-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .bp360-turma-tile {
+    padding: 6px 8px !important;
+  }
+
+  .bp360-turma-val {
+    font-size: 14px !important;
+  }
+
+  .bp360-footer {
+    padding: 8px 12px !important;
+    font-size: 8.5px !important;
+  }
+
+  .bp360-print-running {
+    display: none !important;
   }
 }
+

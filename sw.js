@@ -1,5 +1,5 @@
-/* Branco Peres · Service Worker v6 — inclui Boletim Executivo 360° e validação MIME estrita */
-const CACHE = 'chamados-controle-v6-boletim-360';
+/* Branco Peres · Service Worker v7 — operadores com matrícula + Boletim Executivo 360° */
+const CACHE = 'chamados-controle-v7-operadores-matricula';
 const APP_SHELL = ['/', '/index.html'];
 
 function isImageAsset(url) {

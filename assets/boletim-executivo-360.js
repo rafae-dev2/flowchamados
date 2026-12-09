@@ -2298,46 +2298,28 @@
         '</div></div>';
     }
 
-    /* ==================== PREMIUM HEADER (BRANCO PERES AGRIBUSINESS RIBBON) ==================== */
+    /* ==================== PREMIUM HEADER (BRANCO PERES AGRIBUSINESS — CLEAN CHEVRON) ==================== */
     html += '<header class="bp360-header" role="banner">';
     html += '<div class="bp360-header-topwrap">';
     html += '<div class="bp360-tricolor" aria-hidden="true"></div>';
-
-    // 3-Zone Architectural Ribbon Banner
-    html += '<div class="bp360-banner">' +
-      '<div class="bp360-banner-brand">' +
-      renderLogoHtml(o.logoDataUrl) +
-      '<span class="bp360-brand-sub">Torre de Controle · SGPA</span>' +
-      '</div>' +
+    html += '<div class="bp360-banner-frame"><div class="bp360-banner">' +
+      '<div class="bp360-banner-brand">' + renderLogoHtml(o.logoDataUrl) + '</div>' +
+      '<div class="bp360-vdiv" aria-hidden="true"></div>' +
       '<div class="bp360-banner-center">' +
-      '<p class="bp360-eyebrow">Flow Branco Peres · Relatório Executivo de Diretoria · Safra</p>' +
-      '<h1 class="bp360-h1">Boletim Executivo 360° de Chamados</h1>' +
-      '<p class="bp360-subtitle">' + esc(subtitle) + '</p>' +
-      '<div class="bp360-gov-inline">' +
-      '<span class="bp360-gov-tag ' + sourceTagCls + '">' + esc(sourceShort) + '</span>' +
-      '<span class="bp360-gov-tag">Emissão ' + esc(nowStr) + '</span>' +
-      '<span class="bp360-gov-tag" title="Assinatura determinística de auditoria do recorte">' + esc(view.auditHash) + '</span>' +
+      '<p class="bp360-eyebrow">FLOW BRANCO PERES · TORRE DE CONTROLE · ' + esc(sourceShort.toUpperCase()) + '</p>' +
+      '<h1 class="bp360-h1">BOLETIM EXECUTIVO 360° DE CHAMADOS</h1>' +
+      '<p class="bp360-subtitle">' + esc(subtitle) + ' · Emissão ' + esc(nowStr) + ' · ' + esc(view.auditHash) + '</p>' +
+      '</div>' +
+      '<div class="bp360-banner-right">' +
+      '<div class="bp360-chevron-gold" aria-hidden="true"></div>' +
+      '<div class="bp360-banner-wing" title="Health Score ponderado: ' + hm.score + '/100 (' + esc(hm.tier.label) + ') · ' + esc(scoreDeltaHtml) + '">' +
+      '<div class="bp360-wing-pill"><span class="bp360-wing-dot bp360-wing-dot--' + hm.tier.cls + '"></span>' +
+      fmtInt(hm.total) + ' CHAMADOS · SCORE ' + hm.score + '</div>' +
+      '<div class="bp360-wing-brand">BRANCO PERES</div>' +
+      '<div class="bp360-wing-meta">' + esc(hm.total ? hm.tier.label.toUpperCase() : 'SEM BASE') + ' · ' + esc(scoreDeltaHtml) + '</div>' +
       '</div></div>' +
-      '<div class="bp360-banner-wing">' +
-      '<div class="bp360-scorecard" title="Health Score ponderado: 35% Resolutividade · 30% Criticidade · 20% Disciplina Op. · 15% Estabilidade">' +
-      '<div class="bp360-gauge-wrap">' + renderScoreGaugeSvg(hm.score, hm.tier.color) +
-      '<div class="bp360-gauge-center"><span class="bp360-gauge-val">' + hm.score + '</span><span class="bp360-gauge-max">/100</span></div></div>' +
-      '<div class="bp360-score-meta">' +
-      '<div class="bp360-score-head"><span class="bp360-score-label">Health Score</span>' +
-      '<span class="bp360-score-tier bp360-score-tier--' + hm.tier.cls + '">' + esc(hm.total ? hm.tier.label : 'Sem base') + '</span></div>' +
-      '<div class="bp360-score-delta">' + scoreDeltaHtml + '</div>' +
-      '<div class="bp360-score-factors">' +
-      hm.factors.map(function (f) {
-        return '<div class="bp360-factor">' +
-          '<div class="bp360-factor-row"><span>' + esc(f.label) + '</span><span>' + f.val + '</span></div>' +
-          '<div class="bp360-factor-track"><div class="bp360-factor-fill" style="width:' + f.val + '%"></div></div>' +
-          '</div>';
-      }).join('') +
-      '</div></div></div>' +
-      '</div></div>'; // .bp360-banner
-
+      '</div></div>'; // .bp360-banner + .bp360-banner-frame
     html += '</div>'; // .bp360-header-topwrap
-    html += '<div class="bp360-gold-rule" aria-hidden="true"></div>';
 
     // Context & Integrity bar
     html += '<div class="bp360-contextbar">' +
@@ -2379,7 +2361,8 @@
         '<div class="bp360-dropdown-menu" role="menu"' + (state.exportMenuOpen ? '' : ' hidden') + '>' +
         '<div class="bp360-dropdown-label">Entrega Executiva</div>' +
         '<button type="button" class="bp360-dropdown-item" data-export="html"><span>HTML Standalone Premium</span><small>.html</small></button>' +
-        '<button type="button" class="bp360-dropdown-item" data-export="print-a4"><span>Imprimir / PDF A4</span><small>210×297</small></button>' +
+        '<button type="button" class="bp360-dropdown-item" data-export="print-a4"><span>PDF A4 · Retrato (Padrão)</span><small>210×297</small></button>' +
+        '<button type="button" class="bp360-dropdown-item" data-export="print-a4-landscape"><span>PDF A4 · Paisagem (Largo)</span><small>297×210</small></button>' +
         '<button type="button" class="bp360-dropdown-item" data-export="whatsapp"><span>Copiar Resumo WhatsApp</span><small>Texto</small></button>' +
         '<div class="bp360-dropdown-sep"></div>' +
         '<div class="bp360-dropdown-label">PDF Bobina Contínua</div>' +
@@ -2611,7 +2594,7 @@
       (view.controladores.unassignedRows.length
         ? '<div class="bp360-hygiene-bar">' +
           '<span><strong>Higiene cadastral:</strong> ' + fmtInt(view.controladores.unassignedRows.length) + ' chamado(s) sem controlador/usuário registrado.</span>' +
-          '<button type="button" class="bp360-btn bp360-btn--xs" data-drill="controller-indef" data-drill-val="1">Auditar</button>' +
+          '<button type="button" class="bp360-btn bp360-btn--xs bp360-no-print" data-drill="controller-indef" data-drill-val="1">Auditar</button>' +
           '</div>'
         : '') +
       '</div></section>';
@@ -2623,7 +2606,7 @@
     html += '<div class="bp360-grid-2">';
 
     // Equipamentos / Frotas Mais Reincidentes
-    html += '<section class="bp360-panel">' +
+    html += '<section class="bp360-panel bp360-panel--allow-break">' +
       '<div class="bp360-panel-head">' +
       '<div>' +
       '<p class="bp360-panel-kicker">Reincidência de Ativos</p>' +
@@ -2661,7 +2644,7 @@
       '</tbody></table></div></div></section>';
 
     // Operadores Mais Reincidentes
-    html += '<section class="bp360-panel">' +
+    html += '<section class="bp360-panel bp360-panel--allow-break">' +
       '<div class="bp360-panel-head">' +
       '<div>' +
       '<p class="bp360-panel-kicker">Reincidência de Operadores · DDS</p>' +
@@ -2700,7 +2683,7 @@
       (view.operadores.undefinedRows.length
         ? '<div class="bp360-hygiene-bar">' +
           '<span><strong>Higiene cadastral:</strong> ' + fmtInt(view.operadores.undefinedRows.length) + ' chamado(s) com <em>OPERADOR INDEFINIDO</em> (separados do ranking).</span>' +
-          '<button type="button" class="bp360-btn bp360-btn--xs" data-drill="operador-indef" data-drill-val="1">Auditar</button>' +
+          '<button type="button" class="bp360-btn bp360-btn--xs bp360-no-print" data-drill="operador-indef" data-drill-val="1">Auditar</button>' +
           '</div>'
         : '') +
       '</div></section>';
@@ -2955,26 +2938,29 @@
       '</tbody></table></div></div></section>';
 
     /* ==================== 6. AUDITORIA DETALHADA (COLAPSÁVEL) ==================== */
-    var sortedAudit = sortAuditRows(view.activeRows);
-    var totalPages = Math.max(1, Math.ceil(sortedAudit.length / state.auditPageSize));
-    if (state.auditPage > totalPages) state.auditPage = totalPages;
-    var startIdx = (state.auditPage - 1) * state.auditPageSize;
-    var pageRows = isStandalone ? sortedAudit.slice(0, 150) : sortedAudit.slice(startIdx, startIdx + state.auditPageSize);
+    var forPrint = Boolean(o.forPrint);
+    var showAuditSection = !forPrint || state.auditOpen;
+    if (showAuditSection) {
+      var sortedAudit = sortAuditRows(view.activeRows);
+      var totalPages = Math.max(1, Math.ceil(sortedAudit.length / state.auditPageSize));
+      if (state.auditPage > totalPages) state.auditPage = totalPages;
+      var startIdx = (state.auditPage - 1) * state.auditPageSize;
+      var pageRows = isStandalone ? sortedAudit.slice(0, 150) : sortedAudit.slice(startIdx, startIdx + state.auditPageSize);
 
-    html += '<section class="bp360-panel bp360-panel--allow-break">' +
-      '<div class="bp360-panel-head">' +
-      '<div>' +
-      '<p class="bp360-panel-kicker">Rastreabilidade Completa</p>' +
-      '<h2 class="bp360-panel-title">Base auditada de chamados (' + fmtInt(view.activeRows.length) + ')</h2>' +
-      '<p class="bp360-panel-desc">' + (isStandalone ? 'Exibindo até 150 registros mais recentes neste arquivo offline.' : 'Ordenável por coluna · Expanda quando precisar consultar ou imprimir o detalhe integral') + '</p>' +
-      '</div>' +
-      (isStandalone ? '<input type="search" class="bp360-input bp360-input--search bp360-no-print" id="bp360-standalone-search" placeholder="Filtrar tabela..." oninput="window.__bp360FilterTable && window.__bp360FilterTable(this.value)" />' :
-        '<button type="button" class="bp360-btn bp360-no-print" data-action="toggle-audit">' + (state.auditOpen ? 'Recolher tabela ▲' : 'Expandir tabela ▼') + '</button>') +
-      '</div>';
+      html += '<section class="bp360-panel bp360-panel--allow-break">' +
+        '<div class="bp360-panel-head">' +
+        '<div>' +
+        '<p class="bp360-panel-kicker">Rastreabilidade Completa</p>' +
+        '<h2 class="bp360-panel-title">Base auditada de chamados (' + fmtInt(view.activeRows.length) + ')</h2>' +
+        '<p class="bp360-panel-desc">' + (isStandalone ? 'Exibindo até 150 registros mais recentes neste recorte.' : 'Ordenável por coluna · Expanda quando precisar consultar ou imprimir o detalhe integral') + '</p>' +
+        '</div>' +
+        (isStandalone ? '<input type="search" class="bp360-input bp360-input--search bp360-no-print" id="bp360-standalone-search" placeholder="Filtrar tabela..." oninput="window.__bp360FilterTable && window.__bp360FilterTable(this.value)" />' :
+          '<button type="button" class="bp360-btn bp360-no-print" data-action="toggle-audit">' + (state.auditOpen ? 'Recolher tabela ▲' : 'Expandir tabela ▼') + '</button>') +
+        '</div>';
 
-    if (state.auditOpen || isStandalone) {
-      html += '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
-        '<table class="bp360-table" id="bp360-audit-table"><thead><tr>' +
+      if (state.auditOpen || isStandalone) {
+        html += '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
+          '<table class="bp360-table" id="bp360-audit-table"><thead><tr>' +
         renderSortTh('datetime', 'Data / Hora', isStandalone) +
         renderSortTh('frota', 'Frota', isStandalone) +
         renderSortTh('frenteLabel', 'Frente', isStandalone) +
@@ -3021,7 +3007,8 @@
       }
       html += '</div>';
     }
-    html += '</section>';
+      html += '</section>';
+    }
 
     /* ==================== FOOTER ==================== */
     html += '<footer class="bp360-footer">' +
@@ -3382,60 +3369,163 @@
     });
   }
 
-  function exportPrintA4() {
-    var prevTheme = dom.workspace ? dom.workspace.getAttribute('data-bp360-theme') : 'light';
-    if (dom.workspace) dom.workspace.setAttribute('data-bp360-theme', 'light');
-    document.body.classList.add('bp360-printing');
-    var cleanup = function () {
-      document.body.classList.remove('bp360-printing');
-      if (dom.workspace) dom.workspace.setAttribute('data-bp360-theme', prevTheme || state.resolvedTheme);
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup);
-    setTimeout(function () {
-      window.print();
-      setTimeout(cleanup, 1200);
-    }, 80);
+  function buildPrintDocumentHtml(view, orientation, css, logoData) {
+    var isLandscape = orientation === 'landscape';
+    var prevResolved = state.resolvedTheme;
+    state.resolvedTheme = 'light';
+    var bodyContent = renderReportHtml(view, { standalone: true, forPrint: true, logoDataUrl: logoData, emittedAt: new Date() });
+    state.resolvedTheme = prevResolved;
+
+    var orientCss = isLandscape
+      ? '@page{size:A4 landscape;margin:8mm 9mm 10mm;}' +
+        '@media print{.bp360-banner{grid-template-columns:195px 12px minmax(0,1fr) 235px!important;}.bp360-brand-lockup{width:170px!important;}.bp360-grid-2{grid-template-columns:1fr 1fr!important;}.bp360-grid-asym{grid-template-columns:1.25fr 1fr!important;}}'
+      : '@page{size:A4 portrait;margin:9mm 8mm 11mm;}';
+
+    return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"/>' +
+      '<title>Boletim Executivo 360° — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
+      '<style>' +
+      'html,body{margin:0;padding:0;background:#ffffff;color:#0e1f18;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+      css +
+      orientCss +
+      '</style></head><body class="bp360-print-doc">' +
+      '<section class="bp360-root" data-bp360-theme="light" style="overflow:visible;height:auto;background:#ffffff;">' +
+      bodyContent +
+      '</section></body></html>';
+  }
+
+  function exportPrintA4(view, orientation) {
+    var orient = orientation === 'landscape' ? 'landscape' : 'portrait';
+    var targetView = view || currentViewCache || computeFullView();
+    showToast(orient === 'landscape' ? 'Preparando PDF A4 Paisagem…' : 'Preparando PDF A4 Retrato…');
+
+    Promise.all([collectStylesheetText(), loadLogoDataUrl()]).then(function (res) {
+      var css = res[0] || '';
+      var logoData = res[1] || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(FALLBACK_LOGO_SVG));
+      var docHtml = buildPrintDocumentHtml(targetView, orient, css, logoData);
+
+      var oldFrame = document.getElementById('bp360-print-iframe');
+      if (oldFrame) oldFrame.remove();
+
+      var iframe = document.createElement('iframe');
+      iframe.id = 'bp360-print-iframe';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;';
+      document.body.appendChild(iframe);
+
+      var iwin = iframe.contentWindow;
+      var idoc = iframe.contentDocument || (iwin && iwin.document);
+      if (!iwin || !idoc) {
+        iframe.remove();
+        window.print();
+        return;
+      }
+
+      idoc.open();
+      idoc.write(docHtml);
+      idoc.close();
+
+      var triggered = false;
+      var triggerPrint = function () {
+        if (triggered) return;
+        triggered = true;
+        var cleanup = function () {
+          try { iframe.remove(); } catch (e) {}
+        };
+        try {
+          iwin.addEventListener('afterprint', cleanup, { once: true });
+        } catch (e) {}
+        try {
+          iwin.focus();
+          iwin.print();
+        } catch (e) {
+          window.print();
+        }
+        setTimeout(cleanup, 60000);
+      };
+
+      var imgs = Array.from(idoc.images || []);
+      var waitImgs = Promise.all(imgs.map(function (im) {
+        if (im.complete) return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+        return new Promise(function (r) {
+          im.onload = r;
+          im.onerror = r;
+          setTimeout(r, 1200);
+        });
+      }));
+      var waitFonts = (idoc.fonts && idoc.fonts.ready) ? idoc.fonts.ready.catch(function () {}) : Promise.resolve();
+
+      Promise.all([waitImgs, waitFonts]).then(function () {
+        setTimeout(triggerPrint, 120);
+      });
+      setTimeout(triggerPrint, 1500);
+    });
   }
 
   function exportBobina(view, widthMm) {
     var m = view.metrics;
     var isCompact = widthMm <= 80;
-    var fs = widthMm <= 58 ? '9px' : (widthMm <= 80 ? '10px' : (widthMm <= 108 ? '11.5px' : '12.5px'));
+    var fs = widthMm <= 58 ? '8.5px' : (widthMm <= 80 ? '9.5px' : (widthMm <= 108 ? '11px' : '12px'));
     var win = window.open('', '_blank', 'width=820,height=900');
     if (!win) {
       showToast('Pop-up bloqueado pelo navegador. Permita pop-ups para gerar a bobina.');
       return;
     }
-    var doc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
-      '<title>Bobina ' + widthMm + 'mm — Boletim Executivo 360°</title>' +
-      '<style>' +
-      '@page{size:' + widthMm + 'mm auto;margin:' + (isCompact ? '3mm' : '6mm') + ';}' +
-      '*{box-sizing:border-box;}' +
-      'body{margin:0;padding:14px;background:#e8eeea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0e1f18;font-size:' + fs + ';line-height:1.38;}' +
-      '.roll{width:' + widthMm + 'mm;max-width:100%;margin:0 auto;background:#fff;border:1px solid #cbd5e1;overflow-wrap:anywhere;}' +
-      '.hd{background:linear-gradient(135deg,#062118,#0f5233);color:#fff;padding:' + (isCompact ? '8px' : '14px') + ';border-bottom:3px solid #d4af37;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
-      '.hd small{color:#e8cf7a;font-size:0.78em;letter-spacing:.1em;text-transform:uppercase;display:block;font-weight:700;}' +
-      '.hd h1{margin:3px 0;font-size:' + (isCompact ? '13px' : '18px') + ';line-height:1.15;}' +
-      '.sec{padding:' + (isCompact ? '7px 8px' : '11px 14px') + ';border-bottom:1px dashed #cbd5e1;}' +
-      '.sec h2{margin:0 0 6px;font-size:0.86em;text-transform:uppercase;letter-spacing:.08em;color:#0b3b2b;}' +
-      '.kgrid{display:grid;grid-template-columns:repeat(' + (isCompact ? 2 : 3) + ',1fr);gap:6px;}' +
-      '.k{padding:5px 7px;border:1px solid #dce5df;border-radius:5px;background:#f7faf8;}' +
-      '.k small{display:block;font-size:0.72em;text-transform:uppercase;color:#5f756b;font-weight:700;}' +
-      '.k strong{font-size:1.35em;font-variant-numeric:tabular-nums;}' +
-      'table{width:100%;border-collapse:collapse;font-size:0.9em;font-variant-numeric:tabular-nums;}' +
-      'th,td{padding:3px 4px;border-bottom:1px solid #e2e8f0;text-align:left;}' +
-      'th{font-size:0.8em;text-transform:uppercase;color:#5f756b;}' +
-      '.num{text-align:right;font-family:monospace;}' +
-      '.bar{text-align:center;margin-bottom:10px;}' +
-      '.bar button{background:#0f5233;color:#fff;border:0;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;}' +
-      '@media print{body{background:#fff;padding:0;}.roll{border:0;width:100%;}.bar{display:none;}}' +
-      '</style></head><body>' +
-      '<div class="bar"><button onclick="window.print()">Imprimir / Salvar PDF Bobina (' + widthMm + 'mm)</button></div>' +
-      '<div class="roll">' +
-      '<div class="hd"><small>Branco Peres Agro · SGPA</small><h1>Boletim Executivo 360°</h1>' +
-      '<div>' + esc(fmtDateBr(state.dateFrom)) + ' a ' + esc(fmtDateBr(state.dateTo)) + ' · Health Score: <strong>' + m.score + '/100 (' + esc(m.tier.label) + ')</strong></div>' +
-      '<div style="font-size:.78em;opacity:.8;margin-top:2px">' + esc(view.auditHash) + ' · ' + esc(fmtDateTimeNow()) + '</div></div>' +
+    win.document.open();
+    win.document.write('<!doctype html><html lang="pt-BR"><body style="font-family:sans-serif;padding:24px;color:#0e1f18">Preparando bobina ' + widthMm + 'mm…</body></html>');
+    win.document.close();
+
+    loadLogoDataUrl().then(function (logoData) {
+      var logoSrc = logoData || (window.location.origin + LOGO_URL);
+      var doc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
+        '<title>Bobina ' + widthMm + 'mm — Boletim Executivo 360°</title>' +
+        '<style>' +
+        '@page{size:' + widthMm + 'mm auto;margin:' + (isCompact ? '2.5mm' : '5mm') + ';}' +
+        '*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}' +
+        'body{margin:0;padding:12px;background:#e8eeea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111d2c;font-size:' + fs + ';line-height:1.35;}' +
+        '.roll{width:' + widthMm + 'mm;max-width:100%;margin:0 auto;background:#fff;border:1px solid #cbd5e1;overflow-wrap:anywhere;}' +
+        '.tri{height:4px;background:linear-gradient(90deg,#d62027 0%,#d62027 14%,#e5a91a 14%,#e5a91a 32%,#075e34 32%,#0a6e3e 100%);}' +
+        '.hdwrap{padding:' + (isCompact ? '5px' : '9px 11px') + ';background:#fff;border-bottom:1px solid #dce5df;}' +
+        '.hdcard{display:' + (isCompact ? 'block' : 'grid') + ';grid-template-columns:auto 10px 1fr auto;align-items:stretch;background:#fff;border:1px solid rgba(15,35,25,.14);border-radius:10px;overflow:hidden;}' +
+        '.hdlogo{padding:' + (isCompact ? '5px 6px 3px' : '8px 10px') + ';display:flex;align-items:center;justify-content:center;background:#fff;}' +
+        '.hdlogo img{width:' + (widthMm <= 58 ? '98px' : (isCompact ? '118px' : '136px')) + ';max-width:100%;height:auto;display:block;}' +
+        '.hddiv{position:relative;display:' + (isCompact ? 'none' : 'flex') + ';align-items:center;justify-content:center;}' +
+        '.hddiv::before{content:"";position:absolute;top:10px;bottom:10px;width:1px;background:rgba(11,82,48,.22);}' +
+        '.hddiv::after{content:"";width:3px;height:20px;margin-top:-10px;border-radius:99px;background:#0a6838;}' +
+        '.hdmid{padding:' + (isCompact ? '3px 6px 5px;text-align:center' : '7px 9px') + ';display:flex;flex-direction:column;justify-content:center;}' +
+        '.hdmid small{color:#147a48;font-size:0.74em;letter-spacing:.10em;text-transform:uppercase;font-weight:700;display:block;}' +
+        '.hdmid h1{margin:2px 0;font-size:' + (widthMm <= 58 ? '10.5px' : (isCompact ? '11.5px' : '13.5px')) + ';line-height:1.15;color:#111d2c;text-transform:uppercase;font-weight:800;}' +
+        '.hdmid .sub{font-size:0.78em;color:#546874;}' +
+        '.hdwing{background:linear-gradient(90deg,#064d29 0%,#0a6838 55%,#0f854a 100%);color:#fff;padding:' + (isCompact ? '5px 6px' : '7px 12px 7px 22px') + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' + (isCompact ? 'border-top:3px solid #d49d20;' : 'clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%);border-left:4px solid #d49d20;') + '}' +
+        '.hdpill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(3,38,20,.45);border:1px solid rgba(110,231,183,.35);font-weight:800;font-size:0.82em;white-space:nowrap;}' +
+        '.hddot{width:6px;height:6px;border-radius:50%;background:#e5d22e;display:inline-block;}' +
+        '.hdbr{font-size:0.68em;letter-spacing:.15em;opacity:.9;font-weight:700;}' +
+        '.sec{padding:' + (isCompact ? '6px 7px' : '10px 13px') + ';border-bottom:1px dashed #cbd5e1;break-inside:avoid;}' +
+        '.sec--flow{break-inside:auto;}' +
+        '.sec h2{margin:0 0 5px;font-size:0.86em;text-transform:uppercase;letter-spacing:.08em;color:#0b3b2b;break-after:avoid;}' +
+        '.kgrid{display:grid;grid-template-columns:repeat(' + (isCompact ? 2 : 3) + ',1fr);gap:5px;}' +
+        '.k{padding:4px 6px;border:1px solid #dce5df;border-radius:5px;background:#f7faf8;}' +
+        '.k small{display:block;font-size:0.72em;text-transform:uppercase;color:#5f756b;font-weight:700;}' +
+        '.k strong{font-size:1.3em;font-variant-numeric:tabular-nums;}' +
+        'table{width:100%;border-collapse:collapse;font-size:0.88em;font-variant-numeric:tabular-nums;' + (isCompact ? 'table-layout:fixed;' : '') + '}' +
+        'thead{display:table-header-group;}tr{break-inside:avoid;}' +
+        'th,td{padding:3px 3.5px;border-bottom:1px solid #e2e8f0;text-align:left;word-break:break-word;overflow-wrap:anywhere;}' +
+        'th{font-size:0.78em;text-transform:uppercase;color:#5f756b;}' +
+        '.num{text-align:right;font-family:monospace;white-space:nowrap;}' +
+        '.bar{text-align:center;margin-bottom:10px;}' +
+        '.bar button{background:#0f5233;color:#fff;border:0;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;}' +
+        '@media print{body{background:#fff;padding:0;}.roll{border:0;width:100%;}.bar{display:none;}}' +
+        '</style></head><body>' +
+        '<div class="bar"><button onclick="window.print()">Imprimir / Salvar PDF Bobina (' + widthMm + 'mm)</button></div>' +
+        '<div class="roll">' +
+        '<div class="tri"></div>' +
+        '<div class="hdwrap"><div class="hdcard">' +
+        '<div class="hdlogo"><img src="' + esc(logoSrc) + '" alt="BP Agribusiness"/></div>' +
+        '<div class="hddiv"></div>' +
+        '<div class="hdmid"><small>FLOW BRANCO PERES · TORRE DE CONTROLE</small><h1>BOLETIM EXECUTIVO 360° DE CHAMADOS</h1>' +
+        '<div class="sub">' + esc(fmtDateBr(state.dateFrom)) + ' a ' + esc(fmtDateBr(state.dateTo)) + ' · ' + esc(view.auditHash) + ' · ' + esc(fmtDateTimeNow()) + '</div></div>' +
+        '<div class="hdwing"><span class="hdpill"><span class="hddot"></span>' + fmtInt(m.total) + ' CHAMADOS · SCORE ' + m.score + '</span><span class="hdbr">BRANCO PERES</span></div>' +
+        '</div></div>' +
       '<div class="sec"><h2>Indicadores-Chave</h2><div class="kgrid">' +
       '<div class="k"><small>Chamados</small><strong>' + fmtInt(m.total) + '</strong></div>' +
       '<div class="k"><small>Críticos/Imp.</small><strong>' + fmtInt(m.crit) + ' (' + fmtDec(m.critPct, 0) + '%)</strong></div>' +
@@ -3477,9 +3567,10 @@
       '</div>' +
       '<div class="sec" style="text-align:center;font-size:.78em;color:#5f756b">Branco Peres Agribusiness · Torre de Controle · Integridade ' + view.integrity.score + '% · Bobina ' + widthMm + 'mm</div>' +
       '</div></body></html>';
-    win.document.open();
-    win.document.write(doc);
-    win.document.close();
+      win.document.open();
+      win.document.write(doc);
+      win.document.close();
+    });
   }
 
   function csvSafeCell(v) {
@@ -3652,7 +3743,8 @@
       if (menu) menu.hidden = true;
       var view = currentViewCache || computeFullView();
       if (kind === 'html') exportStandaloneHtml(view);
-      else if (kind === 'print-a4') exportPrintA4();
+      else if (kind === 'print-a4') exportPrintA4(view, 'portrait');
+      else if (kind === 'print-a4-landscape') exportPrintA4(view, 'landscape');
       else if (kind === 'bobina-210') exportBobina(view, 210);
       else if (kind === 'bobina-108') exportBobina(view, 108);
       else if (kind === 'bobina-80') exportBobina(view, 80);
@@ -4169,6 +4261,12 @@
     },
     getSnapshot: function () {
       return currentViewCache || computeFullView();
+    },
+    buildPrintHtml: function (orientation) {
+      var view = currentViewCache || computeFullView();
+      return Promise.all([collectStylesheetText(), loadLogoDataUrl()]).then(function (res) {
+        return buildPrintDocumentHtml(view, orientation || 'portrait', res[0] || '', res[1] || '');
+      });
     }
   };
 
