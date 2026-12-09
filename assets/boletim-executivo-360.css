@@ -3061,4 +3061,1603 @@ body.bp360-open aside[data-testid="sidebar"] nav a:not([data-bp-boletim-navigati
   }
 }
 
+/* ==========================================================================
+   CHAMADOS CRÍTICOS FLOW — v4.0 PREMIUM BI DESIGN SYSTEM
+   Estética executiva de Power BI corporativo: canvas neutro estruturado,
+   superfícies planas com bordas 1px, hierarquia tipográfica tabular Inter,
+   cor apenas com significado semântico e zero overflow horizontal em 1280px.
+   ========================================================================== */
 
+/* Tipografia tabular unificada (elimina visual técnico/monoespaçado de IA) */
+.bp360-root,
+.bp360-modal-backdrop {
+  --bp-font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bp-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bp-font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.bp360-root .bp360-mono,
+.bp360-modal-backdrop .bp360-mono {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Item ativo e badge do menu lateral — acabamento plano corporativo */
+aside[data-testid="sidebar"] a[data-bp-boletim-navigation="true"][data-bp360-active="true"] {
+  background: rgba(15, 82, 51, 0.13) !important;
+  box-shadow: none !important;
+}
+
+aside[data-testid="sidebar"] a[data-bp-boletim-navigation="true"][data-bp360-active="true"]::before {
+  background: #0f5233;
+  border-radius: 0 2px 2px 0;
+}
+
+.bp360-nav-pill {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: rgba(15, 82, 51, 0.12);
+  color: #0f5233;
+  border: 1px solid rgba(15, 82, 51, 0.25);
+}
+
+[data-theme="dark"] .bp360-nav-pill,
+.dark .bp360-nav-pill {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+/* Offset de rolagem para a barra sticky de seções */
+#bp360-sec-1,
+#bp360-sec-2,
+#bp360-sec-3,
+#bp360-sec-4,
+#bp360-sec-5,
+#bp360-sec-6,
+#bp360-sec-7 {
+  scroll-margin-top: 56px;
+}
+
+/* ==========================================================================
+   MODO TELA — POWER BI EXECUTIVE CANVAS (LIGHT & DARK)
+   ========================================================================== */
+@media screen {
+  .bp360-root {
+    --bp-radius-xl: 6px;
+    --bp-radius-lg: 6px;
+    --bp-radius-md: 4px;
+    --bp-radius-sm: 4px;
+    --bp-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --bp-shadow-md: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --bp-shadow-hero: 0 1px 3px rgba(15, 23, 42, 0.06);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Light Theme — Canvas neutro Power BI Service */
+  .bp360-root:not([data-bp360-theme="dark"]) {
+    --bp-canvas: #eceff3;
+    --bp-surface: #ffffff;
+    --bp-surface-alt: #f6f8fa;
+    --bp-surface-hover: #eff4f1;
+    --bp-border: #dbe1e8;
+    --bp-border-strong: #c5ced8;
+
+    --bp-forest-950: #062118;
+    --bp-forest-900: #0a3626;
+    --bp-forest-800: #0f5233;
+    --bp-forest-700: #16653e;
+    --bp-forest-100: #e7f2ec;
+    --bp-forest-50: #f2f8f4;
+
+    --bp-gold-600: #9a6510;
+    --bp-gold-500: #b47818;
+    --bp-gold-100: #fcf5e6;
+
+    --bp-ink: #161b22;
+    --bp-ink-secondary: #3c4654;
+    --bp-ink-muted: #667382;
+
+    --bp-ok: #0f6b3e;
+    --bp-ok-bg: #edf7f1;
+    --bp-ok-bd: #c2e3cf;
+    --bp-warn: #a86408;
+    --bp-warn-bg: #fdf6e9;
+    --bp-warn-bd: #efd7a8;
+    --bp-crit: #b91c1c;
+    --bp-crit-bg: #fdf0f0;
+    --bp-crit-bd: #f5c6c6;
+    --bp-slate: #475569;
+    --bp-slate-bg: #f1f4f8;
+  }
+
+  /* Dark Theme — Grafite corporativo de alta legibilidade */
+  .bp360-root[data-bp360-theme="dark"] {
+    --bp-canvas: #0d1117;
+    --bp-surface: #161b22;
+    --bp-surface-alt: #1c222b;
+    --bp-surface-hover: #222934;
+    --bp-border: #2a3340;
+    --bp-border-strong: #394556;
+
+    --bp-forest-100: rgba(46, 160, 106, 0.16);
+    --bp-forest-50: rgba(46, 160, 106, 0.10);
+
+    --bp-gold-600: #e6b84c;
+    --bp-gold-500: #d4a12a;
+    --bp-gold-100: rgba(212, 161, 42, 0.14);
+
+    --bp-ink: #f0f4f8;
+    --bp-ink-secondary: #b8c4d0;
+    --bp-ink-muted: #8493a3;
+
+    --bp-ok: #34d399;
+    --bp-ok-bg: rgba(16, 185, 129, 0.14);
+    --bp-ok-bd: rgba(52, 211, 153, 0.28);
+    --bp-warn: #f59e0b;
+    --bp-warn-bg: rgba(245, 158, 11, 0.14);
+    --bp-warn-bd: rgba(245, 158, 11, 0.28);
+    --bp-crit: #f87171;
+    --bp-crit-bg: rgba(239, 68, 68, 0.15);
+    --bp-crit-bd: rgba(248, 113, 113, 0.28);
+    --bp-slate: #94a3b8;
+    --bp-slate-bg: rgba(148, 163, 184, 0.14);
+
+    --bp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --bp-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --bp-shadow-hero: 0 2px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  .bp360-shell {
+    gap: 12px;
+    padding: 14px 18px 40px;
+  }
+
+  .bp360-grid-2,
+  .bp360-grid-asym {
+    gap: 12px;
+  }
+
+  /* ---------- Cabeçalho Institucional Clean Chevron (preservado, plano) ---------- */
+  .bp360-header {
+    border-radius: 6px;
+    box-shadow: var(--bp-shadow-hero);
+    border: 1px solid var(--bp-border);
+  }
+
+  .bp360-header-topwrap {
+    border-radius: 6px 6px 0 0;
+  }
+
+  .bp360-tricolor {
+    height: 4px;
+  }
+
+  .bp360-banner-frame {
+    padding: 10px 14px 11px;
+    border-bottom: 1px solid #e2e7ed;
+  }
+
+  .bp360-banner {
+    min-height: 88px;
+    border-radius: 6px;
+    border: 1px solid #d8dfe7;
+    box-shadow: none;
+  }
+
+  .bp360-banner-brand {
+    padding: 12px 18px 12px 20px;
+  }
+
+  .bp360-brand-lockup {
+    width: 214px;
+  }
+
+  .bp360-banner-center {
+    padding: 12px 16px;
+  }
+
+  .bp360-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    margin-bottom: 4px;
+    color: #0f6b3e;
+  }
+
+  .bp360-h1 {
+    font-family: var(--bp-font-display);
+    font-size: clamp(18px, 1.85vw, 23px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+
+  .bp360-subtitle {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #52606d;
+  }
+
+  .bp360-banner-wing {
+    min-width: 256px;
+    padding: 12px 20px 12px 38px;
+    gap: 6px;
+  }
+
+  .bp360-wing-pill {
+    border-radius: 4px;
+    padding: 6px 13px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: rgba(4, 34, 19, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .bp360-wing-brand {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .bp360-wing-meta {
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+    color: rgba(232, 245, 238, 0.84);
+  }
+
+  /* Barra de contexto + Integridade */
+  .bp360-contextbar {
+    background: var(--bp-surface);
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--bp-border);
+  }
+
+  .bp360-chip,
+  .bp360-count-badge,
+  .bp360-integrity-btn {
+    border-radius: 4px !important;
+    font-size: 11.5px;
+  }
+
+  .bp360-chip {
+    background: var(--bp-surface-alt);
+    border: 1px solid var(--bp-border);
+  }
+
+  .bp360-chip--active {
+    background: var(--bp-forest-50);
+    border-color: rgba(15, 82, 51, 0.32);
+    color: var(--bp-forest-800);
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-chip--active {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  /* ---------- Barra de Segmentação (Power BI Slicer Bar) ---------- */
+  .bp360-toolbar {
+    background: var(--bp-surface-alt);
+    padding: 10px 16px 11px;
+    gap: 8px;
+    border-bottom: 0;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .bp360-seg {
+    padding: 0;
+    gap: 0;
+    border-radius: 4px;
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border-strong) !important;
+    overflow: hidden;
+  }
+
+  .bp360-seg-btn {
+    border-radius: 0;
+    padding: 0 11px;
+    height: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    border-right: 1px solid var(--bp-border) !important;
+  }
+
+  .bp360-seg-btn:last-child {
+    border-right: 0 !important;
+  }
+
+  .bp360-seg-btn[aria-pressed="true"] {
+    background: #0f5233 !important;
+    color: #ffffff !important;
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  .bp360-root input.bp360-input,
+  .bp360-root select.bp360-select,
+  .theme-liquid-glass .bp360-root input.bp360-input,
+  .theme-liquid-glass .bp360-root select.bp360-select,
+  .theme-pbi-glass .bp360-root input.bp360-input,
+  .theme-pbi-glass .bp360-root select.bp360-select {
+    border-radius: 4px;
+    height: 32px;
+    font-size: 12px;
+    background-color: var(--bp-surface) !important;
+    border-color: var(--bp-border-strong) !important;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] input.bp360-input,
+  .bp360-root[data-bp360-theme="dark"] select.bp360-select,
+  .theme-liquid-glass .bp360-root[data-bp360-theme="dark"] input.bp360-input,
+  .theme-liquid-glass .bp360-root[data-bp360-theme="dark"] select.bp360-select {
+    background-color: #161b22 !important;
+    border-color: #394556 !important;
+    color: #f0f4f8 !important;
+  }
+
+  .bp360-root select.bp360-select option {
+    background-color: #ffffff;
+    color: #161b22;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] select.bp360-select option {
+    background-color: #161b22;
+    color: #f0f4f8;
+  }
+
+  .bp360-root input.bp360-input:focus,
+  .bp360-root select.bp360-select:focus {
+    border-color: #0f5233 !important;
+    box-shadow: 0 0 0 2px rgba(15, 82, 51, 0.16) !important;
+  }
+
+  .bp360-btn {
+    border-radius: 4px;
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .bp360-btn:hover {
+    border-color: var(--bp-ink-muted) !important;
+  }
+
+  .bp360-btn--xs {
+    height: 25px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .bp360-btn--primary {
+    background: #0f5233 !important;
+    border-color: #0f5233 !important;
+    box-shadow: none;
+  }
+
+  .bp360-btn--primary:hover {
+    background: #0a3d25 !important;
+    border-color: #0a3d25 !important;
+  }
+
+  .bp360-btn--gold {
+    background: #9a6510 !important;
+    border-color: #9a6510 !important;
+  }
+
+  .bp360-dropdown-menu {
+    border-radius: 6px !important;
+    border-color: var(--bp-border-strong) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12), 0 16px 32px -12px rgba(15, 23, 42, 0.22) !important;
+  }
+
+  /* ---------- Faixa de 6 Cartões KPI Power BI (independentes no canvas) ---------- */
+  .bp360-kpirail {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .bp360-kpi,
+  .bp360-kpi:nth-child(n),
+  .bp360-kpi:last-child {
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border);
+    border-left: 3px solid var(--bp-border-strong);
+    border-radius: 6px;
+    box-shadow: var(--bp-shadow-sm);
+    padding: 12px 13px 11px;
+    gap: 6px;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .bp360-kpi[data-sev="crit"] {
+    border-left-color: #c81e1e;
+  }
+
+  .bp360-kpi[data-sev="warn"] {
+    border-left-color: #c27803;
+  }
+
+  .bp360-kpi[data-sev="ok"] {
+    border-left-color: #0f5233;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-kpi[data-sev="ok"] {
+    border-left-color: #2ea06a;
+  }
+
+  .bp360-kpi:hover {
+    transform: none;
+    box-shadow: var(--bp-shadow-sm);
+    border-color: var(--bp-border-strong);
+    background: var(--bp-surface-alt);
+  }
+
+  .bp360-kpi[data-active="true"] {
+    background: var(--bp-forest-50);
+    border-color: #0f5233;
+    border-left-color: #0f5233;
+    box-shadow: inset 0 0 0 1px rgba(15, 82, 51, 0.24);
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-kpi[data-active="true"] {
+    border-color: #34d399;
+    border-left-color: #34d399;
+  }
+
+  .bp360-kpi-top {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    column-gap: 4px;
+    align-items: baseline;
+  }
+
+  .bp360-kpi-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--bp-ink-muted);
+    line-height: 1.25;
+  }
+
+  .bp360-kpi-delta,
+  .bp360-kpi-delta--good,
+  .bp360-kpi-delta--bad,
+  .bp360-kpi-delta--flat {
+    background: transparent;
+    padding: 0;
+    font-family: var(--bp-font-body);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .bp360-kpi-delta--flat {
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-kpi-arrow {
+    font-size: 7.5px;
+    line-height: 1;
+  }
+
+  .bp360-kpi-valrow {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bp360-kpi-val {
+    font-family: var(--bp-font-body);
+    font-size: clamp(21px, 1.75vw, 27px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  .bp360-kpi-spark {
+    width: 46px;
+    height: 19px;
+  }
+
+  .bp360-kpi-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 1px;
+  }
+
+  .bp360-kpi-sub {
+    font-size: 10.8px;
+    line-height: 1.32;
+    color: var(--bp-ink-secondary);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .bp360-kpi-bar,
+  .bp360-kpi-bar > span {
+    height: 2px;
+    border-radius: 0;
+  }
+
+  /* ---------- Barra de Navegação por Visões (Sticky Tab Strip) ---------- */
+  .bp360-jumpnav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    gap: 2px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border);
+    box-shadow: var(--bp-shadow-sm);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bp360-jumpnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bp360-jumpnav-label {
+    font-family: var(--bp-font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--bp-ink-muted);
+    padding: 0 12px 0 2px;
+    margin-right: 4px;
+    border-right: 1px solid var(--bp-border);
+    white-space: nowrap;
+  }
+
+  .bp360-jumpnav a {
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 11px 10px 9px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bp-ink-muted);
+    white-space: nowrap;
+    gap: 5px;
+  }
+
+  .bp360-jumpnav a span {
+    font-size: 10.5px;
+    font-weight: 600;
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bp360-jumpnav a:hover,
+  .bp360-root[data-bp360-theme="dark"] .bp360-jumpnav a:hover {
+    transform: none;
+    background: transparent;
+    color: var(--bp-ink);
+    border-color: transparent;
+    border-bottom-color: var(--bp-border-strong);
+  }
+
+  .bp360-jumpnav a.is-active,
+  .bp360-root[data-bp360-theme="dark"] .bp360-jumpnav a.is-active {
+    color: var(--bp-ink);
+    font-weight: 600;
+    border-bottom-color: #0f5233;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-jumpnav a.is-active {
+    border-bottom-color: #34d399;
+  }
+
+  .bp360-jumpnav a.is-active span {
+    color: #0f5233;
+    opacity: 1;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-jumpnav a.is-active span {
+    color: #34d399;
+  }
+
+  /* ---------- Painéis Visuais (Power BI Visual Containers) ---------- */
+  .bp360-panel,
+  .bp360-briefing {
+    border-radius: 6px;
+    border: 1px solid var(--bp-border);
+    box-shadow: var(--bp-shadow-sm);
+    background: var(--bp-surface);
+  }
+
+  .bp360-panel-head {
+    background: var(--bp-surface);
+    padding: 13px 16px 11px;
+    border-bottom: 1px solid var(--bp-border);
+    align-items: center;
+  }
+
+  .bp360-panel-head-left {
+    align-items: center;
+    gap: 11px;
+  }
+
+  .bp360-panel-kicker {
+    display: none;
+  }
+
+  .bp360-panel-title {
+    font-family: var(--bp-font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.28;
+    color: var(--bp-ink);
+  }
+
+  .bp360-panel-desc {
+    margin-top: 2px;
+    font-size: 11.8px;
+    line-height: 1.38;
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-sec-num {
+    min-width: 0;
+    height: auto;
+    padding: 1px 11px 1px 0;
+    margin-top: 0;
+    border-radius: 0;
+    background: none;
+    border: 0;
+    border-right: 1px solid var(--bp-border-strong);
+    box-shadow: none;
+    color: #0f5233;
+    font-family: var(--bp-font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    font-feature-settings: "tnum" 1;
+    align-self: stretch;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-sec-num {
+    color: #34d399;
+  }
+
+  .bp360-panel-body {
+    padding: 14px 16px 16px;
+  }
+
+  .bp360-panel-body--flush {
+    padding: 0;
+  }
+
+  /* Tags semânticas (retangulares 3px, sem pílulas) */
+  .bp360-pill {
+    border-radius: 3px;
+    padding: 2px 7px;
+    font-size: 10.8px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .bp360-pill--neutral {
+    background: var(--bp-surface-alt);
+    color: var(--bp-ink-secondary);
+    border-color: var(--bp-border);
+  }
+
+  .bp360-code-badge {
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-family: var(--bp-font-body);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* Síntese Executiva */
+  .bp360-brief-col {
+    padding: 15px 18px 16px;
+  }
+
+  .bp360-briefing .bp360-panel-title {
+    font-size: 13.8px;
+  }
+
+  .bp360-brief-list {
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .bp360-brief-list li {
+    font-size: 12.5px;
+    line-height: 1.45;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .bp360-brief-num,
+  .bp360-brief-num--gold {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    font-family: var(--bp-font-body);
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bp-surface-alt);
+    color: var(--bp-ink);
+    border: 1px solid var(--bp-border);
+  }
+
+  .bp360-brief-num--gold {
+    background: #0f5233;
+    color: #ffffff;
+    border-color: #0f5233;
+  }
+
+  /* ---------- Sec 01: Radar de Saúde (Gauge + Bullet Pilares + Donut) ---------- */
+  .bp360-radar-col {
+    padding: 16px 18px;
+  }
+
+  .bp360-radar-col--gauge {
+    background: none;
+  }
+
+  .bp360-radar-col-title {
+    font-family: var(--bp-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--bp-ink-secondary);
+    margin-bottom: 10px;
+  }
+
+  .bp360-radar-footnote {
+    font-size: 11px;
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-pillar-name {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .bp360-pillar-name small {
+    font-family: var(--bp-font-body);
+    font-size: 11px;
+  }
+
+  .bp360-pillar-track {
+    position: relative;
+    height: 7px;
+    border-radius: 1px;
+    border: 0;
+    overflow: visible;
+    background: #e5e9ef;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-pillar-track {
+    background: #24303c;
+  }
+
+  .bp360-pillar-fill {
+    border-radius: 1px;
+  }
+
+  .bp360-pillar-fill--ok { background: #0f5233; }
+  .bp360-pillar-fill--gold { background: #c27803; }
+  .bp360-pillar-fill--crit { background: #c81e1e; }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-pillar-fill--ok { background: #2ea06a; }
+  .bp360-root[data-bp360-theme="dark"] .bp360-pillar-fill--gold { background: #f59e0b; }
+  .bp360-root[data-bp360-theme="dark"] .bp360-pillar-fill--crit { background: #f87171; }
+
+  .bp360-pillar-target {
+    position: absolute;
+    left: 85%;
+    top: -2px;
+    bottom: -2px;
+    width: 1.5px;
+    background: var(--bp-ink);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .bp360-donut-sw {
+    border-radius: 2px;
+  }
+
+  /* ---------- Sec 03: Top-3 Spotlight Cards (sem truncar nomes) ---------- */
+  .bp360-podium {
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--bp-surface-alt);
+    border-bottom: 1px solid var(--bp-border);
+  }
+
+  .bp360-podium-card,
+  .bp360-podium-card--1,
+  .bp360-podium-card--2,
+  .bp360-podium-card--3 {
+    border-radius: 4px;
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border);
+    border-top: 1px solid var(--bp-border);
+    border-left: 3px solid #c81e1e;
+    padding: 9px 10px;
+    gap: 4px;
+    box-shadow: none;
+  }
+
+  .bp360-podium-card--2 { border-left-color: #c27803; }
+  .bp360-podium-card--3 { border-left-color: #64748b; }
+
+  .bp360-podium-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--bp-border-strong);
+    background: var(--bp-surface-hover);
+  }
+
+  .bp360-podium-medal,
+  .bp360-podium-medal--1,
+  .bp360-podium-medal--2,
+  .bp360-podium-medal--3 {
+    background: none;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    height: auto;
+    border-radius: 0;
+    font-family: var(--bp-font-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--bp-ink);
+  }
+
+  .bp360-podium-medal--2,
+  .bp360-podium-medal--3 {
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-podium-name {
+    font-family: var(--bp-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.28;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bp360-podium-sub {
+    font-size: 10.5px;
+  }
+
+  .bp360-podium-foot {
+    margin-top: auto;
+    border-top: 1px solid var(--bp-border);
+    padding-top: 5px;
+    font-size: 11px;
+  }
+
+  .bp360-podium-stat {
+    font-family: var(--bp-font-body);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  /* ---------- Sec 04 & 05: Mini Shift Tiles, Sublabels e Barras ---------- */
+  .bp360-sublabel {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bp-ink-secondary);
+    margin: 0 0 8px;
+  }
+
+  .bp360-shift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--bp-border);
+  }
+
+  .bp360-shift-tile {
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: var(--bp-surface-alt);
+    border: 1px solid var(--bp-border);
+    border-left: 2px solid #0f5233;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-shift-tile {
+    border-left-color: #2ea06a;
+  }
+
+  .bp360-shift-tile-lbl {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-shift-tile-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bp-ink);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bp360-shift-tile-val small {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-stacked-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--bp-ink-secondary);
+  }
+
+  .bp360-stacked-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .bp360-stacked-sw {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .bp360-turma-tile {
+    border-radius: 4px;
+  }
+
+  .bp360-turma-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bp-ink-muted);
+  }
+
+  .bp360-turma-val {
+    font-family: var(--bp-font-body);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .bp360-bar-track,
+  .bp360-bar-fill,
+  .bp360-vol-track,
+  .bp360-vol-fill,
+  .bp360-stacked-bar,
+  .bp360-stacked-bar > span,
+  .bp360-hygiene-bar {
+    border-radius: 1px !important;
+  }
+
+  .bp360-bar-track {
+    height: 8px;
+    border: 0;
+    background: #e5e9ef;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-bar-track {
+    background: #24303c;
+  }
+
+  .bp360-bar-fill { background: #0f5233; }
+  .bp360-bar-fill--ok { background: #0f6b3e; }
+  .bp360-bar-fill--gold { background: #c27803; }
+  .bp360-vol-track { height: 6px; border: 0; background: #e5e9ef; }
+  .bp360-root[data-bp360-theme="dark"] .bp360-vol-track { background: #24303c; }
+  .bp360-vol-fill { background: #0f5233; }
+  .bp360-vol-fill--crit { background: #c81e1e; }
+  .bp360-vol-fill--gold { background: #c27803; }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-vol-fill,
+  .bp360-root[data-bp360-theme="dark"] .bp360-bar-fill,
+  .bp360-root[data-bp360-theme="dark"] .bp360-bar-fill--ok {
+    background: #2ea06a;
+  }
+
+  /* ---------- Tabelas Power BI Matrix (Zero Horizontal Overflow em 1280px) ---------- */
+  .bp360-root .bp360-table {
+    font-size: 12px;
+  }
+
+  .bp360-root .bp360-table thead th,
+  .bp360-root[data-bp360-theme="dark"] .bp360-table thead th {
+    background: var(--bp-surface-alt);
+    color: var(--bp-ink-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 9px 10px;
+    border-bottom: 2px solid #0f5233;
+    white-space: nowrap;
+    line-height: 1.25;
+    vertical-align: bottom;
+  }
+
+  .bp360-root[data-bp360-theme="dark"] .bp360-table thead th {
+    border-bottom-color: #2ea06a;
+  }
+
+  .bp360-root .bp360-table td {
+    padding: 8px 10px;
+    border-bottom-color: var(--bp-border);
+  }
+
+  .bp360-root .bp360-table tbody tr:nth-child(even) {
+    background: transparent;
+  }
+
+  .bp360-root .bp360-table tbody tr.is-clickable:hover td {
+    background: var(--bp-forest-50);
+  }
+
+  .bp360-root .bp360-table tfoot td {
+    background: var(--bp-surface-alt);
+    border-top: 1px solid var(--bp-border-strong);
+    padding: 8px 10px;
+  }
+
+  /* Ranking tipográfico limpo (sem medalha/pílula dourada) */
+  .bp360-rank-badge,
+  .bp360-rank-badge--1,
+  .bp360-rank-badge--2,
+  .bp360-rank-badge--3 {
+    min-width: 16px;
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--bp-ink-muted);
+    font-family: var(--bp-font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .bp360-rank-badge--1 { color: var(--bp-ink); font-weight: 700; }
+  .bp360-rank-badge--2 { color: var(--bp-ink-secondary); font-weight: 700; }
+  .bp360-rank-badge--3 { color: var(--bp-ink-secondary); font-weight: 600; }
+
+  /* Avatar do controlador plano corporativo */
+  .bp360-ctrl-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px !important;
+    background: #0f5233 !important;
+    border: 0 !important;
+    font-family: var(--bp-font-body);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* Sec 02: Controladores (encaixe perfeito em 967px) */
+  .bp360-table--ctrl th,
+  .bp360-table--ctrl td {
+    padding: 8px 8px;
+  }
+
+  .bp360-table--ctrl .bp360-ctrl-person {
+    min-width: 120px;
+    gap: 8px;
+  }
+
+  .bp360-table--ctrl .bp360-vol-meter {
+    min-width: 88px;
+    gap: 6px;
+  }
+
+  .bp360-table--ctrl .bp360-btn--xs {
+    padding: 0 7px;
+    font-size: 10.8px;
+  }
+
+  /* Sec 03A, 03B & 05A: Tabelas compactas (encaixe perfeito em 473px) */
+  .bp360-table--compact th,
+  .bp360-table--compact td,
+  .bp360-table--compact tfoot td {
+    padding: 7px 6px;
+    font-size: 11.5px;
+  }
+
+  .bp360-table--compact thead th {
+    font-size: 10.5px;
+  }
+
+  .bp360-table--compact .bp360-cell-wrap {
+    white-space: normal;
+    word-break: break-word;
+    min-width: 102px;
+    max-width: 162px;
+    line-height: 1.28;
+  }
+
+  .bp360-vol-meter--compact {
+    min-width: 50px;
+    max-width: 66px;
+    gap: 5px;
+  }
+
+  .bp360-table--compact .bp360-pill {
+    padding: 1.5px 5.5px;
+    font-size: 10px;
+  }
+
+  .bp360-table--compact .bp360-code-badge {
+    padding: 1.5px 4.5px;
+    font-size: 10px;
+  }
+
+  .bp360-table--matrix .bp360-hm-cell {
+    min-width: 34px;
+    padding: 4px 5px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+
+  /* Sec 06: Plano de ação por líder (encaixe perfeito em 967px) */
+  .bp360-table--action th,
+  .bp360-table--action td {
+    padding: 8px 7px;
+    font-size: 11.8px;
+  }
+
+  .bp360-table--action .bp360-leader-cell {
+    min-width: 108px;
+    max-width: 146px;
+  }
+
+  .bp360-table--action .bp360-leader-name {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .bp360-table--action .bp360-action-text {
+    min-width: 155px;
+    max-width: 245px;
+    font-size: 11.3px;
+    line-height: 1.38;
+  }
+
+  .bp360-root select.bp360-status-select,
+  .theme-liquid-glass .bp360-root select.bp360-status-select {
+    border-radius: 4px !important;
+    height: 26px !important;
+    width: 100%;
+    max-width: 136px;
+  }
+
+  .bp360-root input.bp360-note-input,
+  .theme-liquid-glass .bp360-root input.bp360-note-input {
+    min-width: 104px;
+    max-width: 136px;
+    border-radius: 4px !important;
+  }
+
+  .bp360-row-actions--stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .bp360-row-actions--stack .bp360-btn--xs {
+    height: 23px;
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+
+  /* ---------- Modal Raio-X & Toast (plano corporativo) ---------- */
+  .bp360-modal {
+    border-radius: 6px;
+    border: 1px solid var(--bp-border-strong);
+    box-shadow: 0 24px 56px -12px rgba(15, 23, 42, 0.42);
+  }
+
+  .bp360-modal-backdrop[data-bp360-theme="dark"] .bp360-modal {
+    background: #161b22;
+    color: #f0f4f8;
+    border-color: #2a3340;
+  }
+
+  .bp360-modal-head {
+    background: #0b3b2b;
+    border-bottom: 2px solid #b47818;
+    padding: 15px 20px;
+  }
+
+  .bp360-modal-close {
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .bp360-modal-stats {
+    background: #f6f8fa;
+    border-bottom-color: #dbe1e8;
+  }
+
+  .bp360-modal-backdrop[data-bp360-theme="dark"] .bp360-modal-stats {
+    background: #1c222b;
+    border-bottom-color: #2a3340;
+  }
+
+  .bp360-ticket-card {
+    border-radius: 4px;
+    background: #f8fafc;
+    border-color: #dbe1e8;
+  }
+
+  .bp360-modal-backdrop[data-bp360-theme="dark"] .bp360-ticket-card {
+    background: #1c222b;
+    border-color: #2a3340;
+  }
+
+  .bp360-toast {
+    border-radius: 4px;
+    background: #161b22;
+    border: 1px solid #2ea06a;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  .bp360-footer {
+    border-radius: 6px;
+    border: 1px solid var(--bp-border);
+    box-shadow: var(--bp-shadow-sm);
+  }
+
+  /* Breakpoints de tela para o grid independente de KPIs */
+  @media (max-width: 1240px) {
+    .bp360-kpirail {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bp360-kpi,
+    .bp360-kpi:nth-child(3n),
+    .bp360-kpi:nth-last-child(-n+3) {
+      border: 1px solid var(--bp-border);
+      border-left: 3px solid var(--bp-border-strong);
+    }
+    .bp360-kpi[data-sev="crit"] { border-left-color: #c81e1e; }
+    .bp360-kpi[data-sev="warn"] { border-left-color: #c27803; }
+    .bp360-kpi[data-sev="ok"] { border-left-color: #0f5233; }
+  }
+
+  @media (max-width: 720px) {
+    .bp360-kpirail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .bp360-kpi,
+    .bp360-kpi:nth-child(2n),
+    .bp360-kpi:nth-child(3n),
+    .bp360-kpi:nth-last-child(-n+2),
+    .bp360-kpi:nth-last-child(-n+3) {
+      border: 1px solid var(--bp-border);
+      border-left: 3px solid var(--bp-border-strong);
+    }
+    .bp360-kpi[data-sev="crit"] { border-left-color: #c81e1e; }
+    .bp360-kpi[data-sev="warn"] { border-left-color: #c27803; }
+    .bp360-kpi[data-sev="ok"] { border-left-color: #0f5233; }
+  }
+}
+
+/* ==========================================================================
+   PDF A4 / IMPRESSÃO — MESMA IDENTIDADE PREMIUM BI (ZERO CORTES)
+   ========================================================================== */
+@media print {
+  .bp360-panel-kicker {
+    display: none !important;
+  }
+
+  .bp360-panel,
+  .bp360-briefing,
+  .bp360-header,
+  .bp360-banner,
+  .bp360-footer {
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    border-color: #cfd6df !important;
+  }
+
+  .bp360-wing-pill {
+    border-radius: 3px !important;
+  }
+
+  .bp360-kpirail {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    background: transparent !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bp360-kpi,
+  .bp360-kpi:nth-child(n),
+  .bp360-kpi:last-child {
+    background: #ffffff !important;
+    border: 1px solid #d5dce4 !important;
+    border-left: 2.5px solid #94a3b8 !important;
+    border-radius: 3px !important;
+    padding: 6px 7px !important;
+    gap: 2.5px !important;
+  }
+
+  .bp360-kpi[data-sev="crit"] { border-left-color: #c81e1e !important; }
+  .bp360-kpi[data-sev="warn"] { border-left-color: #c27803 !important; }
+  .bp360-kpi[data-sev="ok"] { border-left-color: #0f5233 !important; }
+
+  .bp360-kpi-label {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 7.8px !important;
+  }
+
+  .bp360-kpi-val {
+    font-weight: 700 !important;
+    font-size: 15px !important;
+  }
+
+  .bp360-kpi-delta {
+    background: none !important;
+    padding: 0 !important;
+    font-size: 7.5px !important;
+  }
+
+  .bp360-kpi-arrow {
+    font-size: 6px;
+    margin-right: 1.5px;
+  }
+
+  .bp360-kpi-bar,
+  .bp360-kpi-bar > span {
+    height: 2px !important;
+    border-radius: 0 !important;
+  }
+
+  .bp360-panel-head {
+    background: #ffffff !important;
+    border-bottom-color: #dbe1e8 !important;
+  }
+
+  .bp360-panel-title {
+    font-family: "Inter", -apple-system, "Segoe UI", sans-serif !important;
+    font-weight: 600 !important;
+  }
+
+  .bp360-sec-num {
+    background: none !important;
+    border: 0 !important;
+    border-right: 1px solid #c5ced8 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #0f5233 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 1px 7px 1px 0 !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0 !important;
+  }
+
+  .bp360-radar-col-title {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .bp360-pillar-track {
+    position: relative !important;
+    border: 0 !important;
+    border-radius: 1px !important;
+    background: #e5e9ef !important;
+    overflow: visible !important;
+  }
+
+  .bp360-pillar-fill { border-radius: 1px !important; }
+  .bp360-pillar-fill--ok { background: #0f5233 !important; }
+  .bp360-pillar-fill--gold { background: #c27803 !important; }
+  .bp360-pillar-fill--crit { background: #c81e1e !important; }
+
+  .bp360-pillar-target {
+    position: absolute !important;
+    left: 85% !important;
+    top: -1.5px !important;
+    bottom: -1.5px !important;
+    width: 1.2px !important;
+    background: #161b22 !important;
+    opacity: 0.5 !important;
+  }
+
+  .bp360-podium-card {
+    border-radius: 3px !important;
+    background: #ffffff !important;
+    border: 1px solid #dbe1e8 !important;
+    border-left: 2.5px solid #c81e1e !important;
+  }
+
+  .bp360-podium-card--2 { border-left-color: #c27803 !important; }
+  .bp360-podium-card--3 { border-left-color: #64748b !important; }
+
+  .bp360-podium-medal {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #161b22 !important;
+  }
+
+  .bp360-podium-name {
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+
+  .bp360-shift-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #dbe1e8 !important;
+  }
+
+  .bp360-shift-tile {
+    padding: 5px 7px !important;
+    border-radius: 3px !important;
+    background: #f6f8fa !important;
+    border: 1px solid #dbe1e8 !important;
+    border-left: 2px solid #0f5233 !important;
+  }
+
+  .bp360-shift-tile-lbl { font-size: 8px !important; color: #52606d !important; }
+  .bp360-shift-tile-val { font-size: 12px !important; font-weight: 700 !important; }
+
+  .bp360-stacked-legend {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 3px 8px !important;
+    margin-top: 5px !important;
+    font-size: 8.5px !important;
+  }
+
+  .bp360-stacked-item { display: inline-flex !important; align-items: center !important; gap: 3px !important; }
+  .bp360-stacked-sw { width: 6px !important; height: 6px !important; border-radius: 1px !important; display: inline-block !important; }
+
+  .bp360-rank-badge,
+  .bp360-rank-badge--1,
+  .bp360-rank-badge--2,
+  .bp360-rank-badge--3 {
+    background: transparent !important;
+    border: 0 !important;
+    color: #3c4654 !important;
+    min-width: 14px !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .bp360-ctrl-avatar {
+    border-radius: 3px !important;
+    background: #0f5233 !important;
+    border: 0 !important;
+  }
+
+  .bp360-bar-track,
+  .bp360-bar-fill,
+  .bp360-vol-track,
+  .bp360-vol-fill,
+  .bp360-stacked-bar,
+  .bp360-stacked-bar > span {
+    border-radius: 1px !important;
+  }
+
+  .bp360-kpi-meta {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.5px !important;
+  }
+
+  .bp360-sublabel {
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #3c4654 !important;
+    margin: 0 0 5px !important;
+  }
+
+  .bp360-turma-tile {
+    border-radius: 3px !important;
+    border-color: #dbe1e8 !important;
+    background: #f6f8fa !important;
+  }
+
+  .bp360-turma-title {
+    font-size: 8.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #52606d !important;
+  }
+
+  .bp360-bar-track {
+    height: 7px !important;
+    border: 0 !important;
+    background: #e5e9ef !important;
+  }
+
+  .bp360-bar-fill { background: #0f5233 !important; }
+  .bp360-bar-fill--ok { background: #0f6b3e !important; }
+  .bp360-bar-fill--gold { background: #c27803 !important; }
+  .bp360-vol-track { height: 5.5px !important; border: 0 !important; background: #e5e9ef !important; }
+  .bp360-vol-fill { background: #0f5233 !important; }
+  .bp360-vol-fill--crit { background: #c81e1e !important; }
+  .bp360-vol-fill--gold { background: #c27803 !important; }
+
+  .bp360-root select.bp360-status-select,
+  .bp360-root input.bp360-note-input {
+    border-radius: 3px !important;
+  }
+
+  .bp360-root .bp360-table thead th {
+    background: #f3f5f8 !important;
+    color: #161b22 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+    border-bottom: 1.5px solid #0f5233 !important;
+  }
+
+  .bp360-pill,
+  .bp360-code-badge,
+  .bp360-brief-num {
+    border-radius: 3px !important;
+  }
+}

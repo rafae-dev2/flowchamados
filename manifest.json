@@ -7,12 +7,18 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#E9EBEE",
-  "theme_color": "#1F4E96",
+  "theme_color": "#0F5233",
   "categories": [
     "productivity",
     "business"
   ],
   "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/logo-branco-peres.png",
       "sizes": "512x512",

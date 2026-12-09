@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Branco Peres · Chamados Críticos Flow (v3.0)
+   Branco Peres · Chamados Críticos Flow (v4.0 Premium BI)
    Módulo JS isolado — Sem alterações nos bundles minificados existentes.
    - Item próprio no menu lateral (#boletim-executivo-360)
    - Leitura automática: fetch passivo Supabase -> IndexedDB -> localStorage ->
@@ -22,8 +22,8 @@
   var ACTION_STATUS_KEY = 'bp360_action_status_v1';
   var THEME_OVERRIDE_KEY = 'bp360_theme_override_v1';
   var LOGO_URL = '/assets/bp360-agribusiness-lockup.jpg';
-  var CSS_URL = '/assets/boletim-executivo-360.css';
-  var REPORT_VERSION = 'v3.0';
+  var CSS_URL = '/assets/boletim-executivo-360.css?v=4.0';
+  var REPORT_VERSION = 'v4.0';
 
   /* Escala 6x2 — mesma âncora do bundle principal (2025-12-31, ciclo 24 dias) */
   var ESCALA_EPOCH = Date.UTC(2025, 11, 31);
@@ -1935,21 +1935,24 @@
 
   function renderSparklineSvg(values, stroke) {
     if (!values || values.length < 2) {
-      return '<svg class="bp360-kpi-spark" viewBox="0 0 58 22" aria-hidden="true"><line x1="2" y1="14" x2="56" y2="14" stroke="' + stroke + '" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="2 2"/></svg>';
+      return '<svg class="bp360-kpi-spark" viewBox="0 0 60 22" aria-hidden="true"><line x1="2" y1="13" x2="58" y2="13" stroke="' + stroke + '" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="2 2"/></svg>';
     }
     var max = Math.max.apply(null, values);
     var min = Math.min.apply(null, values);
     var rng = max - min || 1;
     var pts = values.map(function (v, i) {
       var x = 2 + (i / (values.length - 1)) * 54;
-      var y = 19 - ((v - min) / rng) * 15;
-      return x.toFixed(1) + ',' + y.toFixed(1);
+      var y = 19 - ((v - min) / rng) * 14;
+      return { x: x, y: y };
     });
-    var area = '2,21 ' + pts.join(' ') + ' 56,21';
+    var poly = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+    var last = pts[pts.length - 1];
+    var area = '2,21 ' + poly + ' 56,21';
     return (
-      '<svg class="bp360-kpi-spark" viewBox="0 0 58 22" aria-hidden="true">' +
-      '<polygon points="' + area + '" fill="' + stroke + '" fill-opacity="0.14"/>' +
-      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<svg class="bp360-kpi-spark" viewBox="0 0 60 22" aria-hidden="true">' +
+      '<polygon points="' + area + '" fill="' + stroke + '" fill-opacity="0.09"/>' +
+      '<polyline points="' + poly + '" fill="none" stroke="' + stroke + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="2.2" fill="' + stroke + '"/>' +
       '</svg>'
     );
   }
@@ -1957,33 +1960,33 @@
   function renderParetoSvg(pareto, isDark) {
     var items = pareto.items.slice(0, 10);
     if (!items.length) return '<div class="bp360-empty"><p>Sem códigos no recorte.</p></div>';
-    var W = 640, H = 242;
-    var padL = 36, padR = 40, padT = 30, padB = 42;
+    var W = 640, H = 236;
+    var padL = 34, padR = 40, padT = 26, padB = 34;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
     var maxVal = Math.max.apply(null, items.map(function (x) { return x.count; })) || 1;
     var slot = plotW / items.length;
-    var barW = Math.min(40, Math.max(16, slot * 0.62));
-    var axisInk = isDark ? '#7f9a8d' : '#5f756b';
-    var gridInk = isDark ? 'rgba(164,198,180,0.12)' : 'rgba(11,59,43,0.09)';
-    var labelInk = isDark ? '#edf4f0' : '#0e1f18';
-    var haloInk = isDark ? '#0d1813' : '#ffffff';
-    var lineGold = isDark ? '#e8cf7a' : '#b48228';
+    var barW = Math.min(38, Math.max(16, slot * 0.58));
+    var fontSans = 'Inter,-apple-system,Segoe UI,sans-serif';
+    var axisInk = isDark ? '#8b98a6' : '#64707d';
+    var gridInk = isDark ? 'rgba(148,163,184,0.14)' : '#e5e9ef';
+    var labelInk = isDark ? '#eef2f6' : '#161b22';
+    var haloInk = isDark ? '#161b22' : '#ffffff';
+    var lineGold = isDark ? '#e6b84c' : '#b47818';
+    var critAccent = isDark ? '#f87171' : '#c81e1e';
 
     var svg = '<svg class="bp360-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico Pareto 80/20 de códigos">';
-    // Horizontal gridlines (0, 25, 50, 75, 100% right axis)
     [0, 25, 50, 75, 100].forEach(function (p) {
       var y = padT + plotH - (p / 100) * plotH;
-      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridInk + '" stroke-width="1"/>';
+      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridInk + '" stroke-width="1"' + (p > 0 ? ' stroke-dasharray="2 3"' : '') + '/>';
       var lv = Math.round((p / 100) * maxVal);
-      svg += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="' + axisInk + '" font-family="monospace">' + lv + '</text>';
-      svg += '<text x="' + (W - padR + 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-size="9.5" fill="' + axisInk + '" font-family="monospace">' + p + '%</text>';
+      svg += '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="500" fill="' + axisInk + '" font-family="' + fontSans + '">' + lv + '</text>';
+      svg += '<text x="' + (W - padR + 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-size="10" font-weight="500" fill="' + axisInk + '" font-family="' + fontSans + '">' + p + '%</text>';
     });
 
-    // 80% threshold line
     var y80 = padT + plotH - 0.8 * plotH;
-    svg += '<line x1="' + padL + '" y1="' + y80.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y80.toFixed(1) + '" stroke="' + lineGold + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.78"/>';
-    svg += '<text x="' + (W - padR - 4) + '" y="' + (y80 - 5).toFixed(1) + '" text-anchor="end" font-size="8.8" font-weight="700" fill="' + lineGold + '" style="paint-order:stroke;stroke:' + haloInk + ';stroke-width:4px;stroke-linejoin:round;">Corte 80%</text>';
+    svg += '<line x1="' + padL + '" y1="' + y80.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y80.toFixed(1) + '" stroke="' + lineGold + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>';
+    svg += '<text x="' + (W - padR - 4) + '" y="' + (y80 - 5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="600" fill="' + lineGold + '" font-family="' + fontSans + '" style="paint-order:stroke;stroke:' + haloInk + ';stroke-width:4px;stroke-linejoin:round;">Corte 80%</text>';
 
     var curvePts = [];
     items.forEach(function (it, idx) {
@@ -1993,19 +1996,18 @@
       var by = padT + plotH - bh;
       var fill = it.isVital
         ? (idx === 0 ? '#0b3b2b' : '#0f5233')
-        : (isDark ? '#2a4136' : '#94aba0');
-      if (isDark && it.isVital) fill = idx === 0 ? '#22875a' : '#16653e';
+        : (isDark ? '#324150' : '#bcc6d0');
+      if (isDark && it.isVital) fill = idx === 0 ? '#2ea06a' : '#1f7a50';
 
       svg += '<g class="bp360-svg-hit" data-drill="code" data-drill-val="' + esc(it.code) + '">';
       svg += '<title>Cód. ' + esc(it.code) + ' · ' + esc(it.descricao) + ': ' + it.count + ' chamados (' + fmtDec(it.share) + '% · acum. ' + fmtDec(it.cumPct) + '%)</title>';
-      svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="4" fill="' + fill + '"/>';
+      svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="1.5" fill="' + fill + '"/>';
       if (it.crit > 0) {
         var ch = Math.min(bh, (it.crit / maxVal) * plotH);
-        svg += '<rect x="' + bx.toFixed(1) + '" y="' + (padT + plotH - ch).toFixed(1) + '" width="4" height="' + Math.max(2, ch).toFixed(1) + '" rx="1.5" fill="' + lineGold + '"/>';
+        svg += '<rect x="' + bx.toFixed(1) + '" y="' + (padT + plotH - ch).toFixed(1) + '" width="3.5" height="' + Math.max(2, ch).toFixed(1) + '" rx="1" fill="' + critAccent + '"/>';
       }
-      svg += '<text x="' + cx.toFixed(1) + '" y="' + (by - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + labelInk + '" font-family="monospace" style="paint-order:stroke;stroke:' + haloInk + ';stroke-width:3.5px;stroke-linejoin:round;">' + it.count + '</text>';
-      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + labelInk + '" font-family="monospace">' + esc(it.code) + '</text>';
-      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="8" fill="' + axisInk + '">' + esc(it.short.slice(0, 9)) + '</text>';
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (by - 6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="' + labelInk + '" font-family="' + fontSans + '" style="paint-order:stroke;stroke:' + haloInk + ';stroke-width:3.5px;stroke-linejoin:round;">' + it.count + '</text>';
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10" font-weight="600" fill="' + (it.isVital ? labelInk : axisInk) + '" font-family="' + fontSans + '">' + esc(it.code) + '</text>';
       svg += '</g>';
 
       var py = padT + plotH - (Math.min(100, it.cumPct) / 100) * plotH;
@@ -2013,10 +2015,10 @@
     });
 
     if (curvePts.length > 1) {
-      svg += '<polyline points="' + curvePts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="' + lineGold + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      svg += '<polyline points="' + curvePts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="' + lineGold + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
     }
     curvePts.forEach(function (p) {
-      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.4" fill="' + lineGold + '" stroke="' + haloInk + '" stroke-width="1.5"><title>Acumulado: ' + fmtDec(p.cum) + '%</title></circle>';
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.2" fill="' + haloInk + '" stroke="' + lineGold + '" stroke-width="2"><title>Acumulado: ' + fmtDec(p.cum) + '%</title></circle>';
     });
 
     svg += '</svg>';
@@ -2026,26 +2028,28 @@
   function renderDailyTrendSvg(daily, isDark) {
     if (!daily.length) return '<div class="bp360-empty"><p>Sem série diária disponível.</p></div>';
     var W = 490, H = 228;
-    var padL = 34, padR = 16, padT = 18, padB = 34;
+    var padL = 34, padR = 26, padT = 26, padB = 34;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
     var maxVal = Math.max.apply(null, daily.map(function (d) { return d.total; })) || 1;
-    var axisInk = isDark ? '#7f9a8d' : '#5f756b';
-    var gridInk = isDark ? 'rgba(164,198,180,0.12)' : 'rgba(11,59,43,0.09)';
+    var fontSans = 'Inter,-apple-system,Segoe UI,sans-serif';
+    var axisInk = isDark ? '#8b98a6' : '#64707d';
+    var gridInk = isDark ? 'rgba(148,163,184,0.14)' : '#e5e9ef';
+    var haloInk = isDark ? '#161b22' : '#ffffff';
     var mainStroke = isDark ? '#34d399' : '#0f5233';
-    var critStroke = isDark ? '#f87171' : '#b91c1c';
+    var critStroke = isDark ? '#f87171' : '#c81e1e';
     var step = daily.length > 1 ? plotW / (daily.length - 1) : 0;
 
     var svg = '<svg class="bp360-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolução diária de chamados">';
     svg += '<defs><linearGradient id="bp360AreaGrad" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="' + mainStroke + '" stop-opacity="0.28"/>' +
-      '<stop offset="100%" stop-color="' + mainStroke + '" stop-opacity="0.02"/>' +
+      '<stop offset="0%" stop-color="' + mainStroke + '" stop-opacity="0.16"/>' +
+      '<stop offset="100%" stop-color="' + mainStroke + '" stop-opacity="0.01"/>' +
       '</linearGradient></defs>';
 
     [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
       var y = padT + plotH - f * plotH;
-      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridInk + '"/>';
-      svg += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="' + axisInk + '" font-family="monospace">' + Math.round(f * maxVal) + '</text>';
+      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridInk + '"' + (f > 0 ? ' stroke-dasharray="2 3"' : '') + '/>';
+      svg += '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="500" fill="' + axisInk + '" font-family="' + fontSans + '">' + Math.round(f * maxVal) + '</text>';
     });
 
     var ptsTot = [];
@@ -2058,7 +2062,7 @@
       ptsTot.push({ x: x, y: yt, d: d });
       ptsCrit.push({ x: x, y: yc, d: d });
       if (i % labelEvery === 0 || i === daily.length - 1) {
-        svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="9" fill="' + axisInk + '" font-family="monospace">' + fmtDateShort(d.date) + '</text>';
+        svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="9.5" font-weight="500" fill="' + axisInk + '" font-family="' + fontSans + '">' + fmtDateShort(d.date) + '</text>';
       }
     });
 
@@ -2067,17 +2071,17 @@
         ptsTot.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + ' ' +
         (W - padR) + ',' + (padT + plotH);
       svg += '<polygon points="' + polyArea + '" fill="url(#bp360AreaGrad)"/>';
-      svg += '<polyline points="' + ptsTot.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="' + mainStroke + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
-      svg += '<polyline points="' + ptsCrit.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="' + critStroke + '" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>';
+      svg += '<polyline points="' + ptsTot.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="' + mainStroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      svg += '<polyline points="' + ptsCrit.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="' + critStroke + '" stroke-width="1.7" stroke-dasharray="4 3" stroke-linecap="round"/>';
     }
 
     ptsTot.forEach(function (p, i) {
       var pc = ptsCrit[i];
       svg += '<g class="bp360-svg-hit" data-drill="date" data-drill-val="' + esc(p.d.date) + '">';
       svg += '<title>' + fmtDateBr(p.d.date) + ': ' + p.d.total + ' chamados (' + p.d.crit + ' críticos/impactantes)</title>';
-      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (daily.length <= 16 ? '4' : '2.8') + '" fill="' + mainStroke + '" stroke="' + (isDark ? '#0d1813' : '#fff') + '" stroke-width="1.5"/>';
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (daily.length <= 16 ? '3.6' : '2.6') + '" fill="' + haloInk + '" stroke="' + mainStroke + '" stroke-width="2"/>';
       if (daily.length <= 12 && p.d.total > 0) {
-        svg += '<text x="' + p.x.toFixed(1) + '" y="' + Math.max(padT + 9, p.y - 7).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="' + (isDark ? '#edf4f0' : '#0e1f18') + '" font-family="monospace">' + p.d.total + '</text>';
+        svg += '<text x="' + p.x.toFixed(1) + '" y="' + Math.max(13, p.y - 8).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="' + (isDark ? '#eef2f6' : '#161b22') + '" font-family="' + fontSans + '" style="paint-order:stroke;stroke:' + haloInk + ';stroke-width:3px;stroke-linejoin:round;">' + p.d.total + '</text>';
       }
       if (p.d.crit > 0) {
         svg += '<circle cx="' + pc.x.toFixed(1) + '" cy="' + pc.y.toFixed(1) + '" r="2.6" fill="' + critStroke + '"/>';
@@ -2090,39 +2094,40 @@
   }
 
   function renderHourlySvg(hourly, isDark) {
-    var W = 490, H = 228;
-    var padL = 32, padR = 12, padT = 20, padB = 34;
+    var W = 490, H = 226;
+    var padL = 32, padR = 14, padT = 22, padB = 34;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
     var maxVal = Math.max.apply(null, hourly.map(function (h) { return h.total; })) || 1;
     var slot = plotW / 24;
-    var barW = Math.max(8, slot * 0.68);
-    var axisInk = isDark ? '#7f9a8d' : '#5f756b';
-    var gridInk = isDark ? 'rgba(164,198,180,0.12)' : 'rgba(11,59,43,0.09)';
+    var barW = Math.max(8, slot * 0.64);
+    var fontSans = 'Inter,-apple-system,Segoe UI,sans-serif';
+    var axisInk = isDark ? '#8b98a6' : '#64707d';
+    var gridInk = isDark ? 'rgba(148,163,184,0.14)' : '#e5e9ef';
 
     var svg = '<svg class="bp360-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Distribuição horária 00h a 23h">';
     [0, 0.5, 1].forEach(function (f) {
       var y = padT + plotH - f * plotH;
-      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridInk + '"/>';
-      svg += '<text x="' + (padL - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="' + axisInk + '" font-family="monospace">' + Math.round(f * maxVal) + '</text>';
+      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridInk + '"' + (f > 0 ? ' stroke-dasharray="2 3"' : '') + '/>';
+      svg += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="500" fill="' + axisInk + '" font-family="' + fontSans + '">' + Math.round(f * maxVal) + '</text>';
     });
 
     hourly.forEach(function (h, i) {
       var cx = padL + i * slot + slot / 2;
       if (h.isShiftChange) {
-        svg += '<rect x="' + (padL + i * slot).toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + plotH + '" fill="rgba(212,175,55,0.14)"/>';
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (padT - 5) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="' + (isDark ? '#e8cf7a' : '#8c6218') + '">TROCA</text>';
+        svg += '<rect x="' + (padL + i * slot).toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + plotH + '" fill="rgba(180,120,24,0.11)"/>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (padT - 6) + '" text-anchor="middle" font-size="8" font-weight="600" fill="' + (isDark ? '#e6b84c' : '#9a6510') + '" font-family="' + fontSans + '">Troca</text>';
       }
       var bh = (h.total / maxVal) * plotH;
       var by = padT + plotH - bh;
-      var fill = h.isShiftChange ? '#b48228' : (isDark ? '#22875a' : '#0f5233');
+      var fill = h.isShiftChange ? '#b47818' : (isDark ? '#2ea06a' : '#0f5233');
       svg += '<g class="bp360-svg-hit" data-drill="hour" data-drill-val="' + h.hour + '">';
       svg += '<title>' + h.label + ': ' + h.total + ' chamados (' + h.crit + ' críticos)</title>';
       if (h.total > 0) {
-        svg += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="2.5" fill="' + fill + '"/>';
+        svg += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="1.5" fill="' + fill + '"/>';
       }
       if (i % 3 === 0 || h.isShiftChange) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="8.5" fill="' + (h.isShiftChange ? (isDark ? '#e8cf7a' : '#8c6218') : axisInk) + '" font-family="monospace">' + String(i).padStart(2, '0') + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="9" font-weight="' + (h.isShiftChange ? '600' : '500') + '" fill="' + (h.isShiftChange ? (isDark ? '#e6b84c' : '#9a6510') : axisInk) + '" font-family="' + fontSans + '">' + String(i).padStart(2, '0') + 'h</text>';
       }
       svg += '</g>';
     });
@@ -2140,7 +2145,8 @@
     var isGood = lowerIsBetter ? diff < 0 : diff > 0;
     var sign = diff > 0 ? '+' : '';
     var cls = isGood ? 'good' : 'bad';
-    return '<span class="bp360-kpi-delta bp360-kpi-delta--' + cls + '">' + sign + fmtDec(diff, suffix === 'pts' ? 0 : 1) + suffix + '</span>';
+    var arrow = diff > 0 ? '\u25B2' : '\u25BC';
+    return '<span class="bp360-kpi-delta bp360-kpi-delta--' + cls + '"><span class="bp360-kpi-arrow" aria-hidden="true">' + arrow + '</span>' + sign + fmtDec(diff, suffix === 'pts' ? 0 : 1) + suffix + '</span>';
   }
 
   function heatmapStyle(count, maxCell, isDark) {
@@ -2187,40 +2193,40 @@
 
   function renderHealthGaugeSvg(score, tierLabel, tierCls, isDark) {
     var s = clamp(0, 100, Number(score) || 0);
-    var r = 74;
-    var cx = 110;
+    var r = 72;
+    var cx = 114;
     var cy = 104;
     var halfCirc = Math.PI * r;
     var fillLen = (s / 100) * halfCirc;
-    var angleRad = Math.PI * (1 - s / 100);
-    var dotX = cx + r * Math.cos(angleRad);
-    var dotY = cy - r * Math.sin(angleRad);
-    var strokeColor = tierCls === 'ok' ? '#15803d' : (tierCls === 'good' ? '#b48228' : (tierCls === 'warn' ? '#d97706' : '#b91c1c'));
-    var trackColor = isDark ? 'rgba(164,198,180,0.16)' : '#e6eee9';
-    var inkColor = isDark ? '#edf4f0' : '#0e1f18';
-    var mutedColor = isDark ? '#8ba69a' : '#5f756b';
+    var targetVal = 85;
+    var tRad = Math.PI * (1 - targetVal / 100);
+    var tx1 = cx + (r - 10) * Math.cos(tRad);
+    var ty1 = cy - (r - 10) * Math.sin(tRad);
+    var tx2 = cx + (r + 10) * Math.cos(tRad);
+    var ty2 = cy - (r + 10) * Math.sin(tRad);
+    var fontSans = 'Inter,-apple-system,Segoe UI,sans-serif';
+    var strokeColor = tierCls === 'ok'
+      ? (isDark ? '#34d399' : '#0f5233')
+      : (tierCls === 'good'
+        ? (isDark ? '#4ade80' : '#1b6e44')
+        : (tierCls === 'warn'
+          ? (isDark ? '#f59e0b' : '#c27803')
+          : (isDark ? '#f87171' : '#c81e1e')));
+    var trackColor = isDark ? '#24303c' : '#e5e9ef';
+    var targetInk = isDark ? '#e2e8f0' : '#1e293b';
+    var inkColor = isDark ? '#f0f4f8' : '#161b22';
+    var mutedColor = isDark ? '#8b98a6' : '#64707d';
 
-    return '<svg class="bp360-gauge-svg" viewBox="0 0 220 124" role="img" aria-label="Health Score ' + s + ' de 100">' +
-      '<defs>' +
-      '<linearGradient id="bp360GaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
-      '<stop offset="0%" stop-color="#b91c1c"/>' +
-      '<stop offset="48%" stop-color="#d49d20"/>' +
-      '<stop offset="100%" stop-color="#0f6d3d"/>' +
-      '</linearGradient>' +
-      '</defs>' +
-      // Background semicircle track
-      '<path d="M 36 104 A 74 74 0 0 1 184 104" fill="none" stroke="' + trackColor + '" stroke-width="14" stroke-linecap="round"/>' +
-      // Active arc
-      '<path d="M 36 104 A 74 74 0 0 1 184 104" fill="none" stroke="url(#bp360GaugeGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + fillLen.toFixed(1) + ' ' + (halfCirc + 4).toFixed(1) + '"/>' +
-      // Score indicator dot
-      '<circle cx="' + dotX.toFixed(1) + '" cy="' + dotY.toFixed(1) + '" r="6.5" fill="#ffffff" stroke="' + strokeColor + '" stroke-width="3.2"/>' +
-      // Scale ticks 0 / 50 / 100
-      '<text x="26" y="119" font-size="9.5" font-weight="700" fill="' + mutedColor + '" font-family="JetBrains Mono,monospace">0</text>' +
-      '<text x="110" y="19" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + mutedColor + '" font-family="JetBrains Mono,monospace">50</text>' +
-      '<text x="194" y="119" text-anchor="end" font-size="9.5" font-weight="700" fill="' + mutedColor + '" font-family="JetBrains Mono,monospace">100</text>' +
-      // Center score number
-      '<text x="110" y="84" text-anchor="middle" font-size="34" font-weight="800" fill="' + inkColor + '" font-family="Plus Jakarta Sans,Inter,sans-serif">' + s + '</text>' +
-      '<text x="110" y="102" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2" fill="' + strokeColor + '" font-family="JetBrains Mono,monospace">' + esc(String(tierLabel || '').toUpperCase()) + '</text>' +
+    return '<svg class="bp360-gauge-svg" viewBox="0 0 248 126" role="img" aria-label="Health Score ' + s + ' de 100">' +
+      '<path d="M 42 104 A 72 72 0 0 1 186 104" fill="none" stroke="' + trackColor + '" stroke-width="15" stroke-linecap="butt"/>' +
+      (s > 0 ? '<path d="M 42 104 A 72 72 0 0 1 186 104" fill="none" stroke="' + strokeColor + '" stroke-width="15" stroke-linecap="butt" stroke-dasharray="' + fillLen.toFixed(1) + ' ' + (halfCirc + 6).toFixed(1) + '"/>' : '') +
+      '<line x1="' + tx1.toFixed(1) + '" y1="' + ty1.toFixed(1) + '" x2="' + tx2.toFixed(1) + '" y2="' + ty2.toFixed(1) + '" stroke="' + targetInk + '" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<text x="' + (tx2 + 4).toFixed(1) + '" y="' + (ty2 - 2).toFixed(1) + '" text-anchor="start" font-size="8.5" font-weight="600" fill="' + mutedColor + '" font-family="' + fontSans + '">Meta 85</text>' +
+      '<text x="42" y="120" text-anchor="middle" font-size="9.5" font-weight="500" fill="' + mutedColor + '" font-family="' + fontSans + '">0</text>' +
+      '<text x="114" y="19" text-anchor="middle" font-size="9.5" font-weight="500" fill="' + mutedColor + '" font-family="' + fontSans + '">50</text>' +
+      '<text x="186" y="120" text-anchor="middle" font-size="9.5" font-weight="500" fill="' + mutedColor + '" font-family="' + fontSans + '">100</text>' +
+      '<text x="114" y="84" text-anchor="middle" font-size="35" font-weight="700" fill="' + inkColor + '" font-family="' + fontSans + '">' + s + '</text>' +
+      '<text x="114" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="' + strokeColor + '" font-family="' + fontSans + '">' + esc(String(tierLabel || 'Sem base')) + '</text>' +
       '</svg>';
   }
 
@@ -2228,28 +2234,34 @@
     var t = Math.max(1, Number(total) || 0);
     var r = 46;
     var circ = 2 * Math.PI * r;
+    var fontSans = 'Inter,-apple-system,Segoe UI,sans-serif';
+    var sepColor = isDark ? '#161b22' : '#ffffff';
     var segs = [
-      { label: 'Crítico', count: critOnly, color: '#b91c1c' },
-      { label: 'Impactante', count: impOnly, color: '#d97706' },
-      { label: 'Não Impactante', count: Math.max(0, naoImp), color: '#0f6d3d' }
+      { label: 'Crítico', count: critOnly, color: isDark ? '#f87171' : '#c81e1e' },
+      { label: 'Impactante', count: impOnly, color: isDark ? '#f59e0b' : '#c27803' },
+      { label: 'Não Impactante', count: Math.max(0, naoImp), color: isDark ? '#2ea06a' : '#0f5233' }
     ];
+    var activeCount = segs.filter(function (s) { return s.count > 0; }).length;
+    var gap = activeCount > 1 ? 2.2 : 0;
     var offset = 0;
     var arcs = segs.map(function (seg) {
       if (!seg.count) return '';
-      var len = (seg.count / t) * circ;
-      var out = '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + seg.color + '" stroke-width="15" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len + 1).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 64 64)"/>';
-      offset += len;
+      var rawLen = (seg.count / t) * circ;
+      var len = Math.max(1.5, rawLen - gap);
+      var out = '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + seg.color + '" stroke-width="14" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len + 2).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 64 64)"/>';
+      offset += rawLen;
       return out;
     }).join('');
-    var track = isDark ? 'rgba(164,198,180,0.12)' : '#e8efeb';
-    var ink = isDark ? '#edf4f0' : '#0e1f18';
-    var muted = isDark ? '#8ba69a' : '#5f756b';
+    var track = isDark ? '#24303c' : '#e5e9ef';
+    var ink = isDark ? '#f0f4f8' : '#161b22';
+    var muted = isDark ? '#8b98a6' : '#64707d';
 
     var svg = '<svg class="bp360-donut-svg" viewBox="0 0 128 128" role="img" aria-label="Distribuição de impacto">' +
-      '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="15"/>' +
+      '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="14"/>' +
       arcs +
-      '<text x="64" y="61" text-anchor="middle" font-size="20" font-weight="800" fill="' + ink + '" font-family="Plus Jakarta Sans,Inter,sans-serif">' + fmtInt(total) + '</text>' +
-      '<text x="64" y="75" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="0.9" fill="' + muted + '" font-family="JetBrains Mono,monospace">CHAMADOS</text>' +
+      '<circle cx="64" cy="64" r="' + (r - 7) + '" fill="none" stroke="' + sepColor + '" stroke-width="0.5" opacity="0.2"/>' +
+      '<text x="64" y="61" text-anchor="middle" font-size="22" font-weight="700" fill="' + ink + '" font-family="' + fontSans + '">' + fmtInt(total) + '</text>' +
+      '<text x="64" y="76" text-anchor="middle" font-size="9.5" font-weight="500" fill="' + muted + '" font-family="' + fontSans + '">chamados</text>' +
       '</svg>';
 
     var legend = '<div class="bp360-donut-legend">' + segs.map(function (seg) {
@@ -2268,7 +2280,7 @@
   function renderPodiumStrip(items, mode) {
     if (!items || !items.length) return '';
     var top3 = items.slice(0, 3);
-    var medals = ['1º', '2º', '3º'];
+    var ranks = ['01', '02', '03'];
     return '<div class="bp360-podium">' + top3.map(function (it, idx) {
       var isFrota = mode === 'frota';
       var drillType = isFrota ? 'frota' : 'operador';
@@ -2280,13 +2292,13 @@
       var metricRight = isFrota
         ? (it.crit ? fmtInt(it.crit) + ' crít.' : '0 crít.')
         : (it.errors ? fmtInt(it.errors) + ' erro(s)' : '0 erros');
-      return '<div class="bp360-podium-card bp360-podium-card--' + (idx + 1) + '" data-drill="' + drillType + '" data-drill-val="' + esc(drillVal) + '" title="Clique para abrir Raio-X">' +
+      return '<div class="bp360-podium-card bp360-podium-card--' + (idx + 1) + '" data-drill="' + drillType + '" data-drill-val="' + esc(drillVal) + '" title="Clique para abrir Raio-X: ' + esc(title) + '">' +
         '<div class="bp360-podium-top">' +
-        '<span class="bp360-podium-medal bp360-podium-medal--' + (idx + 1) + '">' + medals[idx] + '</span>' +
+        '<span class="bp360-podium-medal bp360-podium-medal--' + (idx + 1) + '">' + ranks[idx] + '</span>' +
         '<span class="bp360-code-badge' + (it.topCodeCount >= 2 ? ' bp360-code-badge--vital' : '') + '">Cód. ' + esc(it.topCode) + ' (' + it.topCodeCount + '×)</span>' +
         '</div>' +
-        '<div class="bp360-podium-name">' + esc(title) + '</div>' +
-        '<div class="bp360-podium-sub">' + esc(sub) + '</div>' +
+        '<div class="bp360-podium-name" title="' + esc(title) + '">' + esc(title) + '</div>' +
+        '<div class="bp360-podium-sub" title="' + esc(sub) + '">' + esc(sub) + '</div>' +
         '<div class="bp360-podium-foot">' +
         '<strong class="bp360-mono">' + fmtInt(it.total) + ' cham.</strong>' +
         '<span class="bp360-podium-stat">' + metricRight + '</span>' +
@@ -2529,88 +2541,95 @@
         '</div></div></div>';
     }
 
-    // Coupled KPI Rail (6 cross-filter cards)
+    html += '</header>';
+
+    // Executive KPI Visual Strip (6 independent Power BI cross-filter cards)
     var kpiCards = [
       {
         key: 'NONE',
-        label: 'Total Chamados',
+        label: 'Total de chamados',
         val: fmtInt(hm.total),
         valCls: '',
+        sev: 'neutral',
         delta: renderDeltaBadge(dVolPct, '%', true),
         sub: fmtDec(hm.avgPerDay) + '/dia · ' + fmtInt(hm.fleetsCount) + ' frotas',
         spark: renderSparklineSvg(spTotal, isDark ? '#34d399' : '#0f5233'),
         barPct: 100,
-        barColor: '#0f5233'
+        barColor: isDark ? '#2ea06a' : '#0f5233'
       },
       {
         key: 'CRIT',
-        label: 'Críticos & Impact.',
+        label: 'Críticos & impact.',
         val: fmtInt(hm.crit),
         valCls: hm.critPct > 45 ? 'bp360-kpi-val--crit' : (hm.critPct > 25 ? 'bp360-kpi-val--warn' : ''),
+        sev: hm.critPct > 45 ? 'crit' : (hm.critPct > 25 ? 'warn' : 'ok'),
         delta: renderDeltaBadge(dCritPp, 'pp', true),
         sub: fmtDec(hm.critPct) + '% · Meta < 25%',
-        spark: renderSparklineSvg(spCrit, isDark ? '#f87171' : '#b91c1c'),
+        spark: renderSparklineSvg(spCrit, isDark ? '#f87171' : '#c81e1e'),
         barPct: clamp(0, 100, hm.critPct),
-        barColor: hm.critPct > 45 ? '#b91c1c' : '#b48228'
+        barColor: hm.critPct > 45 ? '#c81e1e' : '#c27803'
       },
       {
         key: 'NOSUCCESS',
-        label: 'Taxa de Sucesso',
+        label: 'Taxa de sucesso',
         val: hm.succDenom ? fmtDec(hm.succPct) + '%' : '—',
         valCls: hm.succDenom ? (hm.succPct >= 85 ? 'bp360-kpi-val--ok' : (hm.succPct >= 72 ? 'bp360-kpi-val--warn' : 'bp360-kpi-val--crit')) : '',
+        sev: hm.succDenom ? (hm.succPct >= 85 ? 'ok' : (hm.succPct >= 72 ? 'warn' : 'crit')) : 'neutral',
         delta: renderDeltaBadge(dSuccPp, 'pp', false),
-        sub: fmtInt(hm.succSim) + ' SIM · ' + fmtInt(hm.succNao) + ' NÃO (Meta ≥85%)',
-        spark: renderSparklineSvg(spSucc, isDark ? '#4ade80' : '#15803d'),
+        sub: fmtInt(hm.succSim) + ' SIM · ' + fmtInt(hm.succNao) + ' NÃO · ≥85%',
+        spark: renderSparklineSvg(spSucc, isDark ? '#34d399' : '#0f5233'),
         barPct: clamp(0, 100, hm.succPct),
-        barColor: hm.succPct >= 85 ? '#15803d' : '#b45309'
+        barColor: hm.succPct >= 85 ? '#0f5233' : '#c27803'
       },
       {
         key: 'ERROR',
-        label: 'Erro Operacional',
+        label: 'Erro operacional',
         val: fmtInt(hm.errors),
         valCls: hm.errPct > 45 ? 'bp360-kpi-val--warn' : '',
+        sev: hm.errPct > 45 ? 'warn' : 'neutral',
         delta: renderDeltaBadge(dErrPp, 'pp', true),
-        sub: fmtDec(hm.errPct) + '% (Erro/Diverg./Incoer.)',
-        spark: renderSparklineSvg(spErr, isDark ? '#fbbf24' : '#b48228'),
+        sub: fmtDec(hm.errPct) + '% do recorte',
+        spark: renderSparklineSvg(spErr, isDark ? '#f59e0b' : '#c27803'),
         barPct: clamp(0, 100, hm.errPct),
-        barColor: '#b48228'
+        barColor: '#c27803'
       },
       {
         key: 'REPEAT',
-        label: 'Frotas Reincidentes',
+        label: 'Frotas reincidentes',
         val: fmtInt(hm.repeatFleetsCount),
         valCls: hm.repeatFleetPct > 45 ? 'bp360-kpi-val--warn' : '',
+        sev: hm.repeatFleetPct > 45 ? 'warn' : 'neutral',
         delta: renderDeltaBadge(dRepPp, 'pp', true),
         sub: fmtInt(hm.repeatTickets) + ' cham.' + (topFleetObj ? ' · Top ' + topFleetObj.frota : ''),
         spark: '',
         barPct: clamp(0, 100, hm.repeatFleetPct),
-        barColor: '#0b3b2b'
+        barColor: isDark ? '#64748b' : '#475569'
       },
       {
         key: 'PENDING',
-        label: 'Sem Justificativa',
+        label: 'Sem justificativa',
         val: fmtInt(hm.pendingJust),
         valCls: hm.pendingJust > 0 ? (hm.pendingPct > 20 ? 'bp360-kpi-val--crit' : 'bp360-kpi-val--warn') : 'bp360-kpi-val--ok',
+        sev: hm.pendingJust > 0 ? (hm.pendingPct > 20 ? 'crit' : 'warn') : 'ok',
         delta: renderDeltaBadge(dPendPp, 'pp', true),
-        sub: fmtDec(hm.pendingPct) + '% críticos/s. sucesso',
-        spark: renderSparklineSvg(spPend, isDark ? '#f87171' : '#b45309'),
+        sub: fmtDec(hm.pendingPct) + '% pendentes',
+        spark: renderSparklineSvg(spPend, isDark ? '#f87171' : '#c27803'),
         barPct: clamp(0, 100, hm.pendingPct),
-        barColor: hm.pendingJust > 0 ? '#b91c1c' : '#15803d'
+        barColor: hm.pendingJust > 0 ? '#c81e1e' : '#0f5233'
       }
     ];
 
     html += '<div class="bp360-kpirail" role="region" aria-label="Indicadores executivos">';
     kpiCards.forEach(function (k) {
       var active = (k.key !== 'NONE' && state.quickKpi === k.key);
-      html += '<button type="button" class="bp360-kpi" data-kpi="' + k.key + '" data-active="' + active + '" title="' + (k.key === 'NONE' ? 'Exibir todos do período' : 'Clique para filtrar o boletim por este indicador') + '">' +
-        '<div class="bp360-kpi-top"><span class="bp360-kpi-label">' + k.label + '</span>' + k.delta + '</div>' +
+      html += '<button type="button" class="bp360-kpi" data-kpi="' + k.key + '" data-sev="' + k.sev + '" data-active="' + active + '" title="' + (k.key === 'NONE' ? 'Exibir todos do período' : 'Clique para filtrar o boletim por este indicador') + '">' +
+        '<div class="bp360-kpi-top"><span class="bp360-kpi-label">' + k.label + '</span></div>' +
         '<div class="bp360-kpi-valrow"><span class="bp360-kpi-val ' + k.valCls + '">' + k.val + '</span>' + k.spark + '</div>' +
-        '<div class="bp360-kpi-sub">' + esc(k.sub) + '</div>' +
+        '<div class="bp360-kpi-meta">' + k.delta + '<span class="bp360-kpi-sub">' + esc(k.sub) + '</span></div>' +
         '<div class="bp360-kpi-bar"><span style="width:' + k.barPct.toFixed(0) + '%;background:' + k.barColor + '"></span></div>' +
         '</button>';
     });
     html += '</div>'; // .bp360-kpirail
-    html += '</header>';
 
     /* ==================== EMPTY STATE (NO DATA AT ALL) ==================== */
     if (view.allCount === 0 && !isStandalone) {
@@ -2628,14 +2647,14 @@
 
     /* ==================== NAVEGAÇÃO RÁPIDA EXECUTIVA (TELA & HTML) ==================== */
     html += '<nav class="bp360-jumpnav bp360-no-print" aria-label="Navegação por seção">' +
-      '<span class="bp360-jumpnav-label">Seções</span>' +
-      '<a href="#bp360-sec-1">01 Saúde &amp; Síntese</a>' +
-      '<a href="#bp360-sec-2">02 Controladores</a>' +
-      '<a href="#bp360-sec-3">03 Reincidência</a>' +
-      '<a href="#bp360-sec-4">04 Pareto &amp; Ritmo</a>' +
-      '<a href="#bp360-sec-5">05 Matriz &amp; Canais</a>' +
-      '<a href="#bp360-sec-6">06 Plano de Ação</a>' +
-      '<a href="#bp360-sec-7">07 Auditoria</a>' +
+      '<span class="bp360-jumpnav-label">Visões</span>' +
+      '<a href="#bp360-sec-1" class="is-active" data-sec="bp360-sec-1"><span>01</span> Saúde &amp; Síntese</a>' +
+      '<a href="#bp360-sec-2" data-sec="bp360-sec-2"><span>02</span> Controladores</a>' +
+      '<a href="#bp360-sec-3" data-sec="bp360-sec-3"><span>03</span> Reincidência</a>' +
+      '<a href="#bp360-sec-4" data-sec="bp360-sec-4"><span>04</span> Pareto &amp; Ritmo</a>' +
+      '<a href="#bp360-sec-5" data-sec="bp360-sec-5"><span>05</span> Matriz &amp; Canais</a>' +
+      '<a href="#bp360-sec-6" data-sec="bp360-sec-6"><span>06</span> Plano de Ação</a>' +
+      '<a href="#bp360-sec-7" data-sec="bp360-sec-7"><span>07</span> Base Auditada</a>' +
       '</nav>';
 
     /* ==================== 01. RADAR DE SAÚDE OPERACIONAL & SÍNTESE EXECUTIVA ==================== */
@@ -2647,20 +2666,20 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Governança Executiva · Painel de Controle</p>' +
       '<h2 class="bp360-panel-title">Radar de Saúde Operacional &amp; Composição de Impacto</h2>' +
-      '<p class="bp360-panel-desc">Índice ponderado (0–100) pelos 4 pilares de desempenho operacional e distribuição de severidade do recorte</p>' +
+      '<p class="bp360-panel-desc">Índice ponderado (0–100) pelos 4 pilares operacionais e distribuição de severidade do recorte</p>' +
       '</div></div>' +
       '<span class="bp360-pill bp360-pill--' + (hm.tier.cls === 'ok' ? 'ok' : hm.tier.cls === 'crit' ? 'crit' : 'warn') + '">Score ' + hm.score + '/100 · ' + esc(hm.tier.label) + '</span>' +
       '</div>' +
       '<div class="bp360-radar-grid">' +
       // Col 1: Health Gauge SVG
       '<div class="bp360-radar-col bp360-radar-col--gauge">' +
-      '<div class="bp360-radar-col-title">Health Score Ponderado</div>' +
+      '<div class="bp360-radar-col-title">Health Score ponderado</div>' +
       renderHealthGaugeSvg(hm.score, hm.tier.label, hm.tier.cls, isDark) +
       '<div class="bp360-radar-footnote">' + esc(scoreDeltaHtml) + ' · Integridade ' + view.integrity.score + '%</div>' +
       '</div>' +
       // Col 2: 4 Weighted Pillars
       '<div class="bp360-radar-col bp360-radar-col--pillars">' +
-      '<div class="bp360-radar-col-title">Pilares de Desempenho (Peso)</div>' +
+      '<div class="bp360-radar-col-title">Pilares de desempenho (peso · meta 85)</div>' +
       '<div class="bp360-pillars-list">' +
       (hm.factors || []).map(function (fac) {
         var pCls = fac.val >= 85 ? 'ok' : (fac.val >= 65 ? 'gold' : 'crit');
@@ -2669,13 +2688,13 @@
           '<span class="bp360-pillar-name">' + esc(fac.label) + ' <small>(' + esc(fac.weight) + ')</small></span>' +
           '<strong class="bp360-mono bp360-pillar-val bp360-pillar-val--' + pCls + '">' + fac.val + ' pts</strong>' +
           '</div>' +
-          '<div class="bp360-pillar-track"><div class="bp360-pillar-fill bp360-pillar-fill--' + pCls + '" style="width:' + clamp(3, 100, fac.val) + '%"></div></div>' +
+          '<div class="bp360-pillar-track"><div class="bp360-pillar-fill bp360-pillar-fill--' + pCls + '" style="width:' + clamp(3, 100, fac.val) + '%"></div><span class="bp360-pillar-target" title="Meta 85 pts"></span></div>' +
           '</div>';
       }).join('') +
       '</div></div>' +
       // Col 3: Impact Composition Donut SVG
       '<div class="bp360-radar-col bp360-radar-col--donut">' +
-      '<div class="bp360-radar-col-title">Composição de Severidade</div>' +
+      '<div class="bp360-radar-col-title">Composição de severidade</div>' +
       renderImpactDonutSvg(m.critOnly, m.impOnly, naoImpCount, m.total, isDark) +
       '</div>' +
       '</div></section>';
@@ -2709,19 +2728,19 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Torre de Controle · Flow</p>' +
       '<h2 class="bp360-panel-title">Chamados por Controlador</h2>' +
-      '<p class="bp360-panel-desc">Volume, criticidade, taxa de sucesso e principal ocorrência por controlador · Clique para abrir o Raio-X ou filtrar</p>' +
+      '<p class="bp360-panel-desc">Volume, criticidade, taxa de sucesso e principal ocorrência por controlador<span class="bp360-no-print"> · Clique para abrir o Raio-X ou filtrar</span></p>' +
       '</div></div>' +
       '<span class="bp360-pill bp360-pill--neutral">' + ctrlList.length + ' controlador(es) ativo(s)</span>' +
       '</div>' +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
-      '<table class="bp360-table"><thead><tr>' +
-      '<th>#</th>' +
+      '<table class="bp360-table bp360-table--ctrl"><thead><tr>' +
+      '<th class="is-center">#</th>' +
       '<th>Controlador</th>' +
-      '<th>Volume &amp; Participação</th>' +
+      '<th>Volume / %</th>' +
       '<th class="is-num">Críticos</th>' +
-      '<th class="is-num">% Sucesso</th>' +
+      '<th class="is-num">Sucesso</th>' +
       '<th class="is-num">S/ Just.</th>' +
-      '<th>Cód. Principal</th>' +
+      '<th>Cód. principal</th>' +
       '<th>Canal / Turno</th>' +
       '<th class="is-center bp360-no-print">Ações</th>' +
       '</tr></thead><tbody>' +
@@ -2732,24 +2751,24 @@
             var sucCls = c.succPct == null ? 'neutral' : (c.succPct >= 85 ? 'ok' : c.succPct >= 72 ? 'warn' : 'crit');
             var isFiltered = state.controlador === c.key;
             return '<tr class="is-clickable" data-drill="controller" data-drill-val="' + esc(c.key) + '">' +
-              '<td><span class="bp360-rank-badge' + rankCls + '">#' + (idx + 1) + '</span></td>' +
+              '<td class="is-center"><span class="bp360-rank-badge' + rankCls + '">' + (idx + 1) + '</span></td>' +
               '<td><div class="bp360-ctrl-person">' +
               '<span class="bp360-ctrl-avatar" aria-hidden="true">' + esc(c.initials) + '</span>' +
               '<div><strong style="display:block;font-size:12.5px">' + esc(c.name) + '</strong>' +
-              '<span class="bp360-reinc-sub">' + esc(c.cargo) + (c.turma ? ' · Turma ' + esc(c.turma) : '') + ' · ' + c.frentesCount + ' fr.</span></div>' +
+              '<span class="bp360-reinc-sub">' + esc(c.cargo) + (c.turma ? ' · T' + esc(c.turma) : '') + ' · ' + c.frentesCount + ' fr.</span></div>' +
               '</div></td>' +
               '<td><div class="bp360-vol-meter">' +
-              '<strong class="bp360-mono" style="min-width:26px">' + fmtInt(c.total) + '</strong>' +
+              '<strong class="bp360-mono" style="min-width:22px">' + fmtInt(c.total) + '</strong>' +
               '<span class="bp360-vol-track"><span class="bp360-vol-fill" style="width:' + barW.toFixed(1) + '%"></span></span>' +
-              '<span class="bp360-mono" style="font-size:10.5px;color:var(--bp-ink-muted);min-width:34px;text-align:right">' + fmtDec(c.share, 0) + '%</span>' +
+              '<span class="bp360-mono" style="font-size:11px;color:var(--bp-ink-muted);min-width:30px;text-align:right">' + fmtDec(c.share, 0) + '%</span>' +
               '</div></td>' +
               '<td class="is-num">' + (c.crit ? '<strong style="color:var(--bp-crit)">' + fmtInt(c.crit) + '</strong> <small style="color:var(--bp-ink-muted)">(' + fmtDec(c.critPct, 0) + '%)</small>' : '0') + '</td>' +
               '<td class="is-num"><span class="bp360-pill bp360-pill--' + sucCls + '">' + (c.succPct == null ? '—' : fmtDec(c.succPct, 0) + '%') + '</span></td>' +
               '<td class="is-num">' + (c.pendingJust ? '<span class="bp360-pill bp360-pill--warn">' + fmtInt(c.pendingJust) + '</span>' : '0') + '</td>' +
-              '<td><span class="bp360-code-badge bp360-code-badge--vital">' + esc(c.topCode) + '</span> <span style="font-size:10.5px;color:var(--bp-ink-muted)">(' + c.topCodeCount + '×)</span></td>' +
+              '<td><span class="bp360-code-badge bp360-code-badge--vital">' + esc(c.topCode) + '</span> <span style="font-size:11px;color:var(--bp-ink-muted)">' + c.topCodeCount + '×</span></td>' +
               '<td>' + esc(c.topCanal) + '<span class="bp360-reinc-sub">Turno ' + esc(c.mainTurno) + '</span></td>' +
               '<td class="is-center bp360-no-print"><div class="bp360-row-actions">' +
-              (isStandalone ? '' : '<button type="button" class="bp360-btn bp360-btn--xs' + (isFiltered ? ' bp360-btn--gold' : '') + '" data-filter-controller="' + esc(c.key) + '">' + (isFiltered ? 'Filtrado ✓' : 'Filtrar') + '</button>') +
+              (isStandalone ? '' : '<button type="button" class="bp360-btn bp360-btn--xs' + (isFiltered ? ' bp360-btn--gold' : '') + '" data-filter-controller="' + esc(c.key) + '">' + (isFiltered ? 'Ativo' : 'Filtrar') + '</button>') +
               '<button type="button" class="bp360-btn bp360-btn--xs" data-drill="controller" data-drill-val="' + esc(c.key) + '">Raio-X</button>' +
               '</div></td>' +
               '</tr>';
@@ -2778,29 +2797,29 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Reincidência de Ativos</p>' +
       '<h2 class="bp360-panel-title">Equipamentos mais reincidentes</h2>' +
-      '<p class="bp360-panel-desc">Critério: ≥ 2 ocorrências no mesmo código ou ≥ 3 chamados · Clique para Raio-X</p>' +
+      '<p class="bp360-panel-desc">≥ 2 ocorrências no mesmo código ou ≥ 3 chamados<span class="bp360-no-print"> · Clique para Raio-X</span></p>' +
       '</div></div>' +
-      '<span class="bp360-pill bp360-pill--crit">' + fmtInt(m.repeatFleetsCount) + ' reincidente(s) · ' + fmtDec(pct(m.repeatTickets, m.total), 0) + '% vol.</span>' +
+      '<span class="bp360-pill bp360-pill--crit">' + fmtInt(m.repeatFleetsCount) + ' reinc. · ' + fmtDec(pct(m.repeatTickets, m.total), 0) + '% vol.</span>' +
       '</div>' +
       renderPodiumStrip(view.frotas, 'frota') +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
-      '<table class="bp360-table"><thead><tr>' +
-      '<th>#</th><th>Equipamento</th><th>Cód. Reincidente</th><th>Total</th><th class="is-num">Crít.</th><th>Nível</th>' +
+      '<table class="bp360-table bp360-table--compact"><thead><tr>' +
+      '<th class="is-center">#</th><th>Equipamento</th><th>Cód.</th><th>Vol.</th><th class="is-num">Crít.</th><th>Nível</th>' +
       '</tr></thead><tbody>' +
       (view.frotas.length
         ? view.frotas.slice(0, 12).map(function (f, idx) {
             var rCls = idx < 3 ? ' bp360-rank-badge--' + (idx + 1) : '';
             var fw = clamp(10, 100, pct(f.total, maxFrotaTotal));
             var sevBadge = f.severity === 'alta'
-              ? '<span class="bp360-pill bp360-pill--crit">Alta Reinc.</span>'
-              : (f.isRepeat ? '<span class="bp360-pill bp360-pill--warn">Reincidente</span>' : '<span class="bp360-pill bp360-pill--neutral">Monitorar</span>');
+              ? '<span class="bp360-pill bp360-pill--crit" title="Alta Reincidência">Alta</span>'
+              : (f.isRepeat ? '<span class="bp360-pill bp360-pill--warn" title="Reincidente">Reinc.</span>' : '<span class="bp360-pill bp360-pill--neutral" title="Monitorar">Monit.</span>');
             return '<tr class="is-clickable" data-drill="frota" data-drill-val="' + esc(f.frota) + '">' +
-              '<td><span class="bp360-rank-badge' + rCls + '">#' + (idx + 1) + '</span></td>' +
-              '<td><strong class="bp360-mono" style="font-size:12.5px">Frota ' + esc(f.frota) + '</strong>' +
+              '<td class="is-center"><span class="bp360-rank-badge' + rCls + '">' + (idx + 1) + '</span></td>' +
+              '<td class="bp360-cell-wrap"><strong class="bp360-mono" style="font-size:12px">Frota ' + esc(f.frota) + '</strong>' +
               '<span class="bp360-reinc-sub">' + esc(f.mainFrente) + (f.mainOperador ? ' · ' + esc(f.mainOperador) : '') + '</span></td>' +
-              '<td><span class="bp360-code-badge' + (f.topCodeCount >= 2 ? ' bp360-code-badge--vital' : '') + '">' + esc(f.topCode) + '</span> <strong class="bp360-mono" style="font-size:11px">(' + f.topCodeCount + '×)</strong>' +
-              (f.repCodes.length > 1 ? '<span class="bp360-reinc-sub">+' + (f.repCodes.length - 1) + ' cód. repetido(s)</span>' : '') + '</td>' +
-              '<td><div class="bp360-vol-meter" style="min-width:78px">' +
+              '<td style="white-space:nowrap"><span class="bp360-code-badge' + (f.topCodeCount >= 2 ? ' bp360-code-badge--vital' : '') + '">' + esc(f.topCode) + '</span> <span class="bp360-mono" style="font-size:10.5px;color:var(--bp-ink-muted)">' + f.topCodeCount + '×</span>' +
+              (f.repCodes.length > 1 ? '<span class="bp360-reinc-sub">+' + (f.repCodes.length - 1) + ' cód.</span>' : '') + '</td>' +
+              '<td><div class="bp360-vol-meter bp360-vol-meter--compact">' +
               '<strong class="bp360-mono">' + fmtInt(f.total) + '</strong>' +
               '<span class="bp360-vol-track"><span class="bp360-vol-fill' + (f.isRepeat ? ' bp360-vol-fill--crit' : '') + '" style="width:' + fw.toFixed(0) + '%"></span></span>' +
               '</div></td>' +
@@ -2819,29 +2838,29 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Reincidência de Operadores · DDS</p>' +
       '<h2 class="bp360-panel-title">Operadores mais reincidentes</h2>' +
-      '<p class="bp360-panel-desc">Ordenado por repetição de código e volume no recorte · Clique para Raio-X</p>' +
+      '<p class="bp360-panel-desc">Ordenado por repetição de código e volume<span class="bp360-no-print"> · Clique para Raio-X</span></p>' +
       '</div></div>' +
-      '<span class="bp360-pill bp360-pill--warn">' + fmtInt(view.operadores.repeatCount) + ' reincidente(s) · ' + view.operadores.items.length + ' identif.</span>' +
+      '<span class="bp360-pill bp360-pill--warn">' + fmtInt(view.operadores.repeatCount) + ' reinc. · ' + view.operadores.items.length + ' identif.</span>' +
       '</div>' +
       renderPodiumStrip(view.operadores.items, 'operador') +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
-      '<table class="bp360-table"><thead><tr>' +
-      '<th>#</th><th>Operador</th><th>Cód. Reincidente</th><th>Total</th><th class="is-num">Erros</th><th>Nível</th>' +
+      '<table class="bp360-table bp360-table--compact"><thead><tr>' +
+      '<th class="is-center">#</th><th>Operador</th><th>Cód.</th><th>Vol.</th><th class="is-num">Erros</th><th>Nível</th>' +
       '</tr></thead><tbody>' +
       (view.operadores.items.length
         ? view.operadores.items.slice(0, 12).map(function (op, idx) {
             var rCls = idx < 3 ? ' bp360-rank-badge--' + (idx + 1) : '';
             var ow = clamp(10, 100, pct(op.total, maxOpTotal));
             var sevBadge = op.severity === 'alta'
-              ? '<span class="bp360-pill bp360-pill--crit">Alta Reinc.</span>'
-              : (op.isRepeat ? '<span class="bp360-pill bp360-pill--warn">Reincidente</span>' : '<span class="bp360-pill bp360-pill--neutral">Monitorar</span>');
+              ? '<span class="bp360-pill bp360-pill--crit" title="Alta Reincidência">Alta</span>'
+              : (op.isRepeat ? '<span class="bp360-pill bp360-pill--warn" title="Reincidente">Reinc.</span>' : '<span class="bp360-pill bp360-pill--neutral" title="Monitorar">Monit.</span>');
             return '<tr class="is-clickable" data-drill="operador" data-drill-val="' + esc(op.key) + '">' +
-              '<td><span class="bp360-rank-badge' + rCls + '">#' + (idx + 1) + '</span></td>' +
-              '<td><strong>' + esc(op.name) + '</strong>' +
-              '<span class="bp360-reinc-sub">' + esc(op.mainFrente) + (op.topFrotas.length ? ' · Frota ' + esc(op.topFrotas.join(', ')) : '') + '</span></td>' +
-              '<td><span class="bp360-code-badge' + (op.topCodeCount >= 2 ? ' bp360-code-badge--vital' : '') + '">' + esc(op.topCode) + '</span> <strong class="bp360-mono" style="font-size:11px">(' + op.topCodeCount + '×)</strong>' +
-              (op.repCodes.length > 1 ? '<span class="bp360-reinc-sub">+' + (op.repCodes.length - 1) + ' cód. repetido(s)</span>' : '') + '</td>' +
-              '<td><div class="bp360-vol-meter" style="min-width:78px">' +
+              '<td class="is-center"><span class="bp360-rank-badge' + rCls + '">' + (idx + 1) + '</span></td>' +
+              '<td class="bp360-cell-wrap"><strong style="font-size:11.8px">' + esc(op.name) + '</strong>' +
+              '<span class="bp360-reinc-sub">' + esc(op.mainFrente) + (op.topFrotas.length ? ' · Fr. ' + esc(op.topFrotas.join(', ')) : '') + '</span></td>' +
+              '<td style="white-space:nowrap"><span class="bp360-code-badge' + (op.topCodeCount >= 2 ? ' bp360-code-badge--vital' : '') + '">' + esc(op.topCode) + '</span> <span class="bp360-mono" style="font-size:10.5px;color:var(--bp-ink-muted)">' + op.topCodeCount + '×</span>' +
+              (op.repCodes.length > 1 ? '<span class="bp360-reinc-sub">+' + (op.repCodes.length - 1) + ' cód.</span>' : '') + '</td>' +
+              '<td><div class="bp360-vol-meter bp360-vol-meter--compact">' +
               '<strong class="bp360-mono">' + fmtInt(op.total) + '</strong>' +
               '<span class="bp360-vol-track"><span class="bp360-vol-fill' + (op.isRepeat ? ' bp360-vol-fill--gold' : '') + '" style="width:' + ow.toFixed(0) + '%"></span></span>' +
               '</div></td>' +
@@ -2872,17 +2891,17 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Priorização 80/20</p>' +
       '<h2 class="bp360-panel-title">Pareto de códigos e ocorrências</h2>' +
-      '<p class="bp360-panel-desc">' + view.pareto.vitalCount + ' código(s) vitais concentram até 80% do volume · Clique para Raio-X</p>' +
+      '<p class="bp360-panel-desc">' + view.pareto.vitalCount + ' código(s) vitais concentram até 80% do volume<span class="bp360-no-print"> · Clique para Raio-X</span></p>' +
       '</div></div>' +
       '<span class="bp360-pill bp360-pill--neutral">' + view.pareto.items.length + ' códigos distintos</span>' +
       '</div>' +
       '<div class="bp360-panel-body">' +
       '<div class="bp360-chart-wrap">' + renderParetoSvg(view.pareto, isDark) + '</div>' +
       '<div class="bp360-chart-legend">' +
-      '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#22875a' : '#0f5233') + '"></span>Vitais (até 80%)</span>' +
-      '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#2a4136' : '#94aba0') + '"></span>Demais códigos</span>' +
-      '<span class="bp360-legend-item"><span class="bp360-legend-swatch" style="background:' + (isDark ? '#e8cf7a' : '#b48228') + '"></span>% Acumulado (eixo dir.)</span>' +
-      '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:#b48228;width:4px;"></span>Parcela crítica</span>' +
+      '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#2ea06a' : '#0f5233') + '"></span>Vitais (até 80%)</span>' +
+      '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#324150' : '#bcc6d0') + '"></span>Demais códigos</span>' +
+      '<span class="bp360-legend-item"><span class="bp360-legend-swatch" style="background:' + (isDark ? '#e6b84c' : '#b47818') + '"></span>% Acumulado</span>' +
+      '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#f87171' : '#c81e1e') + ';width:4px;"></span>Parcela crítica</span>' +
       '</div>' +
       (view.pareto.items.length
         ? '<div class="bp360-pareto-list">' +
@@ -2906,7 +2925,7 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Ritmo Operacional</p>' +
       '<h2 class="bp360-panel-title">' + (isHourly ? 'Perfil horário (00h–23h)' : 'Evolução diária de chamados') + '</h2>' +
-      '<p class="bp360-panel-desc">' + (isHourly ? 'Faixas douradas marcam trocas de turno (07h, 15h e 23h)' : 'Volume total versus chamados críticos e impactantes') + '</p>' +
+      '<p class="bp360-panel-desc">' + (isHourly ? 'Faixas âmbar marcam trocas de turno (07h, 15h e 23h)' : 'Volume total versus chamados críticos e impactantes') + '</p>' +
       '</div></div>' +
       (isStandalone ? '' :
         '<div class="bp360-seg bp360-no-print">' +
@@ -2918,12 +2937,12 @@
       '<div class="bp360-chart-wrap">' + (isHourly ? renderHourlySvg(view.hourly, isDark) : renderDailyTrendSvg(view.daily, isDark)) + '</div>' +
       '<div class="bp360-chart-legend">' +
       (isHourly
-        ? '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#22875a' : '#0f5233') + '"></span>Hora regular</span>' +
-          '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:#b48228"></span>Virada de turno (07h / 15h / 23h)</span>'
+        ? '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:' + (isDark ? '#2ea06a' : '#0f5233') + '"></span>Hora regular</span>' +
+          '<span class="bp360-legend-item"><span class="bp360-legend-swatch bp360-legend-swatch--box" style="background:#b47818"></span>Virada de turno (07h / 15h / 23h)</span>'
         : '<span class="bp360-legend-item"><span class="bp360-legend-swatch" style="background:' + (isDark ? '#34d399' : '#0f5233') + '"></span>Total diário</span>' +
-          '<span class="bp360-legend-item"><span class="bp360-legend-swatch" style="background:' + (isDark ? '#f87171' : '#b91c1c') + '"></span>Críticos &amp; Impactantes</span>') +
+          '<span class="bp360-legend-item"><span class="bp360-legend-swatch" style="background:' + (isDark ? '#f87171' : '#c81e1e') + '"></span>Críticos &amp; Impactantes</span>') +
       '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bp-border);">' +
+      '<div class="bp360-shift-grid">' +
       renderMiniShiftStat('Turno A · 07–15h', view.matrix.totals.A, m.total) +
       renderMiniShiftStat('Turno B · 15–23h', view.matrix.totals.B, m.total) +
       renderMiniShiftStat('Turno C · 23–07h', view.matrix.totals.C, m.total) +
@@ -2943,18 +2962,18 @@
       '<div>' +
       '<p class="bp360-panel-kicker">Mapa de Calor</p>' +
       '<h2 class="bp360-panel-title">Matriz Frente × Turno</h2>' +
-      '<p class="bp360-panel-desc">Toque em qualquer célula para abrir os chamados daquela frente e turno</p>' +
+      '<p class="bp360-panel-desc">Distribuição de chamados por frente e turno<span class="bp360-no-print"> · Clique na célula para Raio-X</span></p>' +
       '</div></div></div>' +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
-      '<table class="bp360-table">' +
+      '<table class="bp360-table bp360-table--compact bp360-table--matrix">' +
       '<thead><tr>' +
       '<th>Frente</th>' +
-      '<th class="is-center">Turno A</th>' +
-      '<th class="is-center">Turno B</th>' +
-      '<th class="is-center">Turno C</th>' +
+      '<th class="is-center" title="Turno A (07h–15h)">T. A</th>' +
+      '<th class="is-center" title="Turno B (15h–23h)">T. B</th>' +
+      '<th class="is-center" title="Turno C (23h–07h)">T. C</th>' +
       '<th class="is-num">Total</th>' +
-      '<th class="is-num">% Crít.</th>' +
-      '<th class="is-num">% Suc.</th>' +
+      '<th class="is-num">Crít.</th>' +
+      '<th class="is-num">Suc.</th>' +
       '</tr></thead><tbody>' +
       (view.matrix.rows.length
         ? view.matrix.rows.map(function (f) {
@@ -3022,7 +3041,7 @@
       '</div>' +
 
       // Turmas Escala 6x2
-      '<div><p class="bp360-sublabel">Escala 6×2 · Comparativo de Turmas (clique p/ filtrar)</p>' +
+      '<div><p class="bp360-sublabel">Escala 6×2 · Comparativo de Turmas<span class="bp360-no-print"> (clique p/ filtrar)</span></p>' +
       '<div class="bp360-mini-grid">' +
       view.turmas.map(function (t) {
         var isSel = state.turma === t.turma;
@@ -3073,15 +3092,15 @@
         '</div>') +
       '</div>' +
       '<div class="bp360-panel-body bp360-panel-body--flush"><div class="bp360-table-scroll">' +
-      '<table class="bp360-table">' +
+      '<table class="bp360-table bp360-table--action">' +
       '<thead><tr>' +
-      '<th>Prioridade</th>' +
+      '<th>Prio.</th>' +
       '<th>Líder / Frente</th>' +
       '<th class="is-num">Vol.</th>' +
       '<th class="is-num">Crít.</th>' +
-      '<th class="is-num">% Suc.</th>' +
-      '<th class="is-num">S/ Just.</th>' +
-      '<th>Principal Ofensor &amp; Ação Recomendada</th>' +
+      '<th class="is-num">Suc.</th>' +
+      '<th class="is-num" title="Sem Justificativa">S/J</th>' +
+      '<th>Principal ofensor &amp; ação recomendada</th>' +
       '<th>Tratativa / SLA</th>' +
       (isStandalone ? '<th class="is-center bp360-no-print">Raio-X</th>' : '<th class="is-center bp360-no-print">Ações</th>') +
       '</tr></thead><tbody>' +
@@ -3090,14 +3109,14 @@
             var pCls = l.tier.toLowerCase();
             var statusLabels = { pendente: 'Pendente', andamento: 'Em andamento', concluido: 'Concluído' };
             return '<tr>' +
-              '<td><span class="bp360-pill bp360-pill--' + pCls + '">' + l.tierLabel + '</span><div class="bp360-leader-meta" style="margin-top:3px;">SLA ' + l.sla + '</div></td>' +
+              '<td style="white-space:nowrap"><span class="bp360-pill bp360-pill--' + pCls + '">' + l.tierLabel + '</span><div class="bp360-leader-meta" style="margin-top:3px;">SLA ' + l.sla + '</div></td>' +
               '<td><div class="bp360-leader-cell"><span class="bp360-leader-name">' + esc(l.name) + '</span>' +
               '<span class="bp360-leader-meta">' + esc(l.cargo) + (l.frentesList.length ? ' · ' + esc(l.frentesList.slice(0, 2).join(', ')) : '') + (l.turma ? ' · T' + esc(l.turma) : '') + '</span></div></td>' +
               '<td class="is-num"><strong>' + fmtInt(l.total) + '</strong></td>' +
               '<td class="is-num">' + (l.crit ? '<strong style="color:var(--bp-crit)">' + fmtInt(l.crit) + '</strong>' : '0') + '</td>' +
               '<td class="is-num">' + fmtDec(l.succPct, 0) + '%</td>' +
               '<td class="is-num">' + (l.pendingJust ? '<span class="bp360-pill bp360-pill--warn">' + fmtInt(l.pendingJust) + '</span>' : '0') + '</td>' +
-              '<td><div class="bp360-action-text"><span class="bp360-code-badge bp360-code-badge--vital">CÓD ' + esc(l.topCode.code) + '</span> <strong>' + esc(l.topCode.desc) + '</strong> (' + l.topCode.count + '×)<br/>' + esc(l.recommendation) + '</div></td>' +
+              '<td><div class="bp360-action-text"><span class="bp360-code-badge bp360-code-badge--vital">Cód. ' + esc(l.topCode.code) + '</span> <strong>' + esc(l.topCode.desc) + '</strong> (' + l.topCode.count + '×)<br/>' + esc(l.recommendation) + '</div></td>' +
               '<td>' +
               (isStandalone
                 ? '<span class="bp360-pill bp360-pill--' + (l.status === 'concluido' ? 'ok' : l.status === 'andamento' ? 'warn' : 'crit') + '">' + esc(statusLabels[l.status] || 'Pendente') + '</span>' +
@@ -3109,7 +3128,7 @@
                   '</select>' +
                   '<input type="text" class="bp360-input bp360-note-input" data-leader-note="' + esc(l.key) + '" value="' + esc(l.note) + '" placeholder="Nota / prazo..." aria-label="Observação para ' + esc(l.name) + '" />') +
               '</td>' +
-              '<td class="is-center bp360-no-print"><div class="bp360-row-actions">' +
+              '<td class="is-center bp360-no-print"><div class="bp360-row-actions bp360-row-actions--stack">' +
               '<button type="button" class="bp360-btn bp360-btn--xs" data-drill="leader" data-drill-val="' + esc(l.key) + '" title="Ver todos os chamados deste líder">Raio-X</button>' +
               (isStandalone ? '' : '<button type="button" class="bp360-btn bp360-btn--xs" data-leader-wa="' + esc(l.key) + '" title="Copiar mensagem de alinhamento WhatsApp">WhatsApp</button>') +
               '</div></td>' +
@@ -3205,10 +3224,10 @@
 
   function renderMiniShiftStat(label, count, total) {
     var p = pct(count, total);
-    return '<div style="padding:8px 10px;border-radius:8px;background:var(--bp-surface-alt);border:1px solid var(--bp-border);">' +
-      '<div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--bp-ink-muted)">' + esc(label) + '</div>' +
-      '<div style="font-family:var(--bp-font-display);font-size:17px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums">' + fmtInt(count) +
-      ' <small style="font-size:11px;font-weight:600;color:var(--bp-ink-muted)">(' + fmtDec(p, 0) + '%)</small></div></div>';
+    return '<div class="bp360-shift-tile">' +
+      '<div class="bp360-shift-tile-lbl">' + esc(label) + '</div>' +
+      '<div class="bp360-shift-tile-val">' + fmtInt(count) +
+      ' <small>(' + fmtDec(p, 0) + '%)</small></div></div>';
   }
 
   function renderStackedMini(title, items) {
@@ -3218,9 +3237,9 @@
         return '<span style="width:' + it.pct.toFixed(1) + '%;background:' + it.color + '" title="' + esc(it.label) + ': ' + it.count + ' (' + fmtDec(it.pct) + '%)"></span>';
       }).join('') +
       '</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:7px;font-size:10.5px;color:var(--bp-ink-secondary)">' +
+      '<div class="bp360-stacked-legend">' +
       items.slice(0, 4).map(function (it) {
-        return '<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:50%;background:' + it.color + ';display:inline-block"></span>' +
+        return '<span class="bp360-stacked-item"><span class="bp360-stacked-sw" style="background:' + it.color + '"></span>' +
           esc(it.label) + ' <strong class="bp360-mono">' + fmtDec(it.pct, 0) + '%</strong></span>';
       }).join('') +
       '</div></div>';
@@ -3538,8 +3557,8 @@
         '<title>Chamados Críticos Flow — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
         '<link rel="preconnect" href="https://fonts.googleapis.com"/>' +
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>' +
-        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>' +
-        '<style>@page{size:A4 portrait;margin:9mm 8mm 11mm;}html,body{margin:0;padding:0;min-height:100%;background:#f2f5f3;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' + css + '</style>' +
+        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>' +
+        '<style>@page{size:A4 portrait;margin:9mm 8mm 11mm;}html,body{margin:0;padding:0;min-height:100%;background:#eceff3;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' + css + '</style>' +
         '</head><body class="bp360-printing-standalone">' +
         '<section id="bp360-standalone-root" class="bp360-root" data-bp360-theme="light" style="min-height:100vh;">' + bodyContent + '</section>' +
         '<div id="bp360-standalone-modal" class="bp360-modal-backdrop" data-bp360-theme="light" hidden></div>' +
@@ -3573,8 +3592,11 @@
     return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>' +
       '<meta name="viewport" content="width=device-width,initial-scale=1"/>' +
       '<title>Chamados Críticos Flow — Branco Peres (' + esc(state.dateFrom || 'safra') + ' a ' + esc(state.dateTo || 'atual') + ')</title>' +
+      '<link rel="preconnect" href="https://fonts.googleapis.com"/>' +
+      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>' +
       '<style>' +
-      'html,body{margin:0;padding:0;background:#ffffff;color:#0e1f18;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+      'html,body{margin:0;padding:0;background:#ffffff;color:#161b22;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
       css +
       orientCss +
       '</style></head><body class="bp360-print-doc">' +
@@ -3862,6 +3884,26 @@
   /* ========================================================================
      WORKSPACE DOM & EVENT DELEGATION
      ======================================================================== */
+  function updateJumpnavActive() {
+    if (!dom.workspace) return;
+    var nav = dom.workspace.querySelector('.bp360-jumpnav');
+    if (!nav) return;
+    var links = Array.from(nav.querySelectorAll('a[data-sec]'));
+    if (!links.length) return;
+    var rootRect = dom.workspace.getBoundingClientRect();
+    var activeId = links[0].getAttribute('data-sec');
+    for (var i = 0; i < links.length; i++) {
+      var sid = links[i].getAttribute('data-sec');
+      var el = dom.workspace.querySelector('#' + sid);
+      if (!el) continue;
+      var topRel = el.getBoundingClientRect().top - rootRect.top;
+      if (topRel <= 130) activeId = sid;
+    }
+    links.forEach(function (a) {
+      a.classList.toggle('is-active', a.getAttribute('data-sec') === activeId);
+    });
+  }
+
   function ensureWorkspace() {
     if (dom.workspace) return dom.workspace;
     var sec = document.createElement('section');
@@ -3874,6 +3916,15 @@
     sec.addEventListener('click', onWorkspaceClick);
     sec.addEventListener('change', onWorkspaceChange);
     sec.addEventListener('input', onWorkspaceInput);
+    var scrollRaf = false;
+    sec.addEventListener('scroll', function () {
+      if (scrollRaf) return;
+      scrollRaf = true;
+      window.requestAnimationFrame(function () {
+        scrollRaf = false;
+        updateJumpnavActive();
+      });
+    }, { passive: true });
 
     dom.workspace = sec;
 
@@ -3906,6 +3957,7 @@
     currentViewCache = computeFullView();
     dom.workspace.innerHTML = renderReportHtml(currentViewCache);
     dom.workspace.scrollTop = scrollTop;
+    updateJumpnavActive();
 
     if (focusedId === 'bp360-search') {
       var inp = document.getElementById('bp360-search');
@@ -3921,6 +3973,22 @@
   function onWorkspaceClick(e) {
     var target = e.target;
     if (!(target instanceof Element)) return;
+
+    // Sticky page-tab navigation
+    var jumpLink = target.closest('.bp360-jumpnav a[data-sec]');
+    if (jumpLink) {
+      e.preventDefault();
+      var secId = jumpLink.getAttribute('data-sec');
+      var secEl = dom.workspace.querySelector('#' + secId);
+      if (secEl) {
+        secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var allLinks = dom.workspace.querySelectorAll('.bp360-jumpnav a[data-sec]');
+        Array.from(allLinks).forEach(function (a) {
+          a.classList.toggle('is-active', a === jumpLink);
+        });
+      }
+      return;
+    }
 
     // Export dropdown item
     var expBtn = target.closest('[data-export]');
@@ -4309,7 +4377,7 @@
           '<path d="m9 12 2 2 4-4"/>' +
           '</svg>' +
           '<span class="flex-1">Chamados Críticos Flow</span>' +
-          '<span class="bp360-nav-pill">360°</span>';
+          '<span class="bp360-nav-pill">BI</span>';
       }
 
       if (sampleLink.className && link.className !== sampleLink.className) {

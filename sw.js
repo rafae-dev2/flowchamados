@@ -1,5 +1,5 @@
-/* Branco Peres · Service Worker v8 — Boletim Executivo 360° v3.0 Ultra + operadores matrícula */
-const CACHE = 'chamados-controle-v8-boletim-ultra';
+/* Branco Peres · Service Worker v10 — Chamados Críticos Flow v4.0 Premium BI + Favicon Branco Peres */
+const CACHE = 'chamados-controle-v10-flow-bi-favicon';
 const APP_SHELL = ['/', '/index.html'];
 
 function isImageAsset(url) {
