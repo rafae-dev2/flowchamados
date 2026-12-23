@@ -149,6 +149,18 @@
     toast.timer = setTimeout(() => { el.hidden = true; }, 3600);
   }
 
+  /* Ícones de traço fino, mesma família (viewBox 20, stroke 1.5 via CSS). */
+  const icon = (d, cls) => '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>';
+  const ICONS = {
+    up: icon('M10 16V4M5.5 8.5 10 4l4.5 4.5', 'ico--sm'),
+    down: icon('M10 4v12M5.5 11.5 10 16l4.5-4.5', 'ico--sm'),
+    close: icon('m5.5 5.5 9 9M14.5 5.5l-9 9', 'ico--sm'),
+    first: icon('m10 5-5 5 5 5M15.5 5l-5 5 5 5'),
+    prev: icon('m12.5 5-5 5 5 5'),
+    next: icon('m7.5 5 5 5-5 5'),
+    last: icon('m4.5 5 5 5-5 5M10 5l5 5-5 5')
+  };
+
   /* ---------------------------------------------------------------------- */
   /* Camada de dados                                                        */
   /* ---------------------------------------------------------------------- */
@@ -474,7 +486,7 @@
         const value = filterValueLabel(key, state.f[key]);
         return '<button type="button" class="chip" data-act="clear" data-field="' + key + '" aria-label="' +
           h('Remover filtro ' + FILTER_LABELS[key] + ': ' + value) + '">' +
-          h(FILTER_LABELS[key]) + ' <b>' + h(value) + '</b> <i aria-hidden="true">×</i></button>';
+          h(FILTER_LABELS[key]) + ' <b>' + h(value) + '</b> ' + ICONS.close + '</button>';
       });
     const changed = chips.length || state.scope !== 'crit' || state.preset !== 'all';
     $('#chips').innerHTML = chips.join('') +
@@ -597,7 +609,8 @@
     }
     if (Math.abs(diff) < 0.05) return '<span class="delta">= estável</span>' + note;
     const good = o.upIsGood ? diff > 0 : diff < 0;
-    return '<span class="delta delta--' + (good ? 'good' : 'bad') + '">' + (diff > 0 ? '▲ ' : '▼ ') + h(text) + '</span>' + note;
+    return '<span class="delta delta--' + (good ? 'good' : 'bad') + '">' + (diff > 0 ? ICONS.up : ICONS.down) +
+      '<span class="sr-only">' + (diff > 0 ? 'alta de ' : 'queda de ') + '</span>' + h(text) + '</span>' + note;
   }
 
   /* Agrupa o período em até ~30 pontos (dias ou blocos de N dias). */
@@ -731,8 +744,8 @@
   /* Síntese executiva                                                      */
   /* ---------------------------------------------------------------------- */
   function insightCard(tag, title, text, action, tone) {
-    return '<article class="card insight' + (tone ? ' insight--' + tone : '') + '">' +
-      '<span class="insight__tag">' + h(tag) + '</span><h3>' + h(title) + '</h3><p>' + h(text) + '</p>' + (action || '') + '</article>';
+    return '<article class="insight' + (tone ? ' insight--' + tone : '') + '">' +
+      '<p class="insight__tag">' + h(tag) + '</p><h3>' + h(title) + '</h3><p class="insight__text">' + h(text) + '</p>' + (action || '') + '</article>';
   }
   function actionButton(label, attrs) {
     const data = Object.keys(attrs).map((k) => ' data-' + k + '="' + h(attrs[k]) + '"').join('');
@@ -742,7 +755,7 @@
   function renderInsights(sel) {
     const box = $('#insights');
     if (!sel.length) {
-      box.innerHTML = '<div class="card empty">Nenhum chamado na seleção atual. Ajuste o período ou remova filtros para gerar o diagnóstico.</div>';
+      box.innerHTML = '<div class="card empty">Nenhum chamado na seleção atual. Ajuste o período ou remova filtros para gerar a leitura.</div>';
       return;
     }
     const noun = SCOPES[state.scope].noun;
@@ -799,7 +812,7 @@
     if (failed.length) {
       const channel = topEntry(countBy(failed, (r) => r.canal));
       const front = topEntry(countBy(failed, (r) => r.frente));
-      cards.push(insightCard('Alerta · sem sucesso', plural(failed.length, 'chamado sem retorno', 'chamados sem retorno'),
+      cards.push(insightCard('Contato sem sucesso', plural(failed.length, 'chamado sem retorno', 'chamados sem retorno'),
         'Canal mais comum nas falhas: ' + CANAIS[channel[0]] + ' (' + fmtInt(channel[1]) + '). Frente mais afetada: ' + front[0] + ' (' + fmtInt(front[1]) + '). ' +
         'Recomendação: repetir o contato por um segundo canal e, persistindo a falha, acionar o líder da frente antes da troca de turno. ' +
         'Base do período: ' + fmtInt(failedBase) + ' chamados NÃO.',
@@ -905,7 +918,7 @@
       if (!s.n) return;
       const left = x(i) - bw / 2;
       const top = y(s.n);
-      const r = Math.min(4, bw / 2, m.t + ih - top);
+      const r = Math.min(1, bw / 2, m.t + ih - top);
       const cls = state.f.dia === String(s.day) ? 'bar-sel' : i === peak ? 'bar-peak' : 'bar-day' + (state.f.dia !== '' ? ' is-dim' : '');
       out += '<path class="' + cls + '" d="M' + left.toFixed(2) + ' ' + (m.t + ih) + 'V' + (top + r).toFixed(2) +
         'Q' + left.toFixed(2) + ' ' + top.toFixed(2) + ' ' + (left + r).toFixed(2) + ' ' + top.toFixed(2) +
@@ -995,7 +1008,7 @@
 
     const W = chartWidth(box);
     const narrow = W < 500;
-    const rowH = narrow ? 42 : 30;
+    const rowH = narrow ? 46 : 32;
     const head = 18;
     const cumW = narrow ? 76 : Math.min(150, W * 0.24);
     const gap = 14;
@@ -1009,7 +1022,7 @@
 
     let out = svgOpen(W, H, 'Pareto das dez principais causas');
     out += text(barX, 11, 'Ocorrências', 't-muted');
-    out += text(cumX + 4, 11, 'Acumulado %', 't-muted');
+    out += text(cumX + 4, 11, narrow ? 'Acum. %' : 'Acumulado %', 't-muted');
     top.forEach((row, i) => {
       const y = head + i * rowH;
       const selected = state.f.causa === row.key;
@@ -1024,7 +1037,7 @@
         out += text(labelW - 8, y + rowH / 2 + 4, truncate(row.label, Math.floor((labelW - 8) / 6.4)), selected ? 't-strong' : '', 'end');
       }
       const w = Math.max(3, (row.n / maxN) * barW);
-      out += rect(barX, barY, w, 14, row.vital ? 'bar-vital' : 'bar-main', 3);
+      out += rect(barX, barY, w, 12, row.vital ? 'bar-main' : 'bar-rest', 0);
       out += text(barX + w + 6, barY + 11, fmtInt(row.n), 't-mono t-strong');
       out += '</g>';
     });
@@ -1074,9 +1087,9 @@
       const tip = 'Turno ' + turno + ' · ' + String(hour).padStart(2, '0') + ':00–' + String(hour).padStart(2, '0') + ':59\n' +
         plural(value, 'ocorrência', 'ocorrências') + ' (' + fmtPct(value / placed) + ')';
       let out = markOpen({ act: 'cell', turno, hora: hour, fk: 'heat-' + turno + hour }, tip, selected);
-      out += rect(x, y, w, hgt, value ? 'cell cell--on' : 'cell', 3, value ? ' fill-opacity="' + intensity.toFixed(2) + '"' : '');
-      if (selected) out += rect(x + 1, y + 1, w - 2, hgt - 2, 'cell-ring', 2);
-      if (value && w >= 18 && hgt >= 16) out += text(x + w / 2, y + hgt / 2 + 3.5, value, 't-mono ' + (intensity > 0.58 ? 't-on' : 't-strong'), 'middle');
+      out += rect(x, y, w, hgt, value ? 'cell cell--on' : 'cell', 1, value ? ' fill-opacity="' + intensity.toFixed(2) + '"' : '');
+      if (selected) out += rect(x + 1, y + 1, w - 2, hgt - 2, 'cell-ring', 1);
+      if (value && w >= 18 && hgt >= 16) out += text(x + w / 2, y + hgt / 2 + 3.5, value, 't-mono ' + (intensity > 0.72 ? 't-on' : 't-strong'), 'middle');
       return out + '</g>';
     };
 
@@ -1084,13 +1097,13 @@
     if (vertical) {
       const labelW = 34;
       const cw = (W - labelW) / 3;
-      const ch = 22;
+      const ch = 32;
       const H = 20 + 24 * ch;
       out = svgOpen(W, H, 'Mapa de calor por hora e turno');
       TURNOS.forEach((t, j) => { out += text(labelW + j * cw + cw / 2, 12, 'Turno ' + t, 't-strong', 'middle'); });
       for (let hour = 0; hour < 24; hour++) {
         const y = 20 + hour * ch;
-        out += text(labelW - 8, y + 14, String(hour).padStart(2, '0') + 'h', 't-mono t-muted', 'end');
+        out += text(labelW - 8, y + ch / 2 + 4, String(hour).padStart(2, '0') + 'h', 't-mono t-muted', 'end');
         TURNOS.forEach((t, j) => { out += cell(t, hour, labelW + j * cw + 1, y + 1, cw - 2, ch - 2); });
       }
     } else {
@@ -1172,14 +1185,14 @@
       let x = labelW;
       parts.forEach((e) => {
         const w = (counts.get(e.key) / front.n) * total;
-        out += rect(x, barY, w > 3 ? w - 2 : w, 16, 'seg-' + e.cls, 2);
+        out += rect(x, barY, w > 3 ? w - 1 : w, 14, 'seg-' + e.cls, 0);
         x += w;
       });
       out += text(labelW + total + 6, barY + 12, fmtInt(front.n), 't-mono t-strong');
 
       if (!narrow) {
-        out += rect(W - scoreW + 12, barY + 5, scoreW - 46, 6, 'track', 3);
-        out += rect(W - scoreW + 12, barY + 5, (scoreW - 46) * (front.score / 100), 6, 'bar-vital', 3);
+        out += rect(W - scoreW + 12, barY + 5, scoreW - 46, 4, 'track', 0);
+        out += rect(W - scoreW + 12, barY + 5, (scoreW - 46) * (front.score / 100), 4, 'bar-score', 0);
       }
       out += text(W, barY + 12, front.score, 't-mono t-strong', 'end');
       out += '</g>';
@@ -1191,7 +1204,7 @@
       fronts.map((f) => [f.label, f.n].concat(present.map((e) => byFront.get(f.key).get(e.key) || 0), [f.score])));
   }
 
-  /* Gráfico 5 — Raio-X dos turnos e eficácia por canal. */
+  /* Gráfico 5 — Turnos e eficácia por canal. */
   const LEADER_FIELDS = [
     ['frente_1', 'Frente 1'], ['frente_2', 'Frente 2'], ['frente_3', 'Frente 3'],
     ['producao', 'Produção'], ['preparo', 'Preparo'], ['industria', 'Indústria']
@@ -1220,7 +1233,7 @@
         '<span class="shift__top"><span class="shift__letter">Turno ' + turno + '</span>' +
         '<span class="shift__count">' + fmtInt(s.crit) + '<small>críticos</small></span></span>' +
         '<span><span class="sub">' + fmtPct(total ? share : null) + ' da seleção · ' + fmtInt(s.n) + ' ocorrências</span>' +
-        '<span class="meter meter--risk"><span style="width:' + (share * 100).toFixed(1) + '%"></span></span></span>' +
+        '<span class="meter"><span style="width:' + (share * 100).toFixed(1) + '%"></span></span></span>' +
         '<span class="shift__stats"><span><span>Excedido</span><b>' + h(fmtDur(s.min)) + '</b></span>' +
         '<span><span>Sucesso</span><b>' + fmtPct(s.rate) + '</b></span>' +
         '<span><span>Sem sucesso</span><b>' + fmtInt(s.no) + '</b></span></span>' +
@@ -1258,7 +1271,7 @@
 
     let out = svgOpen(W, H, 'Volume e taxa de sucesso por canal de comunicação');
     out += text(labelW, 11, 'Volume', 't-muted');
-    out += text(rateX, 11, 'Taxa de sucesso', 't-muted');
+    out += text(rateX, 11, narrow ? 'Sucesso' : 'Taxa de sucesso', 't-muted');
     items.forEach((c, i) => {
       const y = head + i * rowH;
       const selected = state.f.canal === c.key;
@@ -1270,10 +1283,10 @@
       if (narrow) out += text(0, y + 16, c.label, 't-strong');
       else out += text(labelW - 10, barY + 11, c.label, selected ? 't-strong' : '', 'end');
       const w = c.n ? Math.max(3, (c.n / maxN) * Math.max(40, barW)) : 0;
-      out += rect(labelW, barY, w, 14, 'bar-main', 3);
+      out += rect(labelW, barY, w, 12, 'bar-main', 0);
       out += text(labelW + w + 6, barY + 11, fmtInt(c.n) + (narrow ? '' : ' · ' + fmtPct(c.n / list.length)), 't-mono t-strong');
-      out += rect(rateX, barY + 4, rateW - 46, 6, 'track', 3);
-      out += rect(rateX, barY + 4, (rateW - 46) * (c.rate || 0), 6, 'bar-main', 3);
+      out += rect(rateX, barY + 4, rateW - 46, 4, 'track', 0);
+      out += rect(rateX, barY + 4, (rateW - 46) * (c.rate || 0), 4, 'bar-main', 0);
       out += text(W, barY + 11, c.rate === null ? '—' : Math.round(c.rate * 100) + '%', 't-mono t-strong', 'end');
       out += '</g>';
     });
@@ -1383,11 +1396,11 @@
     $('#pager').innerHTML =
       '<span>' + (list.length ? fmtInt(start + 1) + '–' + fmtInt(start + slice.length) + ' de ' + fmtInt(list.length) : '0 registros') + '</span>' +
       '<span class="tabletools__group">' +
-      '<button type="button" class="btn btn--sm" data-act="page" data-page="1" data-fk="p-first"' + (state.page === 1 ? ' disabled' : '') + ' aria-label="Primeira página">«</button>' +
-      '<button type="button" class="btn btn--sm" data-act="page" data-page="' + (state.page - 1) + '" data-fk="p-prev"' + (state.page === 1 ? ' disabled' : '') + '>Anterior</button>' +
+      '<button type="button" class="btn btn--sm" data-act="page" data-page="1" data-fk="p-first"' + (state.page === 1 ? ' disabled' : '') + ' aria-label="Primeira página">' + ICONS.first + '</button>' +
+      '<button type="button" class="btn btn--sm" data-act="page" data-page="' + (state.page - 1) + '" data-fk="p-prev"' + (state.page === 1 ? ' disabled' : '') + '>' + ICONS.prev + 'Anterior</button>' +
       '<span class="mono">' + state.page + ' / ' + pages + '</span>' +
-      '<button type="button" class="btn btn--sm" data-act="page" data-page="' + (state.page + 1) + '" data-fk="p-next"' + (state.page === pages ? ' disabled' : '') + '>Próxima</button>' +
-      '<button type="button" class="btn btn--sm" data-act="page" data-page="' + pages + '" data-fk="p-last"' + (state.page === pages ? ' disabled' : '') + ' aria-label="Última página">»</button>' +
+      '<button type="button" class="btn btn--sm" data-act="page" data-page="' + (state.page + 1) + '" data-fk="p-next"' + (state.page === pages ? ' disabled' : '') + '>Próxima' + ICONS.next + '</button>' +
+      '<button type="button" class="btn btn--sm" data-act="page" data-page="' + pages + '" data-fk="p-last"' + (state.page === pages ? ' disabled' : '') + ' aria-label="Última página">' + ICONS.last + '</button>' +
       '</span>';
   }
 
@@ -1416,6 +1429,7 @@
     renderCharts();
     renderRadar(sel);
     renderTable(sel);
+    renderStamps();
     $('#print-scope').textContent = 'Recorte: ' + scopeDescription() + ' · ' + plural(sel.length, 'registro', 'registros') +
       ' · emitido em ' + new Date().toLocaleString('pt-BR');
 
@@ -1423,6 +1437,14 @@
       const target = $('[data-fk="' + CSS.escape(focusKey) + '"]');
       if (target && target !== document.activeElement) target.focus({ preventScroll: true });
     }
+  }
+
+  /* Período no cabeçalho; atualização da base e emissão no rodapé. */
+  function renderStamps() {
+    const stamp = (date) => date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+    $('#masthead-period').textContent = 'Relatório de diretoria · ' + fmtDay(isoToDay(state.from)) + ' a ' + fmtDay(isoToDay(state.to));
+    $('#foot-updated').textContent = stamp(state.loadedAt);
+    $('#foot-generated').textContent = stamp(new Date());
   }
 
   /* ---------------------------------------------------------------------- */
@@ -1586,9 +1608,10 @@
   function preparePrint() {
     if (!state.loadedAt) return;
     state.printWidth = 700;
+    renderStamps();
     renderCharts();
     const list = sorted(select());
-    const widths = ['11%', '8%', '10%', '5%', '26%', '14%', '9%', '7%', '10%'];
+    const widths = ['11%', '8%', '10%', '4%', '24%', '13%', '8%', '7%', '15%'];
     $('#print-table').innerHTML = '<table class="print-table"><colgroup>' + widths.map((w) => '<col style="width:' + w + '">').join('') +
       '</colgroup><thead><tr>' + ['Data/Hora', 'Frota', 'Frente', 'T.', 'Causa', 'Tipo de erro', 'Excedido', 'Sucesso', 'Líder']
         .map((x) => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
@@ -1631,9 +1654,9 @@
   /* ---------------------------------------------------------------------- */
   function setTheme(theme, persist) {
     document.documentElement.dataset.theme = theme;
-    $('#btn-theme').textContent = theme === 'dark' ? 'Modo editorial' : 'Command room';
+    $('#btn-theme-label').textContent = theme === 'dark' ? 'Modo claro' : 'Modo noturno';
     $('#btn-theme').setAttribute('aria-pressed', String(theme === 'dark'));
-    $('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0A0F0D' : '#F6F4EF');
+    $('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#102219' : '#0E2E1F');
     if (persist) {
       try { localStorage.setItem(CFG.themeKey, theme); } catch (e) { /* armazenamento indisponível */ }
     }
@@ -1802,7 +1825,17 @@
   function init() {
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
     bind();
+    trackFilterbar();
     load();
+  }
+
+  /* Publica a altura da barra de filtros para o cabeçalho fixo da tabela. */
+  function trackFilterbar() {
+    const bar = $('#filterbar');
+    if (!window.ResizeObserver) return;
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--filterbar-h', bar.offsetHeight + 'px');
+    }).observe(bar);
   }
 
   init();
