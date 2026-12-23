@@ -583,7 +583,7 @@
     return {
       cur: select({ from: to - n + 1, to }),
       prev: select({ from: to - 2 * n + 1, to: to - n }),
-      label: 'últimos ' + n + 'd vs. ' + n + 'd antes'
+      label: 'últimos ' + n + 'd vs. ant.'
     };
   }
 
@@ -1429,7 +1429,7 @@
     renderCharts();
     renderRadar(sel);
     renderTable(sel);
-    renderStamps();
+    renderStamps(sel);
     $('#print-scope').textContent = 'Recorte: ' + scopeDescription() + ' · ' + plural(sel.length, 'registro', 'registros') +
       ' · emitido em ' + new Date().toLocaleString('pt-BR');
 
@@ -1439,12 +1439,87 @@
     }
   }
 
-  /* Período no cabeçalho; atualização da base e emissão no rodapé. */
-  function renderStamps() {
+  /* Período e resumo no cabeçalho chevron; atualização da base e emissão no rodapé. */
+  function auditHash(sel, fromIso, toIso) {
+    const seed = [fromIso, toIso, state.scope, sel.length, sel[0] ? sel[0].id : '', sel[sel.length - 1] ? sel[sel.length - 1].id : ''].join('|');
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'AUD-' + (h >>> 0).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+  }
+
+  function renderStamps(sel) {
+    const now = new Date();
     const stamp = (date) => date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-    $('#masthead-period').textContent = 'Relatório de diretoria · ' + fmtDay(isoToDay(state.from)) + ' a ' + fmtDay(isoToDay(state.to));
+    const rows = sel || [];
+    const fromD = isoToDay(state.from);
+    const toD = isoToDay(state.to);
+    const nDays = fromD !== null && toD !== null ? Math.max(1, toD - fromD + 1) : 0;
+
+    const frentes = new Set();
+    const turnos = new Set();
+    const ctrl = new Set();
+    let critCount = 0;
+    for (const r of rows) {
+      if (r.frente && r.frente !== 'Não informada') frentes.add(r.frente);
+      if (r.turno) turnos.add(r.turno);
+      if (r.usuarioK) ctrl.add(r.usuarioK);
+      if (r.crit) critCount++;
+    }
+    const turnosList = TURNOS.filter((t) => turnos.has(t));
+    const turnosTxt = turnosList.length === 0 ? '—' :
+      turnosList.length === 1 ? 'Turno ' + turnosList[0] :
+      'Turnos ' + turnosList.slice(0, -1).join(', ') + ' e ' + turnosList[turnosList.length - 1];
+
+    $('#masthead-period').textContent =
+      'Período ' + fmtDay(fromD) + ' a ' + fmtDay(toD) +
+      (nDays ? ' (' + plural(nDays, 'dia', 'dias') + ')' : '') +
+      ' · ' + plural(frentes.size, 'frente ativa', 'frentes ativas') +
+      ' · ' + turnosTxt +
+      ' · ' + plural(ctrl.size, 'controlador', 'controladores') +
+      ' · Emissão ' + stamp(now).replace(',', '') +
+      ' · ' + auditHash(rows, state.from, state.to);
+
+    const base = select({ scope: 'all' });
+    const pillEl = $('#masthead-pill');
+    if (pillEl) {
+      if (state.scope === 'all') {
+        const pctCrit = rows.length ? nf1.format((critCount / rows.length) * 100) + '%' : '0%';
+        pillEl.textContent = fmtInt(rows.length) + ' CHAMADOS · ' + pctCrit + ' CRÍTICOS';
+      } else {
+        const share = base.length ? nf1.format((rows.length / base.length) * 100) + '% DA BASE' : '0%';
+        const word = state.scope === 'crit' ? (rows.length === 1 ? 'CRÍTICO' : 'CRÍTICOS') : (rows.length === 1 ? 'REGISTRO' : 'REGISTROS');
+        pillEl.textContent = fmtInt(rows.length) + ' ' + word + ' · ' + share;
+      }
+    }
+
+    const deltaEl = $('#masthead-delta');
+    if (deltaEl) {
+      const cmp = comparison();
+      if (!cmp) {
+        deltaEl.textContent = 'RECUPERADO AO VIVO';
+      } else {
+        const cur = cmp.cur.length;
+        const prev = cmp.prev.length;
+        if (prev === 0) {
+          deltaEl.textContent = cur ? 'ALTA · antes zero' : 'ESTÁVEL · 0%';
+        } else {
+          const diff = ((cur - prev) / prev) * 100;
+          if (Math.abs(diff) < 0.05) {
+            deltaEl.textContent = 'ESTÁVEL · ' + cmp.label;
+          } else {
+            const arrow = diff > 0 ? '▲ +' : '▼ -';
+            const tag = diff > 0 ? 'ALTA' : 'QUEDA';
+            deltaEl.textContent = tag + ' · ' + arrow + nf1.format(Math.abs(diff)) + '% (' + cmp.label + ')';
+          }
+        }
+      }
+    }
+
     $('#foot-updated').textContent = stamp(state.loadedAt);
-    $('#foot-generated').textContent = stamp(new Date());
+    $('#foot-generated').textContent = stamp(now);
   }
 
   /* ---------------------------------------------------------------------- */
